@@ -179,56 +179,89 @@ const Spark = ({ cx, cy, r, fill = '#fff', o = 1 }: { cx: number; cy: number; r:
     );
 };
 
-/* ── Conversational AI ──────────────────────────────────────────── */
+/* ── Conversational AI ──────────────────────────────────────────────
+   Generic chat bubbles could illustrate any product. The specifics
+   that make this read as *this* build are the read receipts (it is a
+   messaging channel), the quick-reply chips (a bot, not a person on
+   a phone) and the agent card the thread escalates into. */
 const Conversation = ({ id }: Sub) => (
     <g>
-        {/* Customer message */}
+        {/* Customer — the avatar stops the message reading as an empty placeholder */}
+        <circle cx="84" cy="76" r="13" fill="currentColor" fillOpacity="0.1" />
+        <circle cx="84" cy="72" r="4.5" fill="currentColor" fillOpacity="0.3" />
+        <path d="M77 84 a7.5 6.5 0 0 1 14 0" fill="currentColor" fillOpacity="0.3" />
+
         <g filter={`url(#${id('soft')})`}>
-            <rect x="66" y="62" width="112" height="44" rx="16" style={panel} />
-            <path d="M74 104 L74 118 L90 105 Z" style={panel} />
-            <rect x="66" y="62" width="112" height="44" rx="16" fill="none" style={edge} />
+            <rect x="106" y="57" width="112" height="38" rx="13" style={panel} />
+            <path d="M106 68 L96 75 L106 84 Z" style={panel} />
         </g>
-        <Line x={82} y={76} w={72} h={6} o={0.24} />
-        <Line x={82} y={90} w={48} h={6} o={0.14} />
+        <rect x="106" y="57" width="112" height="38" rx="13" fill="none" style={edge} />
+        <Line x={118} y={67} w={76} h={6} o={0.26} />
+        <Line x={118} y={80} w={50} h={6} o={0.15} />
 
-        {/* Always-on marker */}
+        {/* The complex ones hand off to a human, thread attached */}
         <g className="pa-float">
-            <Card x={244} y={58} w={90} h={36} r={18} filter={`url(#${id('soft')})`} />
-            <circle cx="264" cy="76" r="9" fill="var(--brand)" fillOpacity="0.2" className="pa-glow" />
-            <circle cx="264" cy="76" r="4.5" fill="var(--brand)" />
-            <Line x={280} y={69} w={38} h={6} o={0.24} />
-            <Line x={280} y={80} w={24} h={5} o={0.13} />
+            <Card x={232} y={57} w={102} h={44} r={13} filter={`url(#${id('lift')})`} />
+            <circle cx="254" cy="79" r="13" fill={`url(#${id('ink2')})`} />
+            <circle cx="254" cy="75" r="4.5" fill="#ffffff" fillOpacity="0.9" />
+            <path d="M247 87 a7.5 6.5 0 0 1 14 0" fill="#ffffff" fillOpacity="0.9" />
+            <Line x={276} y={71} w={42} h={6} o={0.26} />
+            <Line x={276} y={83} w={28} h={5} o={0.14} />
         </g>
 
-        {/* Assistant reply — the one saturated block, so the eye lands here */}
-        <path
-            d="M84 118 C 84 140, 116 128, 138 132"
-            fill="none"
-            stroke="var(--brand)"
-            strokeOpacity="0.45"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            className="pa-dash"
-        />
+        {/* Assistant reply — the one saturated block, so the eye lands here.
+            Everything meaningful stays above y≈180: the card fades the bottom
+            of the artwork into the copy, and detail down there just goes grey. */}
         <g filter={`url(#${id('lift')})`}>
-            <rect x="152" y="122" width="182" height="66" rx="18" fill={`url(#${id('ink')})`} />
-            <path d="M326 186 L326 200 L310 187 Z" fill="var(--accent)" />
+            <rect x="128" y="108" width="206" height="70" rx="18" fill={`url(#${id('ink')})`} />
+            <path d="M318 172 L318 186 L302 173 Z" fill="var(--accent)" />
         </g>
-        <Line x={172} y={138} w={122} h={6} fill="#ffffff" o={0.95} />
-        <Line x={172} y={153} w={100} h={6} fill="#ffffff" o={0.7} />
-        <Line x={172} y={168} w={64} h={6} fill="#ffffff" o={0.45} />
+        {/* Gloss — a flat fill at this size reads as a sticker */}
+        <path
+            d="M146 108 h170 a18 18 0 0 1 18 18 v6 L128 142 v-16 a18 18 0 0 1 18 -18 z"
+            fill="#ffffff"
+            fillOpacity="0.09"
+        />
+        <Line x={148} y={121} w={140} h={6} fill="#ffffff" o={0.95} />
+        <Line x={148} y={135} w={110} h={6} fill="#ffffff" o={0.7} />
+        {/* Read receipt */}
+        <g stroke="#ffffff" strokeOpacity="0.75" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M294 134 l4 4 l9 -10" />
+            <path d="M303 134 l4 4 l9 -10" />
+        </g>
+
+        {/* Quick replies, attached to the message the way an interactive
+            WhatsApp template renders them — the tell that this is an
+            assistant and not a person typing. */}
+        <path d="M148 152 H314" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="1" />
+        {[148, 234].map((x, i) => (
+            <g key={x}>
+                <rect
+                    x={x}
+                    y={158}
+                    width="78"
+                    height="16"
+                    rx="8"
+                    fill="#ffffff"
+                    fillOpacity="0.15"
+                    stroke="#ffffff"
+                    strokeOpacity="0.32"
+                />
+                <Line x={x + 17} y={163} w={44} h={6} fill="#ffffff" o={i === 0 ? 0.6 : 0.42} />
+            </g>
+        ))}
 
         {/* AI badge riding the reply's corner */}
-        <circle cx="156" cy="118" r="15" fill={`url(#${id('ink2')})`} filter={`url(#${id('soft')})`} />
-        <Spark cx={156} cy={118} r={7.5} />
+        <circle cx="132" cy="112" r="15" fill={`url(#${id('ink2')})`} filter={`url(#${id('soft')})`} />
+        <Spark cx={132} cy={112} r={7.5} />
 
         {/* Still typing */}
-        <rect x="66" y="160" width="84" height="34" rx="17" style={{ ...panel, ...edge }} />
+        <rect x="66" y="128" width="48" height="30" rx="15" style={{ ...panel, ...edge }} />
         {[0, 1, 2].map((i) => (
             <circle
                 key={i}
-                cx={86 + i * 14}
-                cy={177}
+                cx={78 + i * 12}
+                cy={143}
                 r="4.5"
                 fill="var(--brand)"
                 className="pa-blink"
