@@ -91,17 +91,16 @@ export default function CoFounderPage() {
                             Technical co-founder
                         </p>
                         <h1 className="text-display-xl font-bold font-display text-balance">
-                            <span className="text-gradient">Sometimes the right engagement</span>{' '}
-                            <span className="text-body">isn&apos;t a project — it&apos;s a partner</span>
+                            <span className="text-body">Let us be your</span>{' '}
+                            <span className="text-gradient sm:whitespace-nowrap">technical co-founder</span>
                         </h1>
                     </ScrollReveal>
                     <ScrollReveal delay={0.15}>
                         <p className="mx-auto mt-6 max-w-2xl text-lead text-muted text-pretty">
-                            We take on a small number of equity partnerships alongside our project
-                            work — owning the technical and product side full-time so you can run
-                            the rest of the business. This isn&apos;t a service we sell. There&apos;s
-                            no price on this page, because the only currency here is equity, and
-                            that&apos;s a conversation, not a quote.
+                            We build your AI product, mobile and web apps, and cloud architecture
+                            full-time from day one — owning engineering and early delivery for
+                            equity, so you can focus on customers, growth, and the business. No
+                            project fee here: equity is a partnership conversation, not a quote.
                         </p>
                     </ScrollReveal>
                 </div>

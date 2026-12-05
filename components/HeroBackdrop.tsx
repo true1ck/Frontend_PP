@@ -1,8 +1,8 @@
 export type HeroBackdropVariant = 'default' | 'co-founder' | 'home-light' | 'none';
 
-/** See-through transparent PNG elements (`pointer-events-none`, `z-0`) that frame
- *  hero sections in dark mode while letting `FluidBackground` show straight through
- *  them in light mode without blocking pointer events. */
+/** See-through B+C transparent PNG elements (`pointer-events-none`, `z-0`):
+ *  isometric frosted AI/App planes + peripheral telemetry traces confined strictly
+ *  to outer flanking margins so central copy always sits on an open, clean stage. */
 export default function HeroBackdrop({ variant = 'default' }: { variant?: HeroBackdropVariant }) {
     if (variant === 'none') return null;
 
@@ -10,64 +10,63 @@ export default function HeroBackdrop({ variant = 'default' }: { variant?: HeroBa
         return (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] overflow-hidden select-none">
                 <img
-                    src="/images/hero-elements/orb-ring-left.png"
+                    src="/images/hero-elements/tech-left-light.png"
                     alt=""
-                    width={960}
-                    height={960}
+                    width={420}
+                    height={760}
                     loading="eager"
-                    className="hero-el-slow hero-el-light-soft absolute -left-24 top-16 h-64 w-64 opacity-70 sm:-left-16 sm:h-80 sm:w-80 lg:left-2 lg:top-20 lg:h-[26rem] lg:w-[26rem]"
+                    className="hero-el-slow hidden lg:block absolute left-0 top-16 h-auto w-[280px] xl:w-[350px] 2xl:w-[400px] opacity-90"
                 />
                 <img
-                    src="/images/hero-elements/prism-cluster-right.png"
+                    src="/images/hero-elements/tech-right-light.png"
                     alt=""
-                    width={960}
-                    height={960}
+                    width={420}
+                    height={760}
                     loading="eager"
-                    className="hero-el hero-el-light-soft absolute -right-24 bottom-10 h-64 w-64 opacity-70 sm:-right-14 sm:h-80 sm:w-80 lg:right-4 lg:top-24 lg:h-[26rem] lg:w-[26rem]"
+                    className="hero-el hidden lg:block absolute right-0 top-16 h-auto w-[280px] xl:w-[350px] 2xl:w-[400px] opacity-90"
                 />
             </div>
         );
     }
 
+    const prefix = variant === 'co-founder' ? 'cofounder' : 'tech';
+
     return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden select-none md:block">
+            {/* Dark-mode flanking elements */}
             <img
-                src="/images/hero-elements/grid-crown.png"
+                src={`/images/hero-elements/${prefix}-left-dark.png`}
                 alt=""
-                width={1440}
-                height={560}
+                width={420}
+                height={760}
                 loading="eager"
-                className="hero-el-crown absolute left-1/2 top-4 w-[1100px] max-w-none -translate-x-1/2 opacity-80 sm:top-6 lg:w-[1380px]"
-            />
-
-            {variant === 'co-founder' && (
-                <div className="absolute left-1/2 top-16 w-[820px] -translate-x-1/2 sm:top-14 sm:w-[1060px] lg:top-12 lg:w-[1260px]">
-                    <img
-                        src="/images/hero-elements/cofounder-rings.png"
-                        alt=""
-                        width={1440}
-                        height={720}
-                        loading="eager"
-                        className="hero-el-slow h-auto w-full opacity-85"
-                    />
-                </div>
-            )}
-
-            <img
-                src="/images/hero-elements/orb-ring-left.png"
-                alt=""
-                width={960}
-                height={960}
-                loading="eager"
-                className="hero-el-slow hidden md:block absolute -left-28 top-14 h-72 w-72 opacity-65 lg:-left-16 lg:h-[24rem] lg:w-[24rem]"
+                className="theme-dark-only hero-el-slow absolute left-0 top-10 h-auto w-[210px] lg:w-[290px] xl:w-[355px] opacity-85"
             />
             <img
-                src="/images/hero-elements/prism-cluster-right.png"
+                src={`/images/hero-elements/${prefix}-right-dark.png`}
                 alt=""
-                width={960}
-                height={960}
+                width={420}
+                height={760}
                 loading="eager"
-                className="hero-el hidden md:block absolute -right-28 top-12 h-72 w-72 opacity-65 lg:-right-16 lg:h-[24rem] lg:w-[24rem]"
+                className="theme-dark-only hero-el absolute right-0 top-10 h-auto w-[210px] lg:w-[290px] xl:w-[355px] opacity-85"
+            />
+
+            {/* Light-mode flanking elements */}
+            <img
+                src={`/images/hero-elements/${prefix}-left-light.png`}
+                alt=""
+                width={420}
+                height={760}
+                loading="eager"
+                className="theme-light-only hero-el-slow absolute left-0 top-10 h-auto w-[210px] lg:w-[290px] xl:w-[355px] opacity-85"
+            />
+            <img
+                src={`/images/hero-elements/${prefix}-right-light.png`}
+                alt=""
+                width={420}
+                height={760}
+                loading="eager"
+                className="theme-light-only hero-el absolute right-0 top-10 h-auto w-[210px] lg:w-[290px] xl:w-[355px] opacity-85"
             />
         </div>
     );
