@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
                     { name: product.name, path: `/products/${product.slug}` },
                 ])}
             />
-            <Section size="hero" aura>
+            <Section size="hero" aura backdrop="none">
                 <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
                     <div className="text-center lg:col-span-6 lg:text-left">
                         <h1 className="text-display-xl font-bold font-display text-gradient pb-1">

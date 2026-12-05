@@ -7,6 +7,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import Button from './Button';
 import Price from './Price';
 import RegionCopy from './RegionCopy';
+import HeroBackdrop from './HeroBackdrop';
 import { heroPriceCompact } from '@/lib/content';
 import { useTheme } from '@/contexts/ThemeContext';
 
@@ -38,19 +39,21 @@ const Hero = () => {
 
   return (
     <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 pt-24 pb-16 sm:px-6 sm:pt-28 lg:px-8 lg:pt-32">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-purple-900/20 to-transparent" />
+      {/* Background wash: deep nebula in dark mode, airy see-through tint in light mode */}
+      <div className="hero-wash pointer-events-none absolute inset-0" />
 
       {/* Dark-mode hero background. The light-mode fluid simulation now lives in
           the root layout as a site-wide fixed layer (see FluidBackground), so
-          only the Three.js sphere is scoped to the hero. */}
+          only the Three.js sphere is scoped to the hero; light mode adds
+          see-through PNG accents so the live fluid canvas shines right through. */}
       {mounted && (
-        <div className="absolute inset-0 w-full h-full flex items-center justify-center">
+        <div className="pointer-events-none absolute inset-0 w-full h-full flex items-center justify-center">
           <div className={`${theme === 'dark' ? 'block' : 'hidden'} w-full h-full transform translate-y-8 sm:translate-y-12`}>
-            <Suspense fallback={<div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-purple-900/20 to-transparent" />}>
+            <Suspense fallback={<div className="hero-wash absolute inset-0" />}>
               <TechSphere />
             </Suspense>
           </div>
+          {theme === 'light' && <HeroBackdrop variant="home-light" />}
         </div>
       )}
 

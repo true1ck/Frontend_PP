@@ -84,7 +84,7 @@ export default function CoFounderPage() {
         <>
             <JsonLd data={breadcrumbSchema([{ name: 'Technical Co-Founder', path: '/co-founder' }])} />
 
-            <Section size="hero" aura>
+            <Section size="hero" aura backdrop="co-founder">
                 <div className="mx-auto max-w-3xl text-center">
                     <ScrollReveal variant="fadeIn">
                         <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-brand">
