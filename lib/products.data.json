@@ -1,0 +1,163 @@
+[
+  {
+    "slug": "pandapay",
+    "kind": "product",
+    "name": "PandaPay",
+    "tagline": "Know which card to use before you pay.",
+    "summary": "An app for India that tracks spending from bank SMS, shows what your cards earn and tells you which card to use.",
+    "status": "Closed testing",
+    "platforms": ["Android"],
+    "tech": ["Flutter", "Dart"],
+    "features": [
+      "Bank SMS become tidy transactions",
+      "See spending by category, merchant and month",
+      "See what each card earns and what you missed",
+      "Scan a UPI QR code and get a card suggestion",
+      "Split bills with friends",
+      "Asks for clear consent before reading any SMS"
+    ],
+    "frame": "phone",
+    "cover": null,
+    "shots": [],
+    "links": [],
+    "note": "PandaPay compares card rewards. It is not financial advice.",
+    "published": false,
+    "featured": true
+  },
+  {
+    "slug": "flockivo",
+    "kind": "product",
+    "name": "Flockivo",
+    "tagline": "A squad of nearby creators for a local business, at one price.",
+    "summary": "A platform that matches local businesses with nearby creators, with separate sites for both and an operations console.",
+    "status": "Demo",
+    "platforms": ["Web"],
+    "tech": ["FastAPI", "PostgreSQL", "Redis", "Celery", "Vite"],
+    "features": [
+      "Separate public sites for businesses and creators",
+      "Squad builder with reusable templates",
+      "Campaign pipeline board",
+      "Supply view by city and neighbourhood"
+    ],
+    "frame": "desktop",
+    "cover": null,
+    "shots": [],
+    "links": [],
+    "note": "Screens show demo data.",
+    "published": false,
+    "featured": true
+  },
+  {
+    "slug": "chain-room",
+    "kind": "product",
+    "name": "Chain Room",
+    "tagline": "A little physics puzzle: build the bounce.",
+    "summary": "A mobile-first gadget puzzle for web, Android and iOS. Guide the ball into the box with ramps, springs, bouncers and fans.",
+    "status": "In development",
+    "platforms": ["Web", "Android", "iOS"],
+    "tech": ["TypeScript", "HTML5 Canvas", "Vite", "Capacitor"],
+    "features": [
+      "Ramps, springs, bouncers and fans",
+      "Level map with star ratings",
+      "Hold the ball in the box for three seconds to win",
+      "Music, sound and vibration controls"
+    ],
+    "frame": "phone",
+    "cover": null,
+    "shots": [],
+    "links": [],
+    "note": "",
+    "published": false,
+    "featured": true
+  },
+  {
+    "slug": "pandapal",
+    "kind": "product",
+    "name": "PandaPal",
+    "tagline": "Plan your day with an AI calendar.",
+    "summary": "A calendar and meeting assistant with speech-to-text that works offline and AI meeting summaries.",
+    "status": "In development",
+    "platforms": ["Mobile"],
+    "tech": ["Flutter", "Whisper", "Gemma"],
+    "features": [
+      "Offline speech-to-text",
+      "AI meeting summaries",
+      "Calendar, projects and meetings in one place"
+    ],
+    "frame": "phone",
+    "cover": null,
+    "shots": [],
+    "links": [],
+    "note": "",
+    "published": false,
+    "featured": false
+  },
+  {
+    "slug": "quantboard",
+    "kind": "product",
+    "name": "QuantBoard",
+    "tagline": "Index options research on one screen.",
+    "summary": "A research dashboard for Indian index options with open interest on the chart, paper trading and a trade journal.",
+    "status": "In development",
+    "platforms": ["Web"],
+    "tech": ["Python", "FastAPI", "Next.js"],
+    "features": [
+      "Open interest drawn on the live chart",
+      "Max pain, put-call ratio, support and resistance",
+      "Paper trading and a trade journal"
+    ],
+    "frame": "desktop",
+    "cover": null,
+    "shots": [],
+    "links": [],
+    "note": "A research tool. Not investment advice.",
+    "published": false,
+    "featured": false
+  },
+  {
+    "slug": "pandapaste",
+    "kind": "product",
+    "name": "PandaPaste",
+    "tagline": "A lightweight clipboard manager for macOS.",
+    "summary": "Search and reuse your clipboard history from the macOS menu bar, with OCR previews for screenshots and a Favorites panel.",
+    "status": "In development",
+    "platforms": ["macOS"],
+    "tech": ["Swift"],
+    "features": [
+      "Search clipboard history by text, OCR text, source app or type",
+      "OCR text extraction for screenshots and copied images",
+      "Favorites panel, pinned items and history insights",
+      "Keyboard shortcuts from the menu bar"
+    ],
+    "frame": "desktop",
+    "cover": null,
+    "shots": [],
+    "links": [],
+    "note": "PandaPaste is our fork of Maccy by Alex Rodionov, used under the MIT licence. Our fork adds OCR previews for images, a Favorites panel, history insights and expanded search filters.",
+    "basedOn": "https://github.com/p0deje/Maccy",
+    "published": false,
+    "featured": false
+  },
+  {
+    "slug": "meshbeat",
+    "kind": "product",
+    "name": "Meshbeat",
+    "tagline": "Audio in sync across devices on one network.",
+    "summary": "A prototype console for synchronised audio on a local network, without the internet.",
+    "status": "Prototype",
+    "platforms": ["Desktop", "Mobile", "Web"],
+    "tech": ["Flutter", "Dart", "UDP"],
+    "features": [
+      "Finds devices on the local network",
+      "Syncs clocks between devices",
+      "Shows network layout and event logs"
+    ],
+    "frame": "desktop",
+    "cover": null,
+    "shots": [],
+    "links": [],
+    "note": "",
+    "published": false,
+    "featured": false
+  }
+]

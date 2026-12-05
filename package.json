@@ -12,6 +12,7 @@
     "start": "next start",
     "prod": "npm run build && npm start",
     "lint": "next lint",
+    "check": "node scripts/check-claims.mjs && node scripts/check-products.mjs",
     "install-deps": "npm install"
   },
   "dependencies": {
