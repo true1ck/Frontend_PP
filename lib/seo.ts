@@ -1,4 +1,5 @@
 import { SITE, services, faqs, caseStudies } from './content';
+import { products } from './products';
 
 /**
  * Structured-data builders.
@@ -181,6 +182,23 @@ export const caseStudiesSchema = {
             description: study.description,
             about: study.category,
             creator: { '@id': ORG_ID },
+        },
+    })),
+};
+
+export const productsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'PandaPath products',
+    itemListElement: products.map((product, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+            '@type': 'CreativeWork',
+            name: product.name,
+            description: product.summary,
+            url: `${SITE.url}/products/${product.slug}`,
+            ...(product.basedOn ? { isBasedOn: product.basedOn } : { creator: { '@id': ORG_ID } }),
         },
     })),
 };

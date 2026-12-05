@@ -1,0 +1,56 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import type { Product } from '@/lib/products';
+
+export default function ProductCard({ product }: { product: Product }) {
+    return (
+        <Link
+            href={`/products/${product.slug}`}
+            className="group glass card-interactive flex h-full flex-col overflow-hidden rounded-card"
+        >
+            {product.cover && (
+                <div className="relative aspect-[16/9] overflow-hidden bg-[var(--bg-subtle)]">
+                    <Image
+                        src={product.cover.src}
+                        alt={product.cover.alt}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+                    />
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg)]/45 via-transparent to-transparent"
+                    />
+                </div>
+            )}
+            <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-center justify-between gap-2">
+                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-brand">
+                        {product.status}
+                    </p>
+                    <ArrowRight
+                        className="h-4 w-4 text-subtle transition-all duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:text-brand"
+                        aria-hidden="true"
+                    />
+                </div>
+                <h3 className="mt-2 text-lg font-bold font-display text-body transition-colors group-hover:text-brand">
+                    {product.name}
+                </h3>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+                    {product.tagline}
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Platforms">
+                    {product.platforms.map((platform) => (
+                        <li
+                            key={platform}
+                            className="rounded-pill border border-[rgb(var(--border))] px-2.5 py-1 font-mono text-[0.65rem] text-subtle"
+                        >
+                            {platform}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </Link>
+    );
+}
