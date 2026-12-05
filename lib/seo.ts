@@ -171,7 +171,7 @@ export const servicesSchema = {
 export const caseStudiesSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'PandaPath case studies',
+    name: 'PandaPath sample builds',
     itemListElement: caseStudies.map((study, index) => ({
         '@type': 'ListItem',
         position: index + 1,

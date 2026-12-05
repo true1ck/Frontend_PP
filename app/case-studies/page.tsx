@@ -9,15 +9,14 @@ import { caseStudiesSchema, breadcrumbSchema, OG_IMAGE, OG_DEFAULTS } from '@/li
 import { SITE } from '@/lib/content';
 
 export const metadata: Metadata = {
-    title: 'AI Project Case Studies for Startups',
+    title: 'Sample Builds — What We Can Build',
     description:
-        'Real projects from PandaPath: AI chat assistants, RAG systems, analytics platforms and cloud migrations built for startups worldwide.',
+        'Examples of AI systems we build: chat assistants, document search, dashboards and more. Samples, not client projects.',
     alternates: { canonical: '/case-studies' },
     openGraph: {
         ...OG_DEFAULTS,
-        title: 'PandaPath Case Studies — AI Projects for Startups',
-        description:
-            'AI chat assistants, RAG knowledge systems, analytics platforms and cloud migrations delivered in 2–6 weeks.',
+        title: 'PandaPath Sample Builds',
+        description: 'Examples of the AI systems we build. Samples, not client projects.',
         url: `${SITE.url}/case-studies`,
         images: [OG_IMAGE],
     },
@@ -28,23 +27,24 @@ export default function CaseStudiesPage() {
     return (
         <>
             <JsonLd data={caseStudiesSchema} />
-            <JsonLd data={breadcrumbSchema([{ name: 'Case Studies', path: '/case-studies' }])} />
+            <JsonLd data={breadcrumbSchema([{ name: 'Sample Builds', path: '/case-studies' }])} />
 
             <Section size="hero" aura>
                 <div className="mx-auto max-w-3xl text-center">
                     <ScrollReveal variant="fadeIn">
                         <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-brand">
-                            Case studies
+                            Sample builds
                         </p>
                         <h1 className="text-display-xl font-bold font-display text-balance">
-                            <span className="text-gradient">Work we&apos;ve</span>{' '}
-                            <span className="text-body">actually shipped</span>
+                            <span className="text-gradient">What we</span>
+                            <span className="text-body">&apos;ll build for you</span>
                         </h1>
                     </ScrollReveal>
                     <ScrollReveal delay={0.15}>
                         <p className="mx-auto mt-6 max-w-2xl text-lead text-muted text-pretty">
-                            Client names are withheld under NDA. Everything else — the problem, the
-                            approach, the stack and the timeline — is exactly as delivered.
+                            These are examples of the systems we build. They are not past client
+                            projects. To see software we have made ourselves, visit our products
+                            page.
                         </p>
                     </ScrollReveal>
                 </div>

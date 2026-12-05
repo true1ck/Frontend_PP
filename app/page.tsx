@@ -37,7 +37,6 @@ export const metadata: Metadata = {
 const WhoWeAre = dynamic(() => import('@/components/WhoWeAre'));
 const ServicesOverview = dynamic(() => import('@/components/ServicesOverview'));
 const CoFounderTeaser = dynamic(() => import('@/components/CoFounderTeaser'));
-const FeaturedProjects = dynamic(() => import('@/components/FeaturedProjects'));
 const OurProcess = dynamic(() => import('@/components/OurProcess'));
 const FAQ = dynamic(() => import('@/components/FAQ'));
 const CallToAction = dynamic(() => import('@/components/CallToAction'));
@@ -54,7 +53,6 @@ export default function Home() {
       <WhoWeAre />
       <ServicesOverview />
       <CoFounderTeaser />
-      <FeaturedProjects />
       <OurProcess />
 
       <Section id="tech-stack" aura>

@@ -209,80 +209,12 @@ export const processSteps = [
     },
 ];
 
-/* ── Featured work (homepage) ───────────────────────────────────── */
-
-export interface Project {
-    slug: string;
-    title: string;
-    /** Honest sector descriptor — we don't invent client names. */
-    descriptor: string;
-    problem: string;
-    outcome: string;
-    metrics: { value: string; label: string }[];
-    technologies: string[];
-    artwork: ArtworkVariant;
-    category: string;
-}
-
-export const featuredProjects: Project[] = [
-    {
-        slug: 'whatsapp-sales-assistant',
-        title: 'WhatsApp Sales Assistant',
-        descriptor: 'D2C brand · Bangalore',
-        problem:
-            'Two staff were answering the same product questions on WhatsApp all day, and enquiries that arrived after 8pm went cold overnight.',
-        outcome:
-            'An assistant that handles catalogue questions, sizing and order status on its own, and hands the genuinely complex ones to a human with the conversation already summarised.',
-        metrics: [
-            { value: '24/7', label: 'response cover' },
-            { value: '3 sec', label: 'median first reply' },
-            { value: '2 wks', label: 'design to live' },
-        ],
-        technologies: ['WhatsApp API', 'Node.js', 'Claude', 'PostgreSQL'],
-        artwork: 'conversation',
-        category: 'AI',
-    },
-    {
-        slug: 'internal-knowledge-assistant',
-        title: 'Internal Knowledge Assistant',
-        descriptor: 'B2B SaaS · Mumbai',
-        problem:
-            'Support agents were digging through four years of scattered PDFs and Notion pages to answer a single customer ticket.',
-        outcome:
-            'A retrieval system over the whole document estate. Agents ask in plain English and get an answer with the source paragraph attached, so they can verify before they send.',
-        metrics: [
-            { value: '4 yrs', label: 'of docs indexed' },
-            { value: '100%', label: 'answers cite source' },
-            { value: '3 wks', label: 'design to live' },
-        ],
-        technologies: ['Python', 'Vector DB', 'RAG', 'Slack API'],
-        artwork: 'knowledge',
-        category: 'AI',
-    },
-    {
-        slug: 'operations-analytics-platform',
-        title: 'Operations Analytics Platform',
-        descriptor: 'Logistics startup · Delhi',
-        problem:
-            'Daily operating numbers lived in five spreadsheets that were reconciled by hand every morning before the standup.',
-        outcome:
-            'A live dashboard fed straight from their systems, with anomaly alerts that flag a route or depot drifting out of range before it turns into a customer complaint.',
-        metrics: [
-            { value: 'Live', label: 'replaces manual reports' },
-            { value: '5 → 1', label: 'sources consolidated' },
-            { value: '4 wks', label: 'design to live' },
-        ],
-        technologies: ['Next.js', 'Python', 'PostgreSQL', 'Redis'],
-        artwork: 'analytics',
-        category: 'Web',
-    },
-];
-
 /* ── Case studies ───────────────────────────────────────────────── */
 
 export interface CaseStudy {
     slug: string;
     title: string;
+    /** Always 'Sample build': these are not client projects. */
     descriptor: string;
     description: string;
     technologies: string[];
@@ -294,7 +226,7 @@ export const caseStudies: CaseStudy[] = [
     {
         slug: 'whatsapp-sales-assistant',
         title: 'WhatsApp Sales Assistant',
-        descriptor: 'D2C brand · Bangalore',
+        descriptor: 'Sample build',
         description:
             'A bilingual WhatsApp assistant handling catalogue questions, sizing and order status, escalating the complex cases to a human with context attached.',
         technologies: ['WhatsApp API', 'Node.js', 'Claude', 'PostgreSQL'],
@@ -304,9 +236,9 @@ export const caseStudies: CaseStudy[] = [
     {
         slug: 'internal-knowledge-assistant',
         title: 'Internal Knowledge Assistant',
-        descriptor: 'B2B SaaS · Mumbai',
+        descriptor: 'Sample build',
         description:
-            'Retrieval-augmented search across four years of support documentation, where every answer cites the paragraph it came from.',
+            'Retrieval-augmented search across support documentation, where every answer cites the paragraph it came from.',
         technologies: ['Python', 'Vector DB', 'RAG', 'Slack API'],
         category: 'AI',
         artwork: 'knowledge',
@@ -314,9 +246,9 @@ export const caseStudies: CaseStudy[] = [
     {
         slug: 'operations-analytics-platform',
         title: 'Operations Analytics Platform',
-        descriptor: 'Logistics startup · Delhi',
+        descriptor: 'Sample build',
         description:
-            'Live operational dashboard replacing a manual five-spreadsheet reconciliation, with anomaly alerts on routes and depots.',
+            'Live operational dashboard in place of manual spreadsheet reconciliation, with anomaly alerts on routes and depots.',
         technologies: ['Next.js', 'Python', 'PostgreSQL', 'Redis'],
         category: 'Web',
         artwork: 'analytics',
@@ -324,7 +256,7 @@ export const caseStudies: CaseStudy[] = [
     {
         slug: 'multi-vendor-marketplace',
         title: 'Multi-Vendor Marketplace',
-        descriptor: 'Retail group · Delhi',
+        descriptor: 'Sample build',
         description:
             'Marketplace with vendor onboarding, faceted search, split payments and inventory sync across sellers.',
         technologies: ['Next.js', 'GraphQL', 'PostgreSQL', 'Stripe'],
@@ -334,7 +266,7 @@ export const caseStudies: CaseStudy[] = [
     {
         slug: 'payments-mobile-app',
         title: 'Payments Mobile App',
-        descriptor: 'Fintech · Mumbai',
+        descriptor: 'Sample build',
         description:
             'Cross-platform money transfer app with biometric login, real-time transaction status and an auditable ledger.',
         technologies: ['React Native', 'Node.js', 'PostgreSQL', 'Stripe'],
@@ -344,7 +276,7 @@ export const caseStudies: CaseStudy[] = [
     {
         slug: 'clinic-management-system',
         title: 'Clinic Management System',
-        descriptor: 'Healthtech · Hyderabad',
+        descriptor: 'Sample build',
         description:
             'Patient records, appointment scheduling and video consultations in one system, with role-based access across clinics.',
         technologies: ['React', 'Node.js', 'PostgreSQL', 'WebRTC'],
@@ -354,9 +286,9 @@ export const caseStudies: CaseStudy[] = [
     {
         slug: 'cloud-migration',
         title: 'Cloud Migration & Cost Reduction',
-        descriptor: 'Enterprise · Bangalore',
+        descriptor: 'Sample build',
         description:
-            'Containerised a legacy on-premise stack and moved it to managed cloud with zero planned downtime and a smaller monthly bill.',
+            'Containerising a legacy on-premise stack and moving it to managed cloud, planned to avoid downtime.',
         technologies: ['Docker', 'Kubernetes', 'Terraform', 'GCP'],
         category: 'Cloud',
         artwork: 'cloud',
@@ -364,7 +296,7 @@ export const caseStudies: CaseStudy[] = [
     {
         slug: 'iot-monitoring-dashboard',
         title: 'IoT Monitoring Dashboard',
-        descriptor: 'Manufacturing · Pune',
+        descriptor: 'Sample build',
         description:
             'Real-time sensor telemetry from factory equipment with threshold alerting and predictive maintenance flags.',
         technologies: ['React', 'Python', 'MQTT', 'Time-series DB'],
@@ -394,7 +326,7 @@ export const faqs = [
     {
         question: 'Do you work with startups outside Bangalore?',
         answer:
-            'Yes. We are based in Bangalore and work with founders across India — Mumbai, Delhi NCR, Hyderabad, Pune and Chennai — as well as Indian founders operating abroad. Everything runs over calls and WhatsApp, so location has never been the constraint.',
+            'Yes. We are based in Bangalore and can work with founders anywhere in India or abroad. Everything runs over calls and WhatsApp, so location is not a constraint.',
     },
     {
         question: 'Who owns the code and the data?',
@@ -409,7 +341,7 @@ export const faqs = [
     {
         question: 'Can you integrate AI into an existing product?',
         answer:
-            'Yes. A large share of our work is adding AI features — search, chat, summarisation, recommendations or document processing — to products that already exist and already have users. We work against your current stack rather than asking you to rewrite it.',
+            'Yes. We can add AI features — search, chat, summarisation, recommendations or document processing — to a product you already have. We work against your current stack rather than asking you to rewrite it.',
     },
     {
         question: 'Should I build my own app myself, or hire someone to build it?',
