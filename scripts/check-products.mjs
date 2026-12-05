@@ -22,7 +22,7 @@ for (const p of products) {
   if (!p.published) continue;
   if (!p.cover) fail('published without a cover');
   if (!p.shots.length) fail('published without screenshots');
-  for (const s of [p.cover, p.heroImage, p.heroImageLight, ...p.shots].filter(Boolean)) {
+  for (const s of [p.cover, p.coverLight, p.heroImage, p.heroImageLight, ...p.shots].filter(Boolean)) {
     const file = at(`public${s.src}`);
     if (!existsSync(file)) { fail(`missing ${s.src}`); continue; }
     if (statSync(file).size > 300 * 1024) fail(`${s.src} is over 300 KB`);

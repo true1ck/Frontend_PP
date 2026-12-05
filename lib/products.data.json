@@ -115,6 +115,12 @@
       "alt": "PandaPay panda in green wallet beside real spending and card insights screens",
       "width": 1060,
       "height": 760
+    },
+    "coverLight": {
+      "src": "/images/products/pandapay/cover-light.webp",
+      "alt": "PandaPay mascot with cards and real spending tracker screens",
+      "width": 1280,
+      "height": 720
     }
   },
   {
@@ -212,15 +218,21 @@
     "featured": true,
     "heroImage": {
       "src": "/images/products/flockivo/hero.webp",
-      "alt": "Flockivo studio artwork beside real business portal and operations pipeline screens",
+      "alt": "Flockivo studio artwork beside real business portal and operations screens",
       "width": 1060,
       "height": 760
     },
     "heroImageLight": {
       "src": "/images/products/flockivo/hero-light.webp",
-      "alt": "Flockivo studio artwork beside real business portal and operations pipeline screens",
+      "alt": "Flockivo studio artwork beside real business portal and operations screens",
       "width": 1060,
       "height": 760
+    },
+    "coverLight": {
+      "src": "/images/products/flockivo/cover-light.webp",
+      "alt": "Flockivo creator platform landing page and operations console",
+      "width": 1280,
+      "height": 720
     }
   },
   {
@@ -329,6 +341,12 @@
       "alt": "Chain Room bouncing ball and spring beside real puzzle board and home screens",
       "width": 1060,
       "height": 760
+    },
+    "coverLight": {
+      "src": "/images/products/chain-room/cover-light.webp",
+      "alt": "Chain Room character, spring and real gameplay screens",
+      "width": 1280,
+      "height": 720
     }
   },
   {
@@ -456,6 +474,12 @@
       "alt": "PandaPal waving panda mascot beside real Dashboard and AI Calendar mobile screens",
       "width": 1060,
       "height": 760
+    },
+    "coverLight": {
+      "src": "/images/products/pandapal/cover-light.webp",
+      "alt": "PandaPal mascot alongside real Dashboard and AI Calendar screens",
+      "width": 1280,
+      "height": 720
     }
   },
   {
@@ -578,6 +602,12 @@
       "alt": "QuantBoard luminous candlestick backdrop beside real Nifty OI chart and live trading screens",
       "width": 1060,
       "height": 760
+    },
+    "coverLight": {
+      "src": "/images/products/quantboard/cover-light.webp",
+      "alt": "QuantBoard quantitative candles with real Nifty OI chart and trading terminal",
+      "width": 1280,
+      "height": 720
     }
   },
   {

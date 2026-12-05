@@ -16,11 +16,14 @@ export default function ProductCard({ product }: { product: Product }) {
                         alt={product.cover.alt}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover object-center transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+                        className="theme-dark-only object-cover object-center transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                     />
-                    <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg)]/45 via-transparent to-transparent"
+                    <Image
+                        src={(product.coverLight ?? product.cover).src}
+                        alt={(product.coverLight ?? product.cover).alt}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="theme-light-only object-cover object-center transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                     />
                 </div>
             )}
