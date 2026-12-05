@@ -16,7 +16,7 @@ export default function ProductCard({ product }: { product: Product }) {
                         alt={product.cover.alt}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+                        className="object-cover object-center transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                     />
                     <div
                         aria-hidden="true"
@@ -26,17 +26,14 @@ export default function ProductCard({ product }: { product: Product }) {
             )}
             <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center justify-between gap-2">
-                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-brand">
-                        {product.status}
-                    </p>
+                    <h3 className="text-lg font-bold font-display text-body transition-colors group-hover:text-brand">
+                        {product.name}
+                    </h3>
                     <ArrowRight
-                        className="h-4 w-4 text-subtle transition-all duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:text-brand"
+                        className="h-4 w-4 shrink-0 text-subtle transition-all duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:text-brand"
                         aria-hidden="true"
                     />
                 </div>
-                <h3 className="mt-2 text-lg font-bold font-display text-body transition-colors group-hover:text-brand">
-                    {product.name}
-                </h3>
                 <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
                     {product.tagline}
                 </p>

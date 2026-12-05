@@ -29,6 +29,8 @@ export interface Product {
     architecture?: ArchitectureBlock[];
     frame: 'phone' | 'desktop';
     cover: Shot | null;
+    heroImage?: Shot | null;
+    heroImageLight?: Shot | null;
     shots: Shot[];
     links: { label: string; href: string }[];
     note: string;

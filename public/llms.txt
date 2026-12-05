@@ -13,11 +13,11 @@ PandaPath is a small studio, not an agency with layers. Every project is scoped 
 
 ## Products
 
-- [PandaPay](https://pandapath.in/products/pandapay): An India-focused card advisor and spend tracker for Android and iOS that turns bank SMS into tidy transactions, compares card rewards, and recommends the right card at checkout. Closed testing.
-- [Flockivo](https://pandapath.in/products/flockivo): A full-stack web platform that pairs local businesses with hyper-local creator squads—complete with public business and creator portals, semantic matching, and an internal operations console. Demo.
-- [Chain Room](https://pandapath.in/products/chain-room): A cross-platform physics puzzle game built for Web, Android, and iOS from one shared TypeScript codebase—place ramps, springs, bouncers, and fans to hold the ball in the box for three seconds. In development.
-- [PandaPal](https://pandapath.in/products/pandapal): A privacy-first AI calendar, voice planner, and meeting assistant for Android, iOS, and macOS—running Whisper speech-to-text, Gemma LLM, and local RAG directly on your device. In development.
-- [QuantBoard](https://pandapath.in/products/quantboard): A real-time Indian index options research terminal for Web (with Android and iOS mobile apps planned), combining live Open Interest chart overlays, multi-factor morning briefs, paper trading, and historical market snapshots. In development.
+- [PandaPay](https://pandapath.in/products/pandapay): An India-focused card advisor and spend tracker for Android and iOS that turns bank SMS into tidy transactions, compares card rewards, and recommends the right card at checkout.
+- [Flockivo](https://pandapath.in/products/flockivo): A full-stack web platform that pairs local businesses with hyper-local creator squads—complete with public business and creator portals, semantic matching, and an internal operations console.
+- [Chain Room](https://pandapath.in/products/chain-room): A cross-platform physics puzzle game built for Web, Android, and iOS from one shared TypeScript codebase—place ramps, springs, bouncers, and fans to hold the ball in the box for three seconds.
+- [PandaPal](https://pandapath.in/products/pandapal): A privacy-first AI calendar, voice planner, and meeting assistant for Android, iOS, and macOS—running Whisper speech-to-text, Gemma LLM, and local RAG directly on your device.
+- [QuantBoard](https://pandapath.in/products/quantboard): A real-time Indian index options research terminal for Web (with Android and iOS mobile apps planned), combining live Open Interest chart overlays, multi-factor morning briefs, paper trading, and historical market snapshots.
 
 ## Technical Co-Founder
 

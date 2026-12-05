@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowRight, ArrowUpRight, Check, Layers, Cpu } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Layers, Cpu } from 'lucide-react';
 import Section from '@/components/Section';
 import SectionHeading from '@/components/SectionHeading';
 import ScreenshotGallery from '@/components/ScreenshotGallery';
@@ -41,6 +42,9 @@ export default async function ProductPage({ params }: Props) {
     const product = getProduct((await params).slug);
     if (!product) notFound();
 
+    const darkHero = product.heroImage;
+    const lightHero = product.heroImageLight ?? product.heroImage;
+
     return (
         <>
             <JsonLd
@@ -50,43 +54,97 @@ export default async function ProductPage({ params }: Props) {
                 ])}
             />
             <Section size="hero" aura>
-                <SectionHeading as="h1" eyebrow={product.status} title={product.name} description={product.tagline} />
-                <p className="mx-auto mt-6 max-w-prose text-center text-lead text-muted text-pretty">{product.summary}</p>
+                <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+                    <div className="text-center lg:col-span-6 lg:text-left">
+                        <h1 className="text-display-xl font-bold font-display text-gradient pb-1">
+                            {product.name}
+                        </h1>
+                        <p className="mt-4 text-subtitle font-medium text-body text-pretty">
+                            {product.tagline}
+                        </p>
+                        <p className="mx-auto mt-4 max-w-prose text-lead text-muted text-pretty lg:mx-0">
+                            {product.summary}
+                        </p>
 
-                <ul className="mt-7 flex flex-wrap items-center justify-center gap-2" aria-label="Supported platforms">
-                    {product.platforms.map((platform) => (
-                        <li
-                            key={platform}
-                            className="rounded-pill border border-[rgb(var(--border-strong))] bg-[rgb(var(--surface))] px-3.5 py-1 font-mono text-xs text-body"
+                        <ul
+                            className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
+                            aria-label="Supported platforms"
                         >
-                            {platform}
-                        </li>
-                    ))}
-                    {product.plannedPlatforms && product.plannedPlatforms.length > 0 && (
-                        <li className="rounded-pill border border-dashed border-[rgb(var(--border-strong))] bg-[rgb(var(--surface))] px-3.5 py-1 font-mono text-xs text-subtle">
-                            Planned: {product.plannedPlatforms.join(' · ')}
-                        </li>
-                    )}
-                </ul>
+                            {product.platforms.map((platform) => (
+                                <li
+                                    key={platform}
+                                    className="rounded-pill border border-[rgb(var(--border-strong))] bg-[rgb(var(--surface))] px-3.5 py-1 font-mono text-xs text-body"
+                                >
+                                    {platform}
+                                </li>
+                            ))}
+                            {product.plannedPlatforms && product.plannedPlatforms.length > 0 && (
+                                <li className="rounded-pill border border-dashed border-[rgb(var(--border-strong))] bg-[rgb(var(--surface))] px-3.5 py-1 font-mono text-xs text-subtle">
+                                    Planned: {product.plannedPlatforms.join(' · ')}
+                                </li>
+                            )}
+                        </ul>
 
-                {product.links.length > 0 && (
-                    <div className="mt-8 flex flex-wrap justify-center gap-4">
-                        {product.links.map((link) => (
-                            <a
-                                key={link.href}
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-brand transition-opacity hover:opacity-80"
+                        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
+                            <Button
+                                href="/contact"
+                                variant="primary"
+                                size="lg"
+                                trailingIcon={<ArrowRight className="h-4 w-4" />}
                             >
-                                {link.label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                            </a>
-                        ))}
+                                Build something like this
+                            </Button>
+                            <Button
+                                href="#screens"
+                                variant="outline"
+                                size="lg"
+                                trailingIcon={<ArrowDown className="h-4 w-4" />}
+                            >
+                                Explore screens
+                            </Button>
+                        </div>
+
+                        {product.links.length > 0 && (
+                            <div className="mt-6 flex flex-wrap justify-center gap-4 lg:justify-start">
+                                {product.links.map((link) => (
+                                    <a
+                                        key={link.href}
+                                        href={link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-opacity hover:opacity-80"
+                                    >
+                                        {link.label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                                    </a>
+                                ))}
+                            </div>
+                        )}
                     </div>
-                )}
+
+                    {darkHero && lightHero && (
+                        <div className="relative mx-auto w-full max-w-2xl lg:col-span-6 lg:max-w-none">
+                            <Image
+                                src={darkHero.src}
+                                alt={darkHero.alt}
+                                width={darkHero.width}
+                                height={darkHero.height}
+                                priority
+                                className="theme-dark-only h-auto w-full select-none"
+                            />
+                            <Image
+                                src={lightHero.src}
+                                alt={lightHero.alt}
+                                width={lightHero.width}
+                                height={lightHero.height}
+                                priority
+                                className="theme-light-only h-auto w-full select-none"
+                            />
+                        </div>
+                    )}
+                </div>
             </Section>
 
-            <Section size="sm">
+            <Section id="screens" size="sm">
                 <SectionHeading
                     eyebrow="Inside the build"
                     title="Product screens"

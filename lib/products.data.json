@@ -52,9 +52,9 @@
     "frame": "phone",
     "cover": {
       "src": "/images/products/pandapay/cover.webp",
-      "alt": "PandaPay logo, a panda in a green wallet, beside the product name",
-      "width": 1024,
-      "height": 500
+      "alt": "PandaPay mascot with cards and real spending tracker screens",
+      "width": 1280,
+      "height": 720
     },
     "shots": [
       {
@@ -103,7 +103,19 @@
     "links": [],
     "note": "PandaPay compares card rewards. It is not financial advice.",
     "published": true,
-    "featured": true
+    "featured": true,
+    "heroImage": {
+      "src": "/images/products/pandapay/hero.webp",
+      "alt": "PandaPay panda in green wallet beside real spending and card insights screens",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/pandapay/hero-light.webp",
+      "alt": "PandaPay panda in green wallet beside real spending and card insights screens",
+      "width": 1060,
+      "height": 760
+    }
   },
   {
     "slug": "flockivo",
@@ -158,9 +170,9 @@
     "frame": "desktop",
     "cover": {
       "src": "/images/products/flockivo/cover.webp",
-      "alt": "Flockivo home page offering six nearby creators at one fixed price",
-      "width": 1440,
-      "height": 900
+      "alt": "Flockivo creator platform landing page and operations console",
+      "width": 1280,
+      "height": 720
     },
     "shots": [
       {
@@ -197,7 +209,19 @@
     "links": [],
     "note": "Screens show demo data.",
     "published": true,
-    "featured": true
+    "featured": true,
+    "heroImage": {
+      "src": "/images/products/flockivo/hero.webp",
+      "alt": "Flockivo studio artwork beside real business portal and operations pipeline screens",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/flockivo/hero-light.webp",
+      "alt": "Flockivo studio artwork beside real business portal and operations pipeline screens",
+      "width": 1060,
+      "height": 760
+    }
   },
   {
     "slug": "chain-room",
@@ -254,9 +278,9 @@
     "frame": "phone",
     "cover": {
       "src": "/images/products/chain-room/cover.webp",
-      "alt": "Four Chain Room screens: home, level map, puzzle board and level complete",
-      "width": 1600,
-      "height": 837
+      "alt": "Chain Room character, spring and real gameplay screens",
+      "width": 1280,
+      "height": 720
     },
     "shots": [
       {
@@ -293,7 +317,19 @@
     "links": [],
     "note": "",
     "published": true,
-    "featured": true
+    "featured": true,
+    "heroImage": {
+      "src": "/images/products/chain-room/hero.webp",
+      "alt": "Chain Room bouncing ball and spring beside real puzzle board and home screens",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/chain-room/hero-light.webp",
+      "alt": "Chain Room bouncing ball and spring beside real puzzle board and home screens",
+      "width": 1060,
+      "height": 760
+    }
   },
   {
     "slug": "pandapal",
@@ -351,9 +387,9 @@
     "frame": "phone",
     "cover": {
       "src": "/images/products/pandapal/cover.webp",
-      "alt": "Four PandaPal screens: dashboard, AI calendar, voice assistant listening, and life areas",
-      "width": 1600,
-      "height": 900
+      "alt": "PandaPal mascot alongside real Dashboard and AI Calendar screens",
+      "width": 1280,
+      "height": 720
     },
     "shots": [
       {
@@ -408,7 +444,19 @@
     "links": [],
     "note": "",
     "published": true,
-    "featured": false
+    "featured": false,
+    "heroImage": {
+      "src": "/images/products/pandapal/hero.webp",
+      "alt": "PandaPal waving panda mascot beside real Dashboard and AI Calendar mobile screens",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/pandapal/hero-light.webp",
+      "alt": "PandaPal waving panda mascot beside real Dashboard and AI Calendar mobile screens",
+      "width": 1060,
+      "height": 760
+    }
   },
   {
     "slug": "quantboard",
@@ -467,9 +515,9 @@
     "frame": "desktop",
     "cover": {
       "src": "/images/products/quantboard/cover.webp",
-      "alt": "QuantBoard chart of the Nifty index with open interest levels",
-      "width": 1122,
-      "height": 477
+      "alt": "QuantBoard quantitative candles with real Nifty OI chart and trading terminal",
+      "width": 1280,
+      "height": 720
     },
     "shots": [
       {
@@ -518,7 +566,19 @@
     "links": [],
     "note": "A research tool. Not investment advice.",
     "published": true,
-    "featured": false
+    "featured": false,
+    "heroImage": {
+      "src": "/images/products/quantboard/hero.webp",
+      "alt": "QuantBoard luminous candlestick backdrop beside real Nifty OI chart and live trading screens",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/quantboard/hero-light.webp",
+      "alt": "QuantBoard luminous candlestick backdrop beside real Nifty OI chart and live trading screens",
+      "width": 1060,
+      "height": 760
+    }
   },
   {
     "slug": "pandapaste",

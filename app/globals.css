@@ -252,6 +252,12 @@ body {
   /* Vertical rhythm tiers — replaces ad-hoc py-8 everywhere */
   .section-y    { padding-block: clamp(3.5rem, 7vw, 7rem); }
   .section-y-sm { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+
+  /* Theme-aware media swaps without hydration flash */
+  .theme-dark-only { display: block; }
+  .theme-light-only { display: none; }
+  html.light .theme-dark-only { display: none; }
+  html.light .theme-light-only { display: block; }
 }
 
 /* ============================================================
