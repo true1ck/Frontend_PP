@@ -6,8 +6,13 @@
     "tagline": "Know which card to use before you pay.",
     "summary": "An app for India that tracks spending from bank SMS, shows what your cards earn and tells you which card to use.",
     "status": "Closed testing",
-    "platforms": ["Android"],
-    "tech": ["Flutter", "Dart"],
+    "platforms": [
+      "Android"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart"
+    ],
     "features": [
       "Bank SMS become tidy transactions",
       "See spending by category, merchant and month",
@@ -17,11 +22,59 @@
       "Asks for clear consent before reading any SMS"
     ],
     "frame": "phone",
-    "cover": null,
-    "shots": [],
+    "cover": {
+      "src": "/images/products/pandapay/cover.webp",
+      "alt": "PandaPay logo, a panda in a green wallet, beside the product name",
+      "width": 1024,
+      "height": 500
+    },
+    "shots": [
+      {
+        "src": "/images/products/pandapay/home.webp",
+        "alt": "PandaPay home screen with a spending ring, money in and out, and quick actions",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapay/insights.webp",
+        "alt": "PandaPay insights screen showing rewards earned and missed",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapay/activity.webp",
+        "alt": "PandaPay activity list where bank messages appear as tidy transactions",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapay/spending.webp",
+        "alt": "PandaPay spending screen with a category ring for the month",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapay/wallet.webp",
+        "alt": "PandaPay wallet screen with credit cards, utilisation and points",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapay/splits.webp",
+        "alt": "PandaPay split screen showing what a friend owes and a settle button",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapay/privacy.webp",
+        "alt": "PandaPay screen explaining that messages stay on the phone",
+        "width": 720,
+        "height": 1280
+      }
+    ],
     "links": [],
     "note": "PandaPay compares card rewards. It is not financial advice.",
-    "published": false,
+    "published": true,
     "featured": true
   },
   {
@@ -31,8 +84,16 @@
     "tagline": "A squad of nearby creators for a local business, at one price.",
     "summary": "A platform that matches local businesses with nearby creators, with separate sites for both and an operations console.",
     "status": "Demo",
-    "platforms": ["Web"],
-    "tech": ["FastAPI", "PostgreSQL", "Redis", "Celery", "Vite"],
+    "platforms": [
+      "Web"
+    ],
+    "tech": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "Vite"
+    ],
     "features": [
       "Separate public sites for businesses and creators",
       "Squad builder with reusable templates",
@@ -40,11 +101,47 @@
       "Supply view by city and neighbourhood"
     ],
     "frame": "desktop",
-    "cover": null,
-    "shots": [],
+    "cover": {
+      "src": "/images/products/flockivo/cover.webp",
+      "alt": "Flockivo home page offering six nearby creators at one fixed price",
+      "width": 1440,
+      "height": 900
+    },
+    "shots": [
+      {
+        "src": "/images/products/flockivo/for-business.webp",
+        "alt": "Flockivo page for businesses with a sample creator squad card",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/flockivo/for-creators.webp",
+        "alt": "Flockivo page for creators beside a content profile card",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/flockivo/pipeline.webp",
+        "alt": "Flockivo operations console showing the campaign pipeline board",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/flockivo/templates.webp",
+        "alt": "Flockivo operations console showing reusable squad templates",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/flockivo/supply.webp",
+        "alt": "Flockivo operations console showing creator supply by neighbourhood",
+        "width": 1440,
+        "height": 900
+      }
+    ],
     "links": [],
     "note": "Screens show demo data.",
-    "published": false,
+    "published": true,
     "featured": true
   },
   {
@@ -54,8 +151,17 @@
     "tagline": "A little physics puzzle: build the bounce.",
     "summary": "A mobile-first gadget puzzle for web, Android and iOS. Guide the ball into the box with ramps, springs, bouncers and fans.",
     "status": "In development",
-    "platforms": ["Web", "Android", "iOS"],
-    "tech": ["TypeScript", "HTML5 Canvas", "Vite", "Capacitor"],
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS"
+    ],
+    "tech": [
+      "TypeScript",
+      "HTML5 Canvas",
+      "Vite",
+      "Capacitor"
+    ],
     "features": [
       "Ramps, springs, bouncers and fans",
       "Level map with star ratings",
@@ -63,11 +169,47 @@
       "Music, sound and vibration controls"
     ],
     "frame": "phone",
-    "cover": null,
-    "shots": [],
+    "cover": {
+      "src": "/images/products/chain-room/cover.webp",
+      "alt": "Four Chain Room screens: home, level map, puzzle board and level complete",
+      "width": 1600,
+      "height": 837
+    },
+    "shots": [
+      {
+        "src": "/images/products/chain-room/home.webp",
+        "alt": "Chain Room home screen with a bouncing character and a play button",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/images/products/chain-room/map.webp",
+        "alt": "Chain Room level map winding through a sunny workshop",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/images/products/chain-room/board.webp",
+        "alt": "Chain Room puzzle board with ramps, a spring and a fan",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/images/products/chain-room/win.webp",
+        "alt": "Chain Room level complete screen with three stars",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/images/products/chain-room/gadgets.webp",
+        "alt": "Chain Room gadget guide listing ramp, spring, bouncer and fan",
+        "width": 420,
+        "height": 908
+      }
+    ],
     "links": [],
     "note": "",
-    "published": false,
+    "published": true,
     "featured": true
   },
   {
@@ -77,19 +219,67 @@
     "tagline": "Plan your day with an AI calendar.",
     "summary": "A calendar and meeting assistant with speech-to-text that works offline and AI meeting summaries.",
     "status": "In development",
-    "platforms": ["Mobile"],
-    "tech": ["Flutter", "Whisper", "Gemma"],
+    "platforms": [
+      "Mobile"
+    ],
+    "tech": [
+      "Flutter",
+      "Whisper",
+      "Gemma"
+    ],
     "features": [
       "Offline speech-to-text",
       "AI meeting summaries",
       "Calendar, projects and meetings in one place"
     ],
     "frame": "phone",
-    "cover": null,
-    "shots": [],
+    "cover": {
+      "src": "/images/products/pandapal/cover.webp",
+      "alt": "PandaPal panda mascot beside a phone showing the calendar",
+      "width": 1600,
+      "height": 800
+    },
+    "shots": [
+      {
+        "src": "/images/products/pandapal/dashboard.webp",
+        "alt": "PandaPal dashboard with the headline Plan your day with AI",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapal/assistant.webp",
+        "alt": "PandaPal voice assistant with the headline Just say it",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapal/calendar.webp",
+        "alt": "PandaPal month calendar with the headline One calendar, zero chaos",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/pandapal/listening.webp",
+        "alt": "PandaPal assistant listening, shown on a phone",
+        "width": 720,
+        "height": 1290
+      },
+      {
+        "src": "/images/products/pandapal/life-areas.webp",
+        "alt": "PandaPal life areas screen with work and personal projects",
+        "width": 720,
+        "height": 1290
+      },
+      {
+        "src": "/images/products/pandapal/meetings.webp",
+        "alt": "PandaPal meetings screen with a record button",
+        "width": 720,
+        "height": 1290
+      }
+    ],
     "links": [],
     "note": "",
-    "published": false,
+    "published": true,
     "featured": false
   },
   {
@@ -99,19 +289,49 @@
     "tagline": "Index options research on one screen.",
     "summary": "A research dashboard for Indian index options with open interest on the chart, paper trading and a trade journal.",
     "status": "In development",
-    "platforms": ["Web"],
-    "tech": ["Python", "FastAPI", "Next.js"],
+    "platforms": [
+      "Web"
+    ],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Next.js"
+    ],
     "features": [
       "Open interest drawn on the live chart",
       "Max pain, put-call ratio, support and resistance",
       "Paper trading and a trade journal"
     ],
     "frame": "desktop",
-    "cover": null,
-    "shots": [],
+    "cover": {
+      "src": "/images/products/quantboard/cover.webp",
+      "alt": "QuantBoard chart of the Nifty index with open interest levels",
+      "width": 1122,
+      "height": 477
+    },
+    "shots": [
+      {
+        "src": "/images/products/quantboard/oi-chart.webp",
+        "alt": "QuantBoard chart with max pain, put-call ratio, support and resistance",
+        "width": 1122,
+        "height": 477
+      },
+      {
+        "src": "/images/products/quantboard/morning-brief.webp",
+        "alt": "QuantBoard morning brief showing session time blocks, multi-timeframe trend and directional probability",
+        "width": 1122,
+        "height": 557
+      },
+      {
+        "src": "/images/products/quantboard/paper-manual.webp",
+        "alt": "QuantBoard paper trading screen with live option chain and order ticket",
+        "width": 1122,
+        "height": 557
+      }
+    ],
     "links": [],
     "note": "A research tool. Not investment advice.",
-    "published": false,
+    "published": true,
     "featured": false
   },
   {
@@ -121,8 +341,12 @@
     "tagline": "A lightweight clipboard manager for macOS.",
     "summary": "Search and reuse your clipboard history from the macOS menu bar, with OCR previews for screenshots and a Favorites panel.",
     "status": "In development",
-    "platforms": ["macOS"],
-    "tech": ["Swift"],
+    "platforms": [
+      "macOS"
+    ],
+    "tech": [
+      "Swift"
+    ],
     "features": [
       "Search clipboard history by text, OCR text, source app or type",
       "OCR text extraction for screenshots and copied images",
@@ -145,8 +369,16 @@
     "tagline": "Audio in sync across devices on one network.",
     "summary": "A prototype console for synchronised audio on a local network, without the internet.",
     "status": "Prototype",
-    "platforms": ["Desktop", "Mobile", "Web"],
-    "tech": ["Flutter", "Dart", "UDP"],
+    "platforms": [
+      "Desktop",
+      "Mobile",
+      "Web"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "UDP"
+    ],
     "features": [
       "Finds devices on the local network",
       "Syncs clocks between devices",
