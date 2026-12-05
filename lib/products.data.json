@@ -4,22 +4,50 @@
     "kind": "product",
     "name": "PandaPay",
     "tagline": "Know which card to use before you pay.",
-    "summary": "An app for India that tracks spending from bank SMS, shows what your cards earn and tells you which card to use.",
+    "summary": "An India-focused card advisor and spend tracker for Android and iOS that turns bank SMS into tidy transactions, compares card rewards, and recommends the right card at checkout.",
+    "overview": [
+      "Most people in India carry three or four credit and debit cards with rotating caps, monthly spend milestones, and RuPay-only UPI rules—so guessing at the counter leaves rewards on the table or causes declined payments.",
+      "PandaPay solves this at the moment you pay. Scan any merchant UPI QR code or search a merchant and the app ranks your cards by expected reward value, remaining monthly cap, and eligibility—completely offline on your phone without ever storing card numbers.",
+      "Behind the scenes, an explicit-consent on-device SMS parser turns bank alerts into categorised transactions (filtering out OTPs locally), tracks credit utilisation and missed rewards, and powers friend bill-splitting and synced insights across devices."
+    ],
     "status": "Closed testing",
     "platforms": [
-      "Android"
+      "Android",
+      "iOS"
     ],
     "tech": [
       "Flutter",
-      "Dart"
+      "Dart",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "SQLite"
     ],
     "features": [
-      "Bank SMS become tidy transactions",
-      "See spending by category, merchant and month",
-      "See what each card earns and what you missed",
-      "Scan a UPI QR code and get a card suggestion",
-      "Split bills with friends",
-      "Asks for clear consent before reading any SMS"
+      "On-device bank SMS parsing into categorised transactions (with explicit user consent and OTP exclusion)",
+      "UPI QR scanner that detects merchant category codes and filters RuPay-eligible cards before handoff",
+      "Reward insights showing points earned, caps remaining, and missed rewards per payment",
+      "Card wallet tracking billing cycles, credit utilisation, and milestone progress without storing card numbers",
+      "Shared expenses and one-tap bill splits with friends",
+      "Offline-first local SQLite engine backed by a shared Dart reward-ranking domain package"
+    ],
+    "architecture": [
+      {
+        "area": "Mobile Client",
+        "summary": "Built in Flutter and Dart for Android and iOS with local SQLite persistence, UPI QR scanning, and an offline recommendation engine."
+      },
+      {
+        "area": "Shared Domain Core",
+        "summary": "A shared Dart package (pandapay_domain) powers card ranking, cap math, and reward validation identically across the mobile app and admin console."
+      },
+      {
+        "area": "Privacy-First Ingestion",
+        "summary": "Bank SMS alerts are parsed locally on the phone after explicit permission; OTPs stay excluded and only structured transaction fields sync."
+      },
+      {
+        "area": "API & Data Layer",
+        "summary": "Node.js and Express backend over PostgreSQL with JWT session auth, row-level security isolation, and background reward workers."
+      }
     ],
     "frame": "phone",
     "cover": {
@@ -82,7 +110,12 @@
     "kind": "product",
     "name": "Flockivo",
     "tagline": "A squad of nearby creators for a local business, at one price.",
-    "summary": "A platform that matches local businesses with nearby creators, with separate sites for both and an operations console.",
+    "summary": "A full-stack web platform that pairs local businesses with hyper-local creator squads—complete with public business and creator portals, semantic matching, and an internal operations console.",
+    "overview": [
+      "Local cafés, salons, and retail stores want neighbourhood reach without negotiating with dozens of individual influencers, while micro-creators want reliable briefs and guaranteed escrow payouts.",
+      "Flockivo packages hyper-local creator marketing into one fixed-price squad. Businesses pick a goal and neighbourhood, creators receive structured briefs and media-kit analytics, and funds stay in escrow until deliverables go live.",
+      "Under the hood, the platform connects separate React/Vite web apps for businesses, creators, and internal ops to an async Python backend that scores creator-niche similarity with pgvector embeddings and manages the full campaign lifecycle."
+    ],
     "status": "Demo",
     "platforms": [
       "Web"
@@ -90,15 +123,37 @@
     "tech": [
       "FastAPI",
       "PostgreSQL",
+      "pgvector",
       "Redis",
       "Celery",
+      "React",
+      "TypeScript",
       "Vite"
     ],
     "features": [
-      "Separate public sites for businesses and creators",
-      "Squad builder with reusable templates",
-      "Campaign pipeline board",
-      "Supply view by city and neighbourhood"
+      "Separate public web experiences for local businesses and neighbourhood creators",
+      "Two-stage squad matching combining eligibility rules with pgvector semantic niche centroids and trust scores",
+      "Operations console with reusable squad templates, proposal tracking, and a Kanban campaign pipeline",
+      "City and neighbourhood supply heatmaps with territory density checks and waitlists",
+      "Automated media-kit generation, QR redemption tracking links, and deliverable verification"
+    ],
+    "architecture": [
+      {
+        "area": "Multi-Surface Web Frontend",
+        "summary": "Three focused React, TypeScript, and Vite interfaces: the business landing flow, creator portal/media kit, and internal operations console."
+      },
+      {
+        "area": "Semantic Matching Engine",
+        "summary": "FastAPI service running two-stage squad ranking using PostgreSQL + pgvector cosine similarity, trust scores, and diversity re-ranking."
+      },
+      {
+        "area": "Async Workers & Queues",
+        "summary": "Redis and Celery handle creator analysis queues, metrics sync, compliance checks, and PDF/QR asset generation."
+      },
+      {
+        "area": "Operations & Escrow Workflows",
+        "summary": "State-machine campaign transitions, audit logging, territory supply management, and role-scoped API authentication."
+      }
     ],
     "frame": "desktop",
     "cover": {
@@ -149,7 +204,12 @@
     "kind": "product",
     "name": "Chain Room",
     "tagline": "A little physics puzzle: build the bounce.",
-    "summary": "A mobile-first gadget puzzle for web, Android and iOS. Guide the ball into the box with ramps, springs, bouncers and fans.",
+    "summary": "A cross-platform physics puzzle game built for Web, Android, and iOS from one shared TypeScript codebase—place ramps, springs, bouncers, and fans to hold the ball in the box for three seconds.",
+    "overview": [
+      "Chain Room is an arcade gadget puzzle designed for instant play across phones and browsers without requiring a signup wall. Every level gives you a finite kit of ramps, springs, bouncers, and fans to route a bouncing ball into the target box and keep it inside for three continuous seconds.",
+      "To keep gameplay deterministic across browsers, Android, and iOS—and verifiable on the server for friend challenges—we built the core physics and level rules as a framework-free TypeScript package rendered onto an HTML5 Canvas.",
+      "Players can play completely offline with local IndexedDB persistence, replay attempts, toggle 2× simulation speed, and share level challenge links that compare stars, gadgets used, and completion times against friends."
+    ],
     "status": "In development",
     "platforms": [
       "Web",
@@ -160,13 +220,36 @@
       "TypeScript",
       "HTML5 Canvas",
       "Vite",
-      "Capacitor"
+      "Capacitor",
+      "Express",
+      "PostgreSQL",
+      "Firebase Auth"
     ],
     "features": [
-      "Ramps, springs, bouncers and fans",
-      "Level map with star ratings",
-      "Hold the ball in the box for three seconds to win",
-      "Music, sound and vibration controls"
+      "Four interactive physics gadgets—ramps, springs, bouncers, and directional fans—with flip and undo controls",
+      "Illustrated Sunny Workshop journey map with par targets, three-star ratings, and 2× playback speed",
+      "Three-second continuous capture timer inside the goal box to validate each solution",
+      "Shareable friend challenge links comparing stars, gadget count, and run time without altering campaign saves",
+      "Play-first guest experience with local persistence and optional Google/Apple account linking",
+      "Procedural Web Audio sound effects, music, vibration haptics, and accessible keyboard controls"
+    ],
+    "architecture": [
+      {
+        "area": "Deterministic Core",
+        "summary": "Shared TypeScript physics and level-validation engine run identically on the client canvas and the backend attempt verifier."
+      },
+      {
+        "area": "Cross-Platform Shells",
+        "summary": "Bundled with Vite for the web and packaged into native Android and iOS apps via Capacitor from the same codebase."
+      },
+      {
+        "area": "Local-First Storage",
+        "summary": "IndexedDB and Capacitor Preferences save runs and replays immediately offline, syncing cursor-based attempts when signed in."
+      },
+      {
+        "area": "Challenge API",
+        "summary": "Express and PostgreSQL backend with Firebase authentication supporting deep-linked friend challenges and replay verification."
+      }
     ],
     "frame": "phone",
     "cover": {
@@ -216,57 +299,84 @@
     "slug": "pandapal",
     "kind": "product",
     "name": "PandaPal",
-    "tagline": "Plan your day with an AI calendar.",
-    "summary": "A calendar and meeting assistant with speech-to-text that works offline and AI meeting summaries.",
+    "tagline": "Plan your day with an on-device AI calendar and meeting assistant.",
+    "summary": "A privacy-first AI calendar, voice planner, and meeting assistant for Android, iOS, and macOS—running Whisper speech-to-text, Gemma LLM, and local RAG directly on your device.",
+    "overview": [
+      "Most AI meeting and calendar assistants stream private conversations to third-party servers or drop visible bots into calls. PandaPal takes the opposite approach: speech transcription, semantic retrieval, and schedule extraction can run 100% locally on your phone or Mac, even with zero internet connectivity.",
+      "You can record in-person or online meetings, generate structured summaries and action items, speak natural requests like scheduling or rescheduling tasks, and review an audio-narrated Daily Brief across your work and personal Life CRM areas.",
+      "To stop LLMs from hallucinating calendar events, PandaPal pairs a deterministic Dart intent orchestrator with on-device Gemma, Whisper (ggml), and ONNX MiniLM models—plus optional user-selected cloud routing (Gemini) and encrypted Supabase sync across Android, iOS, and macOS."
+    ],
     "status": "In development",
     "platforms": [
-      "Mobile"
+      "Android",
+      "iOS",
+      "macOS"
     ],
     "tech": [
       "Flutter",
+      "Dart",
+      "Gemma",
       "Whisper",
-      "Gemma"
+      "ONNX MiniLM",
+      "Drift SQLite",
+      "Node.js",
+      "Supabase"
     ],
     "features": [
-      "Offline speech-to-text",
-      "AI meeting summaries",
-      "Calendar, projects and meetings in one place"
+      "Offline Whisper (ggml) speech-to-text for voice commands and long-form meeting recordings",
+      "On-device Gemma LLM and ONNX MiniLM embeddings for private summaries and transcript Q&A",
+      "Deterministic intent orchestrator with inline confirmation cards before creating or editing events",
+      "Unified Dashboard, AI Month Calendar, Projects & Subtasks, Life CRM, and full-screen Meeting Alarms",
+      "Daily Brief cards with built-in text-to-speech playback and customizable appearance themes",
+      "Flexible AI router supporting local on-device models or opt-in cloud providers, plus OTP/JWT sync"
+    ],
+    "architecture": [
+      {
+        "area": "On-Device AI Stack",
+        "summary": "Bundles whisper_ggml for offline STT, flutter_gemma for local inference, and ONNX MiniLM vector embeddings for private RAG."
+      },
+      {
+        "area": "Deterministic Orchestrator",
+        "summary": "Pure Dart intent state machine classifies actions deterministically while the LLM only fills structured extraction templates."
+      },
+      {
+        "area": "Cross-Platform Flutter UI",
+        "summary": "Single Flutter codebase targeting Android, iOS, and macOS with Drift/SQLite local storage and conditional web shims."
+      },
+      {
+        "area": "Auth & Sync Backend",
+        "summary": "Custom Node.js/Express OTP & rotating-JWT auth microservice paired with Supabase PostgreSQL (pgvector) row-level sync."
+      }
     ],
     "frame": "phone",
     "cover": {
       "src": "/images/products/pandapal/cover.webp",
-      "alt": "PandaPal panda mascot beside a phone showing the calendar",
+      "alt": "Four PandaPal screens: dashboard, AI calendar, voice assistant listening, and life areas",
       "width": 1600,
-      "height": 800
+      "height": 900
     },
     "shots": [
       {
         "src": "/images/products/pandapal/dashboard.webp",
-        "alt": "PandaPal dashboard with the headline Plan your day with AI",
+        "alt": "PandaPal dashboard with On-Device Privacy Active badge and daily timeline",
         "width": 720,
-        "height": 1280
-      },
-      {
-        "src": "/images/products/pandapal/assistant.webp",
-        "alt": "PandaPal voice assistant with the headline Just say it",
-        "width": 720,
-        "height": 1280
+        "height": 1290
       },
       {
         "src": "/images/products/pandapal/calendar.webp",
-        "alt": "PandaPal month calendar with the headline One calendar, zero chaos",
+        "alt": "PandaPal month calendar with AI scheduling shortcut",
         "width": 720,
-        "height": 1280
+        "height": 1290
       },
       {
         "src": "/images/products/pandapal/listening.webp",
-        "alt": "PandaPal assistant listening, shown on a phone",
+        "alt": "PandaPal voice assistant listening, shown on a phone",
         "width": 720,
         "height": 1290
       },
       {
         "src": "/images/products/pandapal/life-areas.webp",
-        "alt": "PandaPal life areas screen with work and personal projects",
+        "alt": "PandaPal life areas screen with work and personal projects and daily brief",
         "width": 720,
         "height": 1290
       },
@@ -275,6 +385,24 @@
         "alt": "PandaPal meetings screen with a record button",
         "width": 720,
         "height": 1290
+      },
+      {
+        "src": "/images/products/pandapal/settings.webp",
+        "alt": "PandaPal profile and account preferences with theme and AI processing settings",
+        "width": 720,
+        "height": 1290
+      },
+      {
+        "src": "/images/products/pandapal/privacy.webp",
+        "alt": "PandaPal privacy policy detailing on-device Gemma and Whisper processing",
+        "width": 720,
+        "height": 1290
+      },
+      {
+        "src": "/images/products/pandapal/assistant.webp",
+        "alt": "PandaPal voice assistant with the headline Just say it",
+        "width": 720,
+        "height": 1280
       }
     ],
     "links": [],
@@ -286,21 +414,55 @@
     "slug": "quantboard",
     "kind": "product",
     "name": "QuantBoard",
-    "tagline": "Index options research on one screen.",
-    "summary": "A research dashboard for Indian index options with open interest on the chart, paper trading and a trade journal.",
+    "tagline": "Index options research, live OI analytics, and paper trading on one screen.",
+    "summary": "A real-time Indian index options research terminal for Web (with Android and iOS mobile apps planned), combining live Open Interest chart overlays, multi-factor morning briefs, paper trading, and historical market snapshots.",
+    "overview": [
+      "Options traders tracking Nifty and Bank Nifty usually juggle separate broker tabs for option chains, TradingView for price action, spreadsheets for Max Pain and PCR, and manual notes for trade reviews.",
+      "QuantBoard unifies that workflow into a single low-latency terminal. It plots live Call and Put Open Interest walls directly onto candlestick charts, computes directional morning briefs from macro and volatility signals, and includes a risk-gated paper-trading desk with an auditable trade journal.",
+      "Powered by a Python FastAPI analytics gateway streaming sub-second option chain updates to a Next.js and Lightweight Charts frontend, the dashboard is currently built for desktop Web with Capacitor Android and iOS apps planned to bring alerts and paper tracking to mobile."
+    ],
     "status": "In development",
     "platforms": [
       "Web"
     ],
+    "plannedPlatforms": [
+      "Android",
+      "iOS"
+    ],
     "tech": [
       "Python",
       "FastAPI",
-      "Next.js"
+      "Next.js",
+      "TypeScript",
+      "Lightweight Charts",
+      "WebSockets",
+      "Capacitor"
     ],
     "features": [
-      "Open interest drawn on the live chart",
-      "Max pain, put-call ratio, support and resistance",
-      "Paper trading and a trade journal"
+      "Live Nifty & Bank Nifty candlestick charts with Call/Put Open Interest bars overlaid directly on strike levels",
+      "Real-time Max Pain, Put-Call Ratio (PCR), and dynamic Support/Resistance wall tracking",
+      "Automated Morning Brief scoring session time blocks, multi-timeframe trend, gap behaviour, and global macro cues",
+      "Signal Tournament & Scorecard ranking setups like Liquidity Sweep and ORB Continuation with R:R levels",
+      "Manual paper-trading terminal with live option-chain strike selection, order ticket, and simulated P&L",
+      "Continuous 5-minute market snapshot history for pattern detection and backtesting"
+    ],
+    "architecture": [
+      {
+        "area": "Charting & Terminal UI",
+        "summary": "Next.js, React, and TradingView Lightweight Charts render dense real-time option overlays, macro grids, and drag-and-drop panels."
+      },
+      {
+        "area": "FastAPI Analytics Engine",
+        "summary": "Python FastAPI gateway hosting WebSocket market streams, overnight bias calculators, price-action detectors, and risk guardrails."
+      },
+      {
+        "area": "Paper & Journal Desk",
+        "summary": "Isolated paper-execution routes simulate option-chain fills, track win-rate/expectancy stats, and log every snapshot at 5-minute intervals."
+      },
+      {
+        "area": "Mobile Expansion Path",
+        "summary": "Capacitor Android and iOS targets are scaffolded inside the web workspace to bring morning briefs and paper monitoring to mobile."
+      }
     ],
     "frame": "desktop",
     "cover": {
@@ -317,14 +479,38 @@
         "height": 477
       },
       {
+        "src": "/images/products/quantboard/live-trading.webp",
+        "alt": "QuantBoard live trading terminal with overnight brief, 1-minute scalp chart, signal tournament and risk panel",
+        "width": 1122,
+        "height": 557
+      },
+      {
         "src": "/images/products/quantboard/morning-brief.webp",
         "alt": "QuantBoard morning brief showing session time blocks, multi-timeframe trend and directional probability",
         "width": 1122,
         "height": 557
       },
       {
+        "src": "/images/products/quantboard/ai-scorecard.webp",
+        "alt": "QuantBoard AI trade plan, signal scorecard, gap behaviour and Nifty option strikes",
+        "width": 1122,
+        "height": 505
+      },
+      {
         "src": "/images/products/quantboard/paper-manual.webp",
         "alt": "QuantBoard paper trading screen with live option chain and order ticket",
+        "width": 1122,
+        "height": 557
+      },
+      {
+        "src": "/images/products/quantboard/bank-nifty.webp",
+        "alt": "QuantBoard Bank Nifty multi-factor signal breakdown, macro indices and key levels",
+        "width": 1122,
+        "height": 557
+      },
+      {
+        "src": "/images/products/quantboard/market-history.webp",
+        "alt": "QuantBoard market history snapshot log captured every five minutes for backtesting",
         "width": 1122,
         "height": 557
       }

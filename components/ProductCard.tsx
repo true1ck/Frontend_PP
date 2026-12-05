@@ -49,6 +49,11 @@ export default function ProductCard({ product }: { product: Product }) {
                             {platform}
                         </li>
                     ))}
+                    {product.plannedPlatforms && product.plannedPlatforms.length > 0 && (
+                        <li className="rounded-pill border border-dashed border-[rgb(var(--border))] px-2.5 py-1 font-mono text-[0.65rem] text-subtle">
+                            +{product.plannedPlatforms.join('/')} planned
+                        </li>
+                    )}
                 </ul>
             </div>
         </Link>

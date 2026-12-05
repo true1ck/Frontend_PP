@@ -9,16 +9,24 @@ export interface Shot {
     height: number;
 }
 
+export interface ArchitectureBlock {
+    area: string;
+    summary: string;
+}
+
 export interface Product {
     slug: string;
     kind: 'product' | 'website';
     name: string;
     tagline: string;
     summary: string;
+    overview?: string[];
     status: ProductStatus;
     platforms: string[];
+    plannedPlatforms?: string[];
     tech: string[];
     features: string[];
+    architecture?: ArchitectureBlock[];
     frame: 'phone' | 'desktop';
     cover: Shot | null;
     shots: Shot[];
