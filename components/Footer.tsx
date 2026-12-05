@@ -19,7 +19,8 @@ const linkGroups = [
         heading: 'Company',
         links: [
             { label: 'About Us', href: '/about' },
-            { label: 'Case Studies', href: '/case-studies' },
+            { label: 'Our Products', href: '/products' },
+            { label: 'Sample Builds', href: '/case-studies' },
             { label: 'Process & Tech', href: '/process-tech' },
             { label: 'Careers', href: '/careers' },
             { label: 'Technical Co-Founder', href: '/co-founder' },

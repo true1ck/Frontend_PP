@@ -35,6 +35,7 @@ export const metadata: Metadata = {
 // Below-the-fold sections stay lazy so the hero (and its WebGL background)
 // gets the initial bundle to itself.
 const WhoWeAre = dynamic(() => import('@/components/WhoWeAre'));
+const FeaturedProducts = dynamic(() => import('@/components/FeaturedProducts'));
 const ServicesOverview = dynamic(() => import('@/components/ServicesOverview'));
 const CoFounderTeaser = dynamic(() => import('@/components/CoFounderTeaser'));
 const OurProcess = dynamic(() => import('@/components/OurProcess'));
@@ -51,6 +52,7 @@ export default function Home() {
 
       <Hero />
       <WhoWeAre />
+      <FeaturedProducts />
       <ServicesOverview />
       <CoFounderTeaser />
       <OurProcess />

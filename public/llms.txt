@@ -11,6 +11,14 @@ PandaPath is a small studio, not an agency with layers. Every project is scoped 
 - [Full AI Product Build](https://pandapath.in/services#full-ai-product-build): End-to-end web or mobile product with AI features, deployed with CI/CD. From ₹80,000 / $7,500 / £6,000 / €6,900. 4–6 weeks.
 - [AI Business Audit](https://pandapath.in/services#ai-business-audit): A two-hour working session identifying the top 3 places AI actually pays off in your business. ₹6,000 / $250 / £200 / €230.
 
+## Products
+
+- [PandaPay](https://pandapath.in/products/pandapay): An app for India that tracks spending from bank SMS, shows what your cards earn and tells you which card to use. Closed testing.
+- [Flockivo](https://pandapath.in/products/flockivo): A platform that matches local businesses with nearby creators, with separate sites for both and an operations console. Demo.
+- [Chain Room](https://pandapath.in/products/chain-room): A mobile-first gadget puzzle for web, Android and iOS. Guide the ball into the box with ramps, springs, bouncers and fans. In development.
+- [PandaPal](https://pandapath.in/products/pandapal): A calendar and meeting assistant with speech-to-text that works offline and AI meeting summaries. In development.
+- [QuantBoard](https://pandapath.in/products/quantboard): A research dashboard for Indian index options with open interest on the chart, paper trading and a trade journal. In development.
+
 ## Technical Co-Founder
 
 For a small number of startups, PandaPath takes on equity partnerships instead of paid projects — owning the technical side full-time so the founder can focus on the rest of the business. Equity only, no fixed price, discussed directly with the founder. See [Technical Co-Founder](https://pandapath.in/co-founder).
@@ -19,6 +27,7 @@ For a small number of startups, PandaPath takes on equity partnerships instead o
 
 - [Home](https://pandapath.in/): Overview of what PandaPath builds and how engagements work.
 - [Services](https://pandapath.in/services): Full pricing, scope and technology for every service.
+- [Products](https://pandapath.in/products): Software built by PandaPath, shown at its real stage with screenshots.
 - [Technical Co-Founder](https://pandapath.in/co-founder): Equity partnership track for startups that need a technical co-founder, not a vendor.
 - [Sample Builds](https://pandapath.in/case-studies): Examples of the systems PandaPath builds. Not client projects.
 - [Process & Technology](https://pandapath.in/process-tech): How work is scoped, built and shipped, and the stack used (Next.js, Python, RAG pipelines, Claude, Gemini, PostgreSQL, Docker).

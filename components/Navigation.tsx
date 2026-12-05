@@ -11,7 +11,7 @@ const navItems = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
-    { name: 'Case Studies', href: '/case-studies' },
+    { name: 'Products', href: '/products' },
     { name: 'Process & Tech', href: '/process-tech' },
     { name: 'Co-Founder', href: '/co-founder' },
     { name: 'Contact', href: '/contact' },

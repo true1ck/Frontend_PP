@@ -109,7 +109,7 @@ const Hero = () => {
           <Button href="/contact" variant="primary" size="lg" trailingIcon={<ArrowRight className="h-4 w-4" />}>
             Book a free 20-min call
           </Button>
-          <Button href="/case-studies" variant="outline" size="lg">
+          <Button href="/products" variant="outline" size="lg">
             See what we&apos;ve built
           </Button>
         </motion.div>
