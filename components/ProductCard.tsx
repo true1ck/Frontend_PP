@@ -15,6 +15,7 @@ export default function ProductCard({ product }: { product: Product }) {
                         src={product.cover.src}
                         alt={product.cover.alt}
                         fill
+                        loading="eager"
                         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         className="theme-dark-only object-cover object-center transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                     />
@@ -22,6 +23,7 @@ export default function ProductCard({ product }: { product: Product }) {
                         src={(product.coverLight ?? product.cover).src}
                         alt={(product.coverLight ?? product.cover).alt}
                         fill
+                        loading="eager"
                         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         className="theme-light-only object-cover object-center transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                     />
