@@ -3,11 +3,22 @@ const EU_COUNTRIES = new Set([
   'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
 ]);
 
+const AU_COUNTRIES = new Set(['AU', 'NZ']);
+const AE_COUNTRIES = new Set(['AE', 'SA', 'QA', 'KW', 'BH', 'OM']);
+
 function bucketFor(country) {
-  if (country === 'IN') return 'IN';
-  if (country === 'GB') return 'GB';
-  if (EU_COUNTRIES.has(country)) return 'EU';
-  return 'default'; // includes US, CA, and everywhere else
+  const code = (country || '').toUpperCase();
+  if (code === 'IN') return 'IN';
+  if (code === 'US') return 'US';
+  if (code === 'GB') return 'GB';
+  if (code === 'CA') return 'CA';
+  if (code === 'SG') return 'SG';
+  if (code === 'JP') return 'JP';
+  if (code === 'CH') return 'CH';
+  if (AU_COUNTRIES.has(code)) return 'AU';
+  if (AE_COUNTRIES.has(code)) return 'AE';
+  if (EU_COUNTRIES.has(code)) return 'EU';
+  return 'default'; // Rest of World (USD)
 }
 
 class PriceRewriter {

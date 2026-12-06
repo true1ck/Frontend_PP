@@ -9,10 +9,12 @@ const linkGroups = [
     {
         heading: 'Services',
         links: [
+            { label: 'Website & Web Design', href: '/services#website-web-design' },
+            { label: 'Frontend to Backend', href: '/services#full-stack-web-backend' },
+            { label: 'Full-Stack AI & Mobile', href: '/services#full-ai-product-build' },
             { label: 'WhatsApp AI Bots', foreignLabel: 'AI Chat Automation', href: '/services#whatsapp-ai-bot' },
             { label: 'RAG Knowledge Systems', href: '/services#rag-knowledge-system' },
-            { label: 'Full AI Product Builds', href: '/services#full-ai-product-build' },
-            { label: 'AI Business Audit', href: '/services#ai-business-audit' },
+            { label: 'CI/CD & AI Pipelines', href: '/services#ai-devops-pipelines' },
         ],
     },
     {

@@ -11,6 +11,21 @@ import { Mail, MapPin, Clock, Check, ArrowRight, AlertCircle } from 'lucide-reac
 import { WhatsAppIcon, LinkedInIcon } from '@/components/icons/BrandIcons';
 import { BACKEND_URL } from '@/lib/config';
 import { SITE } from '@/lib/content';
+import { getSavedBucket, GEO_EVENT_NAME, type Bucket } from '@/components/GeoPricing';
+
+const BUDGET_BY_BUCKET: Record<Bucket, string[]> = {
+    IN: ['Under ₹20,000', '₹20,000 - ₹50,000', '₹50,000 - ₹100,000', '₹100,000 - ₹300,000', 'Over ₹300,000'],
+    US: ['Under $1,500', '$1,500 - $3,500', '$3,500 - $7,500', '$7,500 - $15,000', 'Over $15,000'],
+    GB: ['Under £1,200', '£1,200 - £2,800', '£2,800 - £6,000', '£6,000 - £12,000', 'Over £12,000'],
+    EU: ['Under €1,400', '€1,400 - €3,200', '€3,200 - €6,900', '€6,900 - €14,000', 'Over €14,000'],
+    CA: ['Under CA$2,000', 'CA$2,000 - CA$4,800', 'CA$4,800 - CA$10,200', 'CA$10,200 - CA$20,000', 'Over CA$20,000'],
+    AU: ['Under A$2,300', 'A$2,300 - A$5,400', 'A$5,400 - A$11,500', 'A$11,500 - A$23,000', 'Over A$23,000'],
+    SG: ['Under S$2,000', 'S$2,000 - S$4,700', 'S$4,700 - S$10,100', 'S$10,100 - S$20,000', 'Over S$20,000'],
+    AE: ['Under AED 5,500', 'AED 5,500 - AED 12,850', 'AED 12,850 - AED 27,500', 'AED 27,500 - AED 55,000', 'Over AED 55,000'],
+    JP: ['Under ¥225,000', '¥225,000 - ¥525,000', '¥525,000 - ¥1,125,000', '¥1,125,000 - ¥2,250,000', 'Over ¥2,250,000'],
+    CH: ['Under CHF 1,350', 'CHF 1,350 - CHF 3,100', 'CHF 3,100 - CHF 6,600', 'CHF 6,600 - CHF 13,500', 'Over CHF 13,500'],
+    default: ['Under $1,500', '$1,500 - $3,500', '$3,500 - $7,500', '$7,500 - $15,000', 'Over $15,000'],
+};
 
 const WHATSAPP_URL = SITE.whatsapp;
 
@@ -91,13 +106,26 @@ export default function ContactPage() {
     };
 
     const sessionId = useRef<string>(getSessionId());
+    const [geoBucket, setGeoBucketState] = useState<Bucket>('IN');
 
+    useEffect(() => {
+        const saved = getSavedBucket();
+        if (saved) setGeoBucketState(saved);
+        const onGeo = (e: Event) => {
+            const next = (e as CustomEvent<Bucket>).detail;
+            if (next) setGeoBucketState(next);
+        };
+        window.addEventListener(GEO_EVENT_NAME, onGeo);
+        return () => window.removeEventListener(GEO_EVENT_NAME, onGeo);
+    }, []);
+
+    const labels = BUDGET_BY_BUCKET[geoBucket] ?? BUDGET_BY_BUCKET.default;
     const budgetOptions = [
-        { value: 'under-2k', label: 'Under ₹20,000' },
-        { value: '2k-5k', label: '₹20,000 - ₹50,000' },
-        { value: '5k-10k', label: '₹50,000 - ₹100,000' },
-        { value: '10k-30k', label: '₹100,000 - ₹300,000' },
-        { value: 'over-30k', label: 'Over ₹300,000' },
+        { value: 'under-2k', label: labels[0] },
+        { value: '2k-5k', label: labels[1] },
+        { value: '5k-10k', label: labels[2] },
+        { value: '10k-30k', label: labels[3] },
+        { value: 'over-30k', label: labels[4] },
         { value: 'custom', label: 'Custom' },
     ];
 

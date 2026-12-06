@@ -2,7 +2,16 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { MessagesSquare, BrainCircuit, Rocket, Compass, ArrowRight } from 'lucide-react';
+import {
+    Layout,
+    Layers,
+    Rocket,
+    MessagesSquare,
+    BrainCircuit,
+    Workflow,
+    Compass,
+    ArrowRight,
+} from 'lucide-react';
 import Section from './Section';
 import SectionHeading from './SectionHeading';
 import Price from './Price';
@@ -11,15 +20,17 @@ import TechIcon from './icons/TechIcon';
 import { services } from '@/lib/content';
 
 const icons = {
+    layout: Layout,
+    layers: Layers,
+    rocket: Rocket,
     chat: MessagesSquare,
     brain: BrainCircuit,
-    rocket: Rocket,
+    workflow: Workflow,
     compass: Compass,
 } as const;
 
-// Accent per service so the four cards are distinguishable at a glance
-// without relying on colour alone — each also carries its own icon.
 const accents = {
+    cyan: { ring: 'group-hover:border-cyan-400/50', chip: 'from-cyan-400/18 to-sky-400/10 text-cyan-400' },
     emerald: { ring: 'group-hover:border-emerald-400/50', chip: 'from-emerald-400/18 to-teal-400/10 text-emerald-400' },
     purple: { ring: 'group-hover:border-purple-400/50', chip: 'from-purple-400/18 to-fuchsia-400/10 text-purple-400' },
     blue: { ring: 'group-hover:border-blue-400/50', chip: 'from-blue-400/18 to-cyan-400/10 text-blue-400' },
@@ -28,16 +39,19 @@ const accents = {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+// Show the 6 primary build engagements on Home; /services includes the Audit & currency switcher.
+const featuredServices = services.filter((s) => s.slug !== 'ai-business-audit');
+
 const ServicesOverview = () => (
     <Section id="services">
         <SectionHeading
             eyebrow="What we build"
-            title="Four ways to start"
-            description="Every engagement is fixed-price and fixed-scope. Pick the one that matches where you are — or take the audit first and decide afterwards."
+            title="Websites, full-stack systems, AI & pipelines"
+            description="Every engagement is fixed-price, fixed-scope, and priced automatically in your local currency — with weekly working builds and clear effort tracking."
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-            {services.map((service, index) => {
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredServices.map((service, index) => {
                 const Icon = icons[service.icon];
                 const accent = accents[service.accent];
 
@@ -47,21 +61,23 @@ const ServicesOverview = () => (
                         initial={{ opacity: 0, y: 28 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-60px' }}
-                        transition={{ delay: index * 0.08, duration: 0.55, ease }}
-                        className={`group glass card-interactive flex flex-col rounded-card p-6 sm:p-8 ${accent.ring}`}
+                        transition={{ delay: index * 0.06, duration: 0.55, ease }}
+                        className={`group glass card-interactive flex flex-col rounded-card p-6 sm:p-7 ${accent.ring}`}
                     >
                         <div className="flex items-start justify-between gap-4">
                             <span
-                                className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[rgb(var(--border))] bg-gradient-to-br ${accent.chip}`}
+                                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[rgb(var(--border))] bg-gradient-to-br ${accent.chip}`}
                             >
-                                <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+                                <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                             </span>
 
                             <div className="text-right">
-                                <div className="font-mono text-lg font-medium text-body tabular">
+                                <div className="font-mono text-base font-medium text-body tabular">
                                     from <Price value={service.priceFrom} />
                                 </div>
-                                <div className="mt-0.5 text-xs text-subtle">{service.timeline}</div>
+                                <div className="mt-0.5 text-xs text-subtle">
+                                    {service.timeline} · {service.effort}
+                                </div>
                             </div>
                         </div>
 
@@ -88,11 +104,11 @@ const ServicesOverview = () => (
                             )}
                         </p>
 
-                        <div className="mt-6 flex items-center justify-between gap-4 border-t border-[rgb(var(--border))] pt-5">
-                            <ul className="flex items-center gap-3 text-subtle" aria-label="Technologies used">
+                        <div className="mt-6 flex items-center justify-between gap-4 border-t border-[rgb(var(--border))] pt-4">
+                            <ul className="flex items-center gap-2.5 text-subtle" aria-label="Technologies used">
                                 {service.stack.map((tech) => (
                                     <li key={tech} className="transition-colors duration-200 group-hover:text-muted">
-                                        <TechIcon name={tech} size={18} />
+                                        <TechIcon name={tech} size={17} />
                                     </li>
                                 ))}
                             </ul>
@@ -111,6 +127,16 @@ const ServicesOverview = () => (
                     </motion.article>
                 );
             })}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+            <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-[rgb(var(--border-strong))] bg-[rgb(var(--surface))] px-5 py-2.5 text-sm font-medium text-body transition hover:border-[var(--brand)] hover:text-brand"
+            >
+                Explore all services, effort breakdown &amp; world currencies
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
         </div>
     </Section>
 );

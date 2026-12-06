@@ -24,15 +24,21 @@ export const SITE = {
 /* ── Services ───────────────────────────────────────────────────── */
 
 /**
- * Per-region starting price. `IN` is also the static fallback rendered in
- * the HTML before any edge-side geo swap happens — see components/Price.tsx.
- * `default` covers every country outside the IN/GB/EU buckets.
+ * Per-region starting price across major global currencies. `IN` is also the
+ * static fallback rendered in the HTML before any edge/client geo swap
+ * happens — see components/Price.tsx and components/GeoPricing.tsx.
  */
 export interface RegionalPrice {
     IN: string;
     US: string;
     GB: string;
     EU: string;
+    CA: string;
+    AU: string;
+    SG: string;
+    AE: string;
+    JP: string;
+    CH: string;
     default: string;
 }
 
@@ -41,33 +47,41 @@ export interface RegionalPrice {
  * lives here as its own compact-format constant rather than on `Service`.
  */
 export const heroPriceCompact: RegionalPrice = {
-    IN: '₹25k',
-    US: '$1.8k',
-    GB: '£1.4k',
-    EU: '€1.6k',
-    default: '$1.8k',
+    IN: '₹20k',
+    US: '$1.5k',
+    GB: '£1.2k',
+    EU: '€1.4k',
+    CA: 'CA$2.0k',
+    AU: 'A$2.3k',
+    SG: 'S$2.0k',
+    AE: 'AED 5.5k',
+    JP: '¥225k',
+    CH: 'CHF 1.35k',
+    default: '$1.5k',
 };
+
+export type ServiceCategory = 'Web & Product' | 'AI Applications' | 'Pipelines & Automation' | 'Advisory';
 
 export interface Service {
     slug: string;
-    icon: 'chat' | 'brain' | 'rocket' | 'compass';
+    icon: 'layout' | 'layers' | 'rocket' | 'chat' | 'brain' | 'workflow' | 'compass';
+    category: ServiceCategory;
     title: string;
     /** Short keyword-bearing phrase used as the card subtitle and in schema. */
     summary: string;
     priceFrom: RegionalPrice;
     timeline: string;
+    effort: string;
+    effortBreakdown: { phase: string; share: string }[];
     description: string;
     features: string[];
     technologies: string[];
     stack: TechKey[];
-    accent: 'emerald' | 'purple' | 'blue' | 'amber';
+    accent: 'emerald' | 'purple' | 'blue' | 'amber' | 'cyan';
     /**
      * Non-Indian visitors see these instead, via RegionCopy — "WhatsApp"
-     * and "Hindi and English" are strong hooks in India, meaningless (or
-     * confusing) in most Western markets. Only whatsapp-ai-bot needs this;
-     * the other services are already channel-agnostic. `foreignFeatures`
-     * must be the same length/order as `features` — only the entries that
-     * actually differ need to change, the rest can repeat the original text.
+     * and "Hindi and English" are strong hooks in India, less relevant
+     * outside it.
      */
     foreignTitle?: string;
     foreignSummary?: string;
@@ -77,18 +91,157 @@ export interface Service {
 
 export const services: Service[] = [
     {
+        slug: 'website-web-design',
+        icon: 'layout',
+        category: 'Web & Product',
+        title: 'Website & Web Design',
+        summary: 'Custom UI/UX, interactive hero visuals, dark/light themes, and SEO-ready builds',
+        priceFrom: {
+            IN: '₹20,000',
+            US: '$1,500',
+            GB: '£1,200',
+            EU: '€1,400',
+            CA: 'CA$2,050',
+            AU: 'A$2,300',
+            SG: 'S$2,000',
+            AE: 'AED 5,500',
+            JP: '¥225,000',
+            CH: 'CHF 1,350',
+            default: '$1,500',
+        },
+        timeline: '1–2 weeks',
+        effort: '~35–60 eng hrs',
+        effortBreakdown: [
+            { phase: 'UI / Design System', share: '35%' },
+            { phase: 'Frontend & Motion', share: '45%' },
+            { phase: 'SEO & QA', share: '20%' },
+        ],
+        description:
+            'High-craft marketing websites, product showcases, and responsive design systems engineered from scratch — with crisp Light and Dark modes, interactive WebGL/SVG visuals, technical SEO, and fast page loads across desktop and 4K screens.',
+        features: [
+            'Custom typography, spacing, and dual Light/Dark themes',
+            'Interactive SVGs, Three.js / motion, and product mockups',
+            'Technical SEO, JSON-LD schema, sitemap, and llms.txt',
+            'Sub-second static Next.js export and Core Web Vitals tuning',
+            'Geo-aware currency & region adaptation built in',
+            'Full Git source repository and deployment handoff',
+        ],
+        technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+        stack: ['nextjs', 'react', 'typescript', 'tailwind', 'vercel'],
+        accent: 'cyan',
+    },
+    {
+        slug: 'full-stack-web-backend',
+        icon: 'layers',
+        category: 'Web & Product',
+        title: 'Frontend to Backend Platforms',
+        summary: 'Interactive web dashboards, APIs, auth, databases, and cloud deployment',
+        priceFrom: {
+            IN: '₹60,000',
+            US: '$5,200',
+            GB: '£4,150',
+            EU: '€4,800',
+            CA: 'CA$7,100',
+            AU: 'A$8,000',
+            SG: 'S$7,000',
+            AE: 'AED 19,100',
+            JP: '¥780,000',
+            CH: 'CHF 4,600',
+            default: '$5,200',
+        },
+        timeline: '3–5 weeks',
+        effort: '~100–160 eng hrs',
+        effortBreakdown: [
+            { phase: 'Frontend UI', share: '40%' },
+            { phase: 'APIs & Database', share: '40%' },
+            { phase: 'Auth & Automated QA', share: '20%' },
+        ],
+        description:
+            'Complete software platforms from responsive frontend interfaces down to database schemas, REST/WebSocket APIs, authentication, background queues, and payment workflows — built as one coherent codebase.',
+        features: [
+            'React / Next.js customer portals and admin consoles',
+            'FastAPI or Node.js REST & WebSocket backend services',
+            'PostgreSQL schema design, migrations, and Redis workers',
+            'Role-based auth, audit trails, and Stripe / Razorpay billing',
+            'End-to-end Playwright and API contract test coverage',
+            'Weekly staging preview links and clear effort logs',
+        ],
+        technologies: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis'],
+        stack: ['nextjs', 'typescript', 'fastapi', 'postgres', 'redis', 'docker'],
+        accent: 'blue',
+    },
+    {
+        slug: 'full-ai-product-build',
+        icon: 'rocket',
+        category: 'AI Applications',
+        title: 'Full-Stack AI & Mobile Apps',
+        summary: 'End-to-end web or mobile application with production AI baked in',
+        priceFrom: {
+            IN: '₹80,000',
+            US: '$7,500',
+            GB: '£6,000',
+            EU: '€6,900',
+            CA: 'CA$10,200',
+            AU: 'A$11,500',
+            SG: 'S$10,100',
+            AE: 'AED 27,500',
+            JP: '¥1,125,000',
+            CH: 'CHF 6,600',
+            default: '$7,500',
+        },
+        timeline: '4–6 weeks',
+        effort: '~140–220 eng hrs',
+        effortBreakdown: [
+            { phase: 'App UI & Flows', share: '35%' },
+            { phase: 'AI & Backend Core', share: '45%' },
+            { phase: 'CI/CD & Stabilization', share: '20%' },
+        ],
+        description:
+            'The whole build: product UX, mobile or web frontend, backend APIs, structured AI capabilities (assistants, search, analysis, extraction), CI/CD, and cloud rollout — finishing with your live product and full source ownership.',
+        features: [
+            'Web app or cross-platform Android & iOS mobile app',
+            'Production AI workflows — chat, retrieval, analysis, automation',
+            'Containerized cloud deployment with monitoring & error tracking',
+            'Direct line to the senior engineer building it',
+            'Weekly effort updates and checkpointed milestone demos',
+            '30 days of post-launch stabilization included',
+        ],
+        technologies: ['Next.js', 'React Native / Flutter', 'Python', 'AI APIs', 'Cloud'],
+        stack: ['nextjs', 'flutter', 'python', 'anthropic', 'gcp'],
+        accent: 'purple',
+    },
+    {
         slug: 'whatsapp-ai-bot',
         icon: 'chat',
+        category: 'AI Applications',
         title: 'WhatsApp AI Bot',
-        summary: 'Automated WhatsApp support and lead capture',
-        priceFrom: { IN: '₹25,000', US: '$1,800', GB: '£1,450', EU: '€1,650', default: '$1,800' },
+        summary: 'Automated WhatsApp support, lead qualification, and follow-up flows',
+        priceFrom: {
+            IN: '₹25,000',
+            US: '$1,800',
+            GB: '£1,450',
+            EU: '€1,650',
+            CA: 'CA$2,450',
+            AU: 'A$2,750',
+            SG: 'S$2,400',
+            AE: 'AED 6,600',
+            JP: '¥270,000',
+            CH: 'CHF 1,600',
+            default: '$1,800',
+        },
         timeline: '2 weeks',
+        effort: '~40–65 eng hrs',
+        effortBreakdown: [
+            { phase: 'Conversation Design', share: '25%' },
+            { phase: 'Bot & CRM Webhooks', share: '55%' },
+            { phase: 'Testing & Rollout', share: '20%' },
+        ],
         description:
             'A WhatsApp assistant that answers customer questions, captures leads and books appointments around the clock — in Hindi and English, on the number your customers already message.',
         features: [
             'Natural conversation in Hindi and English',
             'Trained on your catalogue, pricing and FAQs',
-            'Leads pushed straight to your CRM or Google Sheet',
+            'Leads pushed straight to your CRM or database',
             'Automatic follow-ups on unanswered enquiries',
             'Dashboard showing what customers actually ask',
         ],
@@ -96,13 +249,13 @@ export const services: Service[] = [
         stack: ['whatsapp', 'node', 'anthropic', 'gemini'],
         accent: 'emerald',
         foreignTitle: 'AI Chat Automation',
-        foreignSummary: 'Automated chat support and lead capture',
+        foreignSummary: 'Automated chat support, lead qualification, and routing',
         foreignDescription:
-            'An AI assistant that answers customer questions, captures leads and books appointments around the clock — on your website chat, SMS or wherever your customers already message you.',
+            'An AI assistant that answers customer questions, captures leads and books appointments around the clock — on your website chat, SMS or messaging channels.',
         foreignFeatures: [
             'Natural, human-like conversation',
             'Trained on your catalogue, pricing and FAQs',
-            'Leads pushed straight to your CRM or Google Sheet',
+            'Leads pushed straight to your CRM or database',
             'Automatic follow-ups on unanswered enquiries',
             'Dashboard showing what customers actually ask',
         ],
@@ -110,62 +263,138 @@ export const services: Service[] = [
     {
         slug: 'rag-knowledge-system',
         icon: 'brain',
+        category: 'AI Applications',
         title: 'RAG Knowledge System',
-        summary: 'Your documents turned into a searchable AI assistant',
-        priceFrom: { IN: '₹40,000', US: '$3,500', GB: '£2,800', EU: '€3,200', default: '$3,500' },
+        summary: 'Turn internal PDFs, SOPs, and specs into a cited Q&A workspace',
+        priceFrom: {
+            IN: '₹40,000',
+            US: '$3,500',
+            GB: '£2,800',
+            EU: '€3,200',
+            CA: 'CA$4,800',
+            AU: 'A$5,400',
+            SG: 'S$4,700',
+            AE: 'AED 12,850',
+            JP: '¥525,000',
+            CH: 'CHF 3,100',
+            default: '$3,500',
+        },
         timeline: '3 weeks',
-        description:
-            'Point it at your PDFs, SOPs, Notion pages and contracts, and your team can ask questions in plain English. Answers cite the source document, so nobody has to take the model on faith.',
-        features: [
-            'Ingests PDFs, Notion, Google Docs and websites',
-            'Every answer cites the document it came from',
-            'Private deployment — your data never trains a public model',
-            'Ships as a Slack bot, WhatsApp bot or web widget',
-            'Role-based access so teams only see their own material',
+        effort: '~65–100 eng hrs',
+        effortBreakdown: [
+            { phase: 'Chunking & Ingestion', share: '35%' },
+            { phase: 'Hybrid Search & Citations', share: '45%' },
+            { phase: 'RBAC & Evaluation', share: '20%' },
         ],
-        technologies: ['RAG', 'Vector DB', 'Python', 'Claude / Gemini'],
+        description:
+            'Point it at your PDFs, SOPs, Notion pages, OpenAPI specs, and contracts so teams ask questions in plain English. Every response binds inline citations to source excerpts — no guesswork.',
+        features: [
+            'Ingests PDFs, Notion, Google Docs, and internal wikis',
+            'Hybrid dense vector + BM25 search with inline citations',
+            'Private deployment — your data never trains public models',
+            'Ships as a web console, Slack bot, or WhatsApp assistant',
+            'Department-scoped RBAC namespaces for access control',
+        ],
+        technologies: ['Hybrid RAG', 'Qdrant / pgvector', 'Python', 'Claude / Gemini'],
         stack: ['python', 'langchain', 'anthropic', 'postgres'],
         accent: 'purple',
     },
     {
-        slug: 'full-ai-product-build',
-        icon: 'rocket',
-        title: 'Full AI Product Build',
-        summary: 'End-to-end web or mobile product with AI built in',
-        priceFrom: { IN: '₹80,000', US: '$7,500', GB: '£6,000', EU: '€6,900', default: '$7,500' },
-        timeline: '4–6 weeks',
-        description:
-            'The whole thing: product design, front end, APIs, database, AI features and production deployment. You finish with a live product, the source code and a running CI pipeline.',
-        features: [
-            'Full-stack web app or cross-platform mobile app',
-            'AI features — chat, search, recommendations, automation',
-            'Production deployment with CI/CD and monitoring',
-            'Direct WhatsApp line to the developer building it',
-            '30 days of post-launch support included',
+        slug: 'ai-devops-pipelines',
+        icon: 'workflow',
+        category: 'Pipelines & Automation',
+        title: 'CI/CD, Monitoring & AI Pipelines',
+        summary: 'Automated build/test pipelines, Grafana observability, and multi-stage AI batch workflows',
+        priceFrom: {
+            IN: '₹50,000',
+            US: '$4,200',
+            GB: '£3,350',
+            EU: '€3,900',
+            CA: 'CA$5,700',
+            AU: 'A$6,450',
+            SG: 'S$5,650',
+            AE: 'AED 15,400',
+            JP: '¥630,000',
+            CH: 'CHF 3,700',
+            default: '$4,200',
+        },
+        timeline: '2–4 weeks',
+        effort: '~70–120 eng hrs',
+        effortBreakdown: [
+            { phase: 'Pipeline & Runners', share: '40%' },
+            { phase: 'Metrics, Alerts & Audits', share: '40%' },
+            { phase: 'Runbooks & Failover', share: '20%' },
         ],
-        technologies: ['Next.js', 'React Native', 'AI APIs', 'AWS / GCP'],
-        stack: ['nextjs', 'react', 'typescript', 'gcp'],
+        description:
+            'Internal engineering pipelines built to eliminate manual work: Jenkins / GitHub Actions CI/CD with Playwright & Pytest verification gates, Prometheus & Grafana SLO dashboards, or resumable AI extraction, cross-verification, and media generation pipelines.',
+        features: [
+            'Jenkins / GitHub Actions Docker builds with Trivy security gates',
+            'Headless Playwright UI & backend contract auto-test suites',
+            'Prometheus exporters, Grafana SLO dashboards & alert webhooks',
+            'Resumable AI batch extraction & multi-model blind-audit flows',
+            'Automated FFmpeg / GPU media rendering & tracking pipelines',
+            'Zero-downtime canary rollouts and one-click digest rollback',
+        ],
+        technologies: ['Docker', 'Jenkins / GHA', 'Prometheus / Grafana', 'Playwright', 'Python'],
+        stack: ['docker', 'python', 'fastapi', 'github', 'cloudflare', 'postgres'],
         accent: 'blue',
     },
     {
         slug: 'ai-business-audit',
         icon: 'compass',
-        title: 'AI Business Audit',
-        summary: 'Find out where AI actually pays off in your business',
-        priceFrom: { IN: '₹6,000', US: '$250', GB: '£200', EU: '€230', default: '$250' },
-        timeline: '2 hours',
-        description:
-            'A two-hour working session where we map your operations and tell you which three things are worth automating — and, just as usefully, which are not.',
-        features: [
-            'Two-hour deep dive with a senior engineer',
-            'Written report on your top 3 AI opportunities',
-            'Honest cost-versus-benefit for each one',
-            'Recommended tools and the order to build them in',
-            'Fee credited against your first project with us',
+        category: 'Advisory',
+        title: 'AI & Architecture Audit',
+        summary: 'Find out where AI, automation, or engineering upgrades actually pay off',
+        priceFrom: {
+            IN: '₹6,000',
+            US: '$250',
+            GB: '£200',
+            EU: '€230',
+            CA: 'CA$340',
+            AU: 'A$385',
+            SG: 'S$335',
+            AE: 'AED 920',
+            JP: '¥37,500',
+            CH: 'CHF 220',
+            default: '$250',
+        },
+        timeline: '48h report',
+        effort: '2h live session + roadmap',
+        effortBreakdown: [
+            { phase: 'Workflow Deep Dive', share: '40%' },
+            { phase: 'Effort & Cost Model', share: '35%' },
+            { phase: 'Written Blueprint', share: '25%' },
         ],
-        technologies: ['Strategy', 'Process mapping', 'Tooling review'],
-        stack: ['python', 'anthropic', 'gemini'],
+        description:
+            'A focused two-hour working session with a senior engineer to review your product, workflows, or codebase — leaving you with clear effort estimates, priorities, and an honest read on what to skip.',
+        features: [
+            'Two-hour deep dive with the senior engineer who ships the work',
+            'Written report on your top 3 high-ROI builds or fixes',
+            'Honest cost, engineering effort, and timeline for each item',
+            'Recommended stack and build order (no agency lock-in)',
+            'Fee credited in full against your first build with us',
+        ],
+        technologies: ['Architecture Review', 'Effort Sizing', 'AI ROI'],
+        stack: ['python', 'anthropic', 'gemini', 'docker'],
         accent: 'amber',
+    },
+];
+
+export const effortCadence = [
+    {
+        title: 'Scoped hours & phase split upfront',
+        detail:
+            'Every quote shows estimated engineering hours across Design, Core Build, and QA/Release so you know exactly where effort goes before sprint 1.',
+    },
+    {
+        title: 'Weekly working builds & effort updates',
+        detail:
+            'Every Friday you get a live staging URL plus a concise engineering update covering shipped features, actual vs. planned effort, and next week’s checklist.',
+    },
+    {
+        title: 'Locked quote — changes scoped cleanly',
+        detail:
+            'Fixed-price delivery does not creep on bugs or surprises. Only explicit new scope added mid-build gets a standalone, transparent effort estimate.',
     },
 ];
 
@@ -309,9 +538,9 @@ export const caseStudies: CaseStudy[] = [
 
 export const faqs = [
     {
-        question: 'How much does it cost to build an AI chatbot in India?',
+        question: 'How much does a build cost and what currencies do you support?',
         answer:
-            'A production WhatsApp AI bot from PandaPath starts at ₹25,000 and goes live in about two weeks. A RAG knowledge system starts at ₹40,000, and a full AI product build starts at ₹80,000. Every project is quoted as a fixed price before work begins, so the number you are given at the start is the number you pay.',
+            'Every build is quoted upfront as a fixed price with currency localized automatically by region (INR, USD, GBP, EUR, CAD, AUD, SGD, AED, JPY, CHF). Websites start from ₹20,000 ($1,500), WhatsApp/chat bots from ₹25,000 ($1,800), RAG systems from ₹40,000 ($3,500), CI/CD & AI pipelines from ₹50,000 ($4,200), and full-stack web or AI platforms from ₹60,000–₹80,000 ($5,200–$7,500).',
     },
     {
         question: 'How long does an AI project take to build?',
@@ -334,9 +563,9 @@ export const faqs = [
             'You do. Source code is handed over at launch, deployments run in your own cloud accounts, and your data is never used to train a public model. There is no vendor lock-in — you can take the project in-house or to another team at any point.',
     },
     {
-        question: 'What if I am not sure which AI tool my business needs?',
+        question: 'What if I am not sure which system or service my business needs?',
         answer:
-            'Start with the ₹6,000 AI Business Audit. It is a two-hour session that maps your operations and produces a written report on the three highest-value automations, with honest cost-versus-benefit for each. The fee is credited against your first project if you go ahead.',
+            'Start with the AI & Architecture Audit (₹6,000 / $250 / £200 / €230). It is a two-hour session that maps your operations and produces a written report on your highest-ROI builds with estimated effort and fixed cost. The fee is credited against your first project if you go ahead.',
     },
     {
         question: 'Can you integrate AI into an existing product?',

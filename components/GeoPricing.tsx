@@ -4,30 +4,10 @@ import { useEffect } from 'react';
 
 /**
  * Client-side counterpart to cloudflare/geo-pricing-worker.js — same bucket
- * logic, same data-prices contract, but runs in the browser via a public
- * geo-IP lookup instead of at the edge. Ships without needing the site to
- * sit behind Cloudflare; swap for (or run alongside) the Worker once that's
- * live. Silently no-ops on any failure — the static India price already
- * rendered is always a safe fallback.
+ * logic, same data-prices contract, running via public geo-IP lookup and
+ * supporting interactive currency switching on /services and /contact.
  *
- * Also swaps `[data-region-copy]` wording (see components/RegionCopy.tsx) —
- * same detection pass, since both are "show something different to
- * non-Indian visitors" and don't need separate lookups.
- *
- * The country lookup is cached in sessionStorage — without this, every page
- * view re-hits the free geo-IP API, which burns through its rate limit fast
- * under real traffic and starts failing silently (visitors just see the
- * India default with no error anywhere). One lookup per browser session is
- * enough; country essentially never changes mid-session.
- *
- * pandapath.site is the foreign-facing domain — pandapath.in stays the
- * India-first canonical property. Visitors there get the 'default' (foreign)
- * bucket immediately, before the geo-IP lookup even resolves, so the domain
- * itself — not just the visitor's IP — has a genuinely different rendered
- * default. This is also what Google's renderer sees when crawling
- * pandapath.site, which is what keeps the two domains from reading as
- * duplicate content. The geo-IP lookup still runs after and can refine this
- * to a more specific bucket (e.g. GB) once it resolves.
+ * `IN` stays the static SSR fallback before client geo resolution completes.
  */
 const FOREIGN_DOMAIN = /(^|\.)pandapath\.site$/;
 
@@ -36,20 +16,52 @@ const EU_COUNTRIES = new Set([
     'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
 ]);
 
-export type Bucket = 'IN' | 'GB' | 'EU' | 'default';
+const AU_COUNTRIES = new Set(['AU', 'NZ']);
+const AE_COUNTRIES = new Set(['AE', 'SA', 'QA', 'KW', 'BH', 'OM']);
+
+export type Bucket = 'IN' | 'US' | 'GB' | 'EU' | 'CA' | 'AU' | 'SG' | 'AE' | 'JP' | 'CH' | 'default';
+
+export interface GeoRegionInfo {
+    bucket: Bucket;
+    currency: string;
+    symbol: string;
+    label: string;
+    countryHint: string;
+}
+
+export const GEO_REGIONS: GeoRegionInfo[] = [
+    { bucket: 'IN', currency: 'INR', symbol: '₹', label: 'INR (₹)', countryHint: 'India' },
+    { bucket: 'US', currency: 'USD', symbol: '$', label: 'USD ($)', countryHint: 'United States' },
+    { bucket: 'GB', currency: 'GBP', symbol: '£', label: 'GBP (£)', countryHint: 'United Kingdom' },
+    { bucket: 'EU', currency: 'EUR', symbol: '€', label: 'EUR (€)', countryHint: 'Europe' },
+    { bucket: 'CA', currency: 'CAD', symbol: 'CA$', label: 'CAD (CA$)', countryHint: 'Canada' },
+    { bucket: 'AU', currency: 'AUD', symbol: 'A$', label: 'AUD (A$)', countryHint: 'Australia / NZ' },
+    { bucket: 'SG', currency: 'SGD', symbol: 'S$', label: 'SGD (S$)', countryHint: 'Singapore' },
+    { bucket: 'AE', currency: 'AED', symbol: 'AED', label: 'AED', countryHint: 'UAE & Gulf' },
+    { bucket: 'JP', currency: 'JPY', symbol: '¥', label: 'JPY (¥)', countryHint: 'Japan' },
+    { bucket: 'CH', currency: 'CHF', symbol: 'CHF', label: 'CHF', countryHint: 'Switzerland' },
+    { bucket: 'default', currency: 'USD', symbol: '$', label: 'Global ($ USD)', countryHint: 'Rest of World' },
+];
 
 export const GEO_CACHE_KEY = 'pp_geo_bucket';
+export const GEO_EVENT_NAME = 'pp-geo-change';
 
-function bucketFor(country: string): Bucket {
-    if (country === 'IN') return 'IN';
-    if (country === 'GB') return 'GB';
-    if (EU_COUNTRIES.has(country)) return 'EU';
+export function bucketFor(country: string): Bucket {
+    const code = (country || '').toUpperCase();
+    if (code === 'IN') return 'IN';
+    if (code === 'US') return 'US';
+    if (code === 'GB') return 'GB';
+    if (code === 'CA') return 'CA';
+    if (code === 'SG') return 'SG';
+    if (code === 'JP') return 'JP';
+    if (code === 'CH') return 'CH';
+    if (AU_COUNTRIES.has(code)) return 'AU';
+    if (AE_COUNTRIES.has(code)) return 'AE';
+    if (EU_COUNTRIES.has(code)) return 'EU';
     return 'default';
 }
 
-function applySwap(bucket: Bucket) {
-    if (bucket === 'IN') return; // already showing the static default
-
+export function applySwap(bucket: Bucket) {
     document.querySelectorAll<HTMLElement>('[data-prices]').forEach((el) => {
         try {
             const prices = JSON.parse(el.getAttribute('data-prices') || '{}');
@@ -62,31 +74,49 @@ function applySwap(bucket: Bucket) {
     document.querySelectorAll<HTMLElement>('[data-region-copy]').forEach((el) => {
         try {
             const copy = JSON.parse(el.getAttribute('data-region-copy') || '{}');
-            el.textContent = copy.foreign ?? copy.in;
+            el.textContent = bucket === 'IN' ? copy.in : (copy.foreign ?? copy.in);
         } catch {
             // malformed attribute — leave the fallback text untouched
         }
     });
 }
 
+export function setGeoBucket(bucket: Bucket) {
+    try {
+        sessionStorage.setItem(GEO_CACHE_KEY, bucket);
+    } catch {
+        // privacy mode fallback
+    }
+    applySwap(bucket);
+    window.dispatchEvent(new CustomEvent<Bucket>(GEO_EVENT_NAME, { detail: bucket }));
+}
+
+export function getSavedBucket(): Bucket | null {
+    try {
+        const val = sessionStorage.getItem(GEO_CACHE_KEY);
+        if (val && GEO_REGIONS.some((r) => r.bucket === val)) {
+            return val as Bucket;
+        }
+    } catch {
+        // ignore storage errors
+    }
+    return null;
+}
+
 export default function GeoPricing() {
     useEffect(() => {
         let cancelled = false;
 
-        let cached: string | null = null;
-        try {
-            cached = sessionStorage.getItem(GEO_CACHE_KEY);
-        } catch {
-            // sessionStorage unavailable (privacy mode, etc.) — fall through to a fresh lookup
-        }
-
+        const cached = getSavedBucket();
         if (cached) {
-            applySwap(cached as Bucket);
+            applySwap(cached);
+            window.dispatchEvent(new CustomEvent<Bucket>(GEO_EVENT_NAME, { detail: cached }));
             return;
         }
 
         if (FOREIGN_DOMAIN.test(window.location.hostname)) {
             applySwap('default');
+            window.dispatchEvent(new CustomEvent<Bucket>(GEO_EVENT_NAME, { detail: 'default' }));
         }
 
         fetch('https://ipapi.co/json/')
@@ -97,13 +127,13 @@ export default function GeoPricing() {
                 try {
                     sessionStorage.setItem(GEO_CACHE_KEY, bucket);
                 } catch {
-                    // sessionStorage unavailable — swap still applies, just re-fetches next page
+                    // ignore
                 }
                 applySwap(bucket);
+                window.dispatchEvent(new CustomEvent<Bucket>(GEO_EVENT_NAME, { detail: bucket }));
             })
             .catch(() => {
-                // geo lookup unavailable — India price stays visible, which is
-                // still correct for Indian visitors and a reasonable default otherwise
+                // geo lookup unavailable — India fallback stays active
             });
 
         return () => {
