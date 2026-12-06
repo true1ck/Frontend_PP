@@ -36,6 +36,7 @@ export interface Product {
     links: { label: string; href: string }[];
     note: string;
     basedOn?: string;
+    internalSystem?: boolean;
     published: boolean;
     featured: boolean;
 }

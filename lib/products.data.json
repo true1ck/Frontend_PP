@@ -611,6 +611,441 @@
     }
   },
   {
+    "slug": "devops-observability-pipeline",
+    "kind": "product",
+    "name": "CI/CD & Observability",
+    "tagline": "Automated Jenkins builds, test gates, and Prometheus/Grafana telemetry.",
+    "summary": "An internal engineering delivery platform uniting Jenkins and GitHub Actions build gates, Playwright and Pytest automated regression suites, digest-pinned Docker rollouts, and live Prometheus & Grafana monitoring.",
+    "overview": [
+      "Shipping fast breaks down quickly when teams rely on manual SSH deploys, unverified migrations, or discover production 5xx spikes from user complaints instead of automated telemetry.",
+      "We engineered a standardized internal CI/CD and observability blueprint that connects commit triggers to isolated Docker build stages, parallel Pytest and Playwright end-to-end test gates, security audits, and health-gated canary rollouts.",
+      "Every deployed service exports structured Prometheus metrics directly into pre-provisioned Grafana dashboards tracking p50/p95/p99 request latency, error budgets, queue depth, and database pool saturation—with automatic rollback triggers when thresholds breach."
+    ],
+    "status": "In development",
+    "platforms": [
+      "Web",
+      "Docker",
+      "Linux"
+    ],
+    "tech": [
+      "Jenkins",
+      "Docker",
+      "Prometheus",
+      "Grafana",
+      "GitHub Actions",
+      "Playwright",
+      "PostgreSQL"
+    ],
+    "features": [
+      "Multi-stage Jenkins & GitHub Actions pipelines with automated lint, type, unit, and contract API suites",
+      "Headless Playwright UI regression gates running across desktop and mobile viewports before release",
+      "Digest-pinned Docker image builds, container security checks, and backward-compatible migration validation",
+      "Prometheus metric exporters scraping latency histograms, error rates, and worker queue saturation",
+      "Pre-configured Grafana alert dashboards for API budgets, database pools, and disk/memory health",
+      "Health-checked canary promotions and one-click digest rollback safety nets"
+    ],
+    "architecture": [
+      {
+        "area": "Jenkins & Build Gate",
+        "summary": "Parallelized Jenkinsfile stages isolate linting, backend contract tests, and Playwright UI verification inside ephemeral containers before pushing signed image digests."
+      },
+      {
+        "area": "Prometheus Exporters",
+        "summary": "Services expose /metrics endpoints for request latency histograms, HTTP status counters, Celery worker heartbeats, and database pool usage scraped on 15s intervals."
+      },
+      {
+        "area": "Grafana Alerting",
+        "summary": "Version-controlled Grafana dashboards visualize latency percentiles and queue lag while routing SLO threshold alerts to webhooks and engineering Slack channels."
+      },
+      {
+        "area": "Canary & Rollback",
+        "summary": "Zero-downtime Docker Compose and reverse-proxy cutovers verify /health endpoints during traffic shift and roll back automatically on anomaly detection."
+      }
+    ],
+    "frame": "desktop",
+    "cover": {
+      "src": "/images/products/devops-observability-pipeline/cover.webp",
+      "alt": "CI/CD & Observability Jenkins pipeline and Grafana latency telemetry dark cover",
+      "width": 1280,
+      "height": 720
+    },
+    "coverLight": {
+      "src": "/images/products/devops-observability-pipeline/cover-light.webp",
+      "alt": "CI/CD & Observability Jenkins pipeline and Grafana latency telemetry light cover",
+      "width": 1280,
+      "height": 720
+    },
+    "heroImage": {
+      "src": "/images/products/devops-observability-pipeline/hero.webp",
+      "alt": "CI/CD & Observability pipeline stage graph and Prometheus telemetry dashboards",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/devops-observability-pipeline/hero-light.webp",
+      "alt": "CI/CD & Observability pipeline stage graph and Prometheus telemetry light view",
+      "width": 1060,
+      "height": 760
+    },
+    "shots": [
+      {
+        "src": "/images/products/devops-observability-pipeline/jenkins-pipeline.webp",
+        "alt": "Multi-stage Jenkins build pipeline showing unit, Playwright, and Docker canary gates",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/devops-observability-pipeline/grafana-telemetry.webp",
+        "alt": "Grafana and Prometheus live telemetry dashboard tracking p95 latency and active alerts",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/devops-observability-pipeline/autotest-matrix.webp",
+        "alt": "Automated regression verification matrix covering API contract and Playwright UI tests",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/devops-observability-pipeline/rollout-audit.webp",
+        "alt": "Digest-pinned Docker Compose rollout console and rollback topology view",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "links": [],
+    "note": "Internal engineering reference system — dashboard screenshots are illustrative architecture views because internal pipelines remain private.",
+    "internalSystem": true,
+    "published": true,
+    "featured": false
+  },
+  {
+    "slug": "enterprise-knowledge-rag",
+    "kind": "product",
+    "name": "Knowledge Base RAG",
+    "tagline": "Private company search and cited Q&A over SOPs, PDFs, and docs.",
+    "summary": "An internal enterprise knowledge base that ingests PDFs, SOP runbooks, OpenAPI specs, and internal policies into Qdrant and pgvector hybrid search with verified source citations and role-based access control.",
+    "overview": [
+      "Engineering and operations teams lose hours digging through scattered PDFs, Slack threads, onboarding docs, and Notion wikis—while generic AI chatbots invent answers without citing where a rule actually came from.",
+      "Our internal Knowledge Base RAG platform indexes technical runbooks, compliance PDFs, API specs, and postmortems using header-aware chunking, SHA-256 delta deduplication, and hybrid dense vector plus BM25 keyword retrieval.",
+      "Every generated answer binds inline numbered citations directly to exact source excerpts and page references—and enforces strict similarity thresholds plus department-scoped RBAC namespaces so teams never trust unverified responses or expose sensitive docs."
+    ],
+    "status": "In development",
+    "platforms": [
+      "Web",
+      "API"
+    ],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Qdrant",
+      "pgvector",
+      "React",
+      "TypeScript",
+      "Docker"
+    ],
+    "features": [
+      "Cited Q&A with clickable inline [1] source badges linked to highlighted document excerpts",
+      "Table- and heading-aware chunking pipeline across Markdown wikis, PDFs, and OpenAPI schemas",
+      "Hybrid Qdrant / PostgreSQL (pgvector) dense embedding + BM25 lexical Reciprocal Rank Fusion",
+      "Retrieval inspector showing exact similarity and rerank scores per candidate chunk",
+      "Department-scoped RBAC namespaces separating Engineering, Finance Ops, and Support SOPs",
+      "SHA-256 hash guards to incrementally re-embed only modified document sections"
+    ],
+    "architecture": [
+      {
+        "area": "Ingestion & Delta Sync",
+        "summary": "Python workers parse PDF layouts, code blocks, and Markdown tables cleanly while skipping unchanged file hashes to keep embedding costs minimal."
+      },
+      {
+        "area": "Hybrid Search Engine",
+        "summary": "FastAPI combines Qdrant / pgvector cosine similarity with lexical keyword search via Reciprocal Rank Fusion so exact identifiers and error codes always surface."
+      },
+      {
+        "area": "Citation Guardrails",
+        "summary": "Minimum similarity cutoffs refuse speculative answers when documentation is missing and log knowledge gaps for workspace maintainers."
+      },
+      {
+        "area": "Scoped Access & Audit",
+        "summary": "Metadata namespace filters enforce role permissions before vector retrieval alongside a non-PII query attribution trail."
+      }
+    ],
+    "frame": "desktop",
+    "cover": {
+      "src": "/images/products/enterprise-knowledge-rag/cover.webp",
+      "alt": "Knowledge Base RAG cited search answer and document sync dark cover",
+      "width": 1280,
+      "height": 720
+    },
+    "coverLight": {
+      "src": "/images/products/enterprise-knowledge-rag/cover-light.webp",
+      "alt": "Knowledge Base RAG cited search answer and document sync light cover",
+      "width": 1280,
+      "height": 720
+    },
+    "heroImage": {
+      "src": "/images/products/enterprise-knowledge-rag/hero.webp",
+      "alt": "Knowledge Base RAG cited Q&A workspace and hybrid ingestion pipeline dark hero",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/enterprise-knowledge-rag/hero-light.webp",
+      "alt": "Knowledge Base RAG cited Q&A workspace and hybrid ingestion pipeline light hero",
+      "width": 1060,
+      "height": 760
+    },
+    "shots": [
+      {
+        "src": "/images/products/enterprise-knowledge-rag/cited-qa.webp",
+        "alt": "Knowledge Base RAG question interface with numbered inline citations and source excerpts",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/enterprise-knowledge-rag/doc-ingestion.webp",
+        "alt": "Document ingestion status console tracking SOP Markdown, PDFs, and API specs",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/enterprise-knowledge-rag/vector-explorer.webp",
+        "alt": "Hybrid Qdrant retrieval inspector displaying RRF, cosine, and BM25 scores per chunk",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/enterprise-knowledge-rag/access-scopes.webp",
+        "alt": "Role-scoped knowledge namespaces for Engineering, Finance Ops, and Support teams",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "links": [],
+    "note": "Internal retrieval architecture — preview screens illustrate the live indexing and Q&A pipeline designed for private company docs.",
+    "internalSystem": true,
+    "published": true,
+    "featured": false
+  },
+  {
+    "slug": "ai-video-pipeline",
+    "kind": "product",
+    "name": "AI Video Pipeline",
+    "tagline": "Automated script-to-MP4 synthesis, frame analysis, and captioning.",
+    "summary": "An internal multi-stage video automation stack combining a FastMCP GPU rendering bridge (HyperFlow H3), automated multi-beat storyboard pacing, FFmpeg composition, and local Apple Silicon MLX Whisper + Qwen2.5-VL analysis.",
+    "overview": [
+      "Producing crisp short-form product videos typically forces manual jumping across AI clip generators, timeline editors, caption tools, and frame analysis spreadsheets.",
+      "We built an automated end-to-end orchestration pipeline combining local Apple Silicon AI analysis with remote cloud GPU video generation. A FastMCP stdio server (hyperflow-h3) manages tunnel health, GPU memory budgets, and asynchronous MiniMax-H3 clip synthesis queues.",
+      "Downstream, FFmpeg filter chains assemble multi-beat clips with sidechain audio ducking and word-highlighted MLX Whisper captions into 1080×1920 MP4 exports—paired with a local FastAPI + Qwen2.5-VL frame analyser for visual pacing breakdowns and PDF exports."
+    ],
+    "status": "In development",
+    "platforms": [
+      "Python",
+      "macOS",
+      "Cloud GPU"
+    ],
+    "tech": [
+      "Python",
+      "FastMCP",
+      "HyperFlow H3",
+      "FFmpeg",
+      "MLX Whisper",
+      "Qwen2.5-VL",
+      "FastAPI"
+    ],
+    "features": [
+      "Structured multi-beat script & camera prompt sequencer synced to 3s hook and 20s re-hook beats",
+      "Local FastMCP stdio server orchestrating remote T4 cloud GPU video renders and RAM cleanup",
+      "On-device Apple Silicon MLX Whisper transcription and Qwen2.5-VL visual scene analysis",
+      "Automated FFmpeg filter_complex assembly with crossfades, word-level captions, and -14 LUFS audio normalization",
+      "Batch FastAPI job queue with live WebSocket status tracking across parallel clips",
+      "One-click vertical 1080×1920 MP4, SRT captions, and PDF visual breakdown exports"
+    ],
+    "architecture": [
+      {
+        "area": "FastMCP GPU Bridge",
+        "summary": "Custom FastMCP Python server verifies remote GPU notebook health, manages ephemeral Cloudflare tunnel endpoints, and polls async video synthesis jobs."
+      },
+      {
+        "area": "Local MLX Vision & Audio",
+        "summary": "Runs mlx-whisper and Qwen2.5-VL locally on Apple Silicon to extract transcripts, hook pacing notes, and visual scene breakdowns."
+      },
+      {
+        "area": "FFmpeg Rendering Engine",
+        "summary": "Combines synthesized video beats with narration tracks, automatic background music sidechain ducking, and burned-in kinetic captions."
+      },
+      {
+        "area": "Batch Queue & Reports",
+        "summary": "SQLite job persistence and WebSocket status updates power sequential batch analysis queues alongside formatted PDF report exports."
+      }
+    ],
+    "frame": "desktop",
+    "cover": {
+      "src": "/images/products/ai-video-pipeline/cover.webp",
+      "alt": "AI Video Pipeline multi-beat director and GPU render queue dark cover",
+      "width": 1280,
+      "height": 720
+    },
+    "coverLight": {
+      "src": "/images/products/ai-video-pipeline/cover-light.webp",
+      "alt": "AI Video Pipeline multi-beat director and GPU render queue light cover",
+      "width": 1280,
+      "height": 720
+    },
+    "heroImage": {
+      "src": "/images/products/ai-video-pipeline/hero.webp",
+      "alt": "AI Video Pipeline storyboard sequencer and FastMCP cloud GPU render queue dark hero",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/ai-video-pipeline/hero-light.webp",
+      "alt": "AI Video Pipeline storyboard sequencer and FastMCP cloud GPU render queue light hero",
+      "width": 1060,
+      "height": 760
+    },
+    "shots": [
+      {
+        "src": "/images/products/ai-video-pipeline/beat-director.webp",
+        "alt": "Multi-beat script sequencer with vertical 1080x1920 preview canvas and timing bars",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/ai-video-pipeline/gpu-render-queue.webp",
+        "alt": "HyperFlow H3 MCP GPU render queue displaying VRAM telemetry and active synthesis jobs",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/ai-video-pipeline/mlx-analyser.webp",
+        "alt": "Local MLX Whisper transcript and Qwen2.5-VL visual hook frame analyser view",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/ai-video-pipeline/ffmpeg-assembly.webp",
+        "alt": "FFmpeg multi-track video, subtitle burn-in, and loudness normalization console",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "links": [],
+    "note": "Showcases our internal FastMCP orchestration, FFmpeg assembly, and MLX frame-analysis workflow; screens are illustrative architecture views.",
+    "internalSystem": true,
+    "published": true,
+    "featured": false
+  },
+  {
+    "slug": "ai-analysis-workbench",
+    "kind": "product",
+    "name": "AI Analysis Workbench",
+    "tagline": "Multi-model extraction, blind JSON audit, and internal reporting.",
+    "summary": "An internal structured-AI operations console uniting WebSocket batch pipelines, two-model blind cross-verification diffs, anomaly insights, and automated PDF/CSV/webhook reporting before committing records to production databases.",
+    "overview": [
+      "When businesses automate complex data extraction—financial terms, policy exclusions, vendor catalogs, or compliance sheets—a single LLM pass quietly hallucinates edge-case numbers or schema fields.",
+      "Built around our multi-stage verification patterns, the AI Analysis Workbench splits extraction into three deterministic steps: primary structured JSON generation, a blind cold-context audit by an independent model, and context-aware reconciliation that flags every numeric discrepancy for review.",
+      "Teams track live batch queues over WebSockets, inspect field-level diffs before atomic PostgreSQL commits, review anomaly trend summaries, and dispatch scheduled PDF briefs or agent triggers."
+    ],
+    "status": "In development",
+    "platforms": [
+      "Web",
+      "Python",
+      "Desktop"
+    ],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "React",
+      "WebSockets",
+      "PostgreSQL",
+      "Playwright",
+      "LLMs"
+    ],
+    "features": [
+      "Three-stage Extract → Blind Audit → Reconcile pipeline catching subtle LLM hallucination drifts",
+      "Side-by-side JSON schema diff inspector highlighting numeric cap & condition discrepancies",
+      "Real-time WebSocket batch runner with checkpoint recovery and automatic retry handling",
+      "Operational trend dashboards surfacing field discrepancy rates and flagged exceptions",
+      "Atomic PostgreSQL upserts gated strictly on Pydantic/JSON-schema validation",
+      "One-click executive PDF briefs, CSV exports, and Slack/webhook workflow triggers"
+    ],
+    "architecture": [
+      {
+        "area": "Cross-Model Verification",
+        "summary": "Primary model generates schema-validated JSON while an isolated second model audits raw source text blind to prevent confirmation bias."
+      },
+      {
+        "area": "Streaming Batch Runner",
+        "summary": "FastAPI background queues checkpoint every processed record ID cleanly so interrupted long-running batches resume from the last pending item."
+      },
+      {
+        "area": "Schema & Diff Gate",
+        "summary": "Diff comparisons isolate modified values (such as spend caps or eligibility flags) for instant human approval prior to database persistence."
+      },
+      {
+        "area": "Reporting & Agents",
+        "summary": "Generates stakeholder PDF digests, exports audited tables, and triggers downstream internal automation or notification hooks."
+      }
+    ],
+    "frame": "desktop",
+    "cover": {
+      "src": "/images/products/ai-analysis-workbench/cover.webp",
+      "alt": "AI Analysis Workbench batch runner and dual-model JSON diff audit dark cover",
+      "width": 1280,
+      "height": 720
+    },
+    "coverLight": {
+      "src": "/images/products/ai-analysis-workbench/cover-light.webp",
+      "alt": "AI Analysis Workbench batch runner and dual-model JSON diff audit light cover",
+      "width": 1280,
+      "height": 720
+    },
+    "heroImage": {
+      "src": "/images/products/ai-analysis-workbench/hero.webp",
+      "alt": "AI Analysis Workbench multi-model extraction queue and JSON audit console dark hero",
+      "width": 1060,
+      "height": 760
+    },
+    "heroImageLight": {
+      "src": "/images/products/ai-analysis-workbench/hero-light.webp",
+      "alt": "AI Analysis Workbench multi-model extraction queue and JSON audit console light hero",
+      "width": 1060,
+      "height": 760
+    },
+    "shots": [
+      {
+        "src": "/images/products/ai-analysis-workbench/batch-runner.webp",
+        "alt": "WebSocket batch runner tracking three-stage Extract, Audit, and Reconcile records",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/ai-analysis-workbench/cross-verify.webp",
+        "alt": "Dual-model blind cross-verification JSON diff highlighting corrected threshold values",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/ai-analysis-workbench/executive-analytics.webp",
+        "alt": "Operations anomaly insight chart tracking discrepancy drop across verification passes",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/images/products/ai-analysis-workbench/report-export.webp",
+        "alt": "Validated Postgres upsert, executive PDF digest, and webhook export panel",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "links": [],
+    "note": "Internal engineering workbench — preview panels illustrate our multi-model extraction and verification workflows.",
+    "internalSystem": true,
+    "published": true,
+    "featured": false
+  },
+  {
     "slug": "pandapaste",
     "kind": "product",
     "name": "PandaPaste",

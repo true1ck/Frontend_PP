@@ -18,6 +18,10 @@ PandaPath is a small studio, not an agency with layers. Every project is scoped 
 - [Chain Room](https://pandapath.in/products/chain-room): A cross-platform physics puzzle game built for Web, Android, and iOS from one shared TypeScript codebase—place ramps, springs, bouncers, and fans to hold the ball in the box for three seconds.
 - [PandaPal](https://pandapath.in/products/pandapal): A privacy-first AI calendar, voice planner, and meeting assistant for Android, iOS, and macOS—running Whisper speech-to-text, Gemma LLM, and local RAG directly on your device.
 - [QuantBoard](https://pandapath.in/products/quantboard): A real-time Indian index options research terminal for Web (with Android and iOS mobile apps planned), combining live Open Interest chart overlays, multi-factor morning briefs, paper trading, and historical market snapshots.
+- [CI/CD & Observability](https://pandapath.in/products/devops-observability-pipeline): Automated Jenkins build pipelines, Playwright/Pytest quality gates, Docker rollouts, and live Prometheus/Grafana observability.
+- [Knowledge Base RAG](https://pandapath.in/products/enterprise-knowledge-rag): Private internal company search and cited Q&A over SOPs, PDFs, runbooks, and architecture specs powered by Qdrant and pgvector.
+- [AI Video Pipeline](https://pandapath.in/products/ai-video-pipeline): Automated script-to-MP4 generation and local MLX frame/transcript analysis bridging FastMCP GPU workflows and FFmpeg composition.
+- [AI Analysis Workbench](https://pandapath.in/products/ai-analysis-workbench): Internal multi-model extraction, blind JSON cross-verification, WebSocket batch telemetry, and scheduled report exports.
 
 ## Technical Co-Founder
 

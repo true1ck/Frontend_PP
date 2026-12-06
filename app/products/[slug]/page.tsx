@@ -147,8 +147,12 @@ export default async function ProductPage({ params }: Props) {
             <Section id="screens" size="sm">
                 <SectionHeading
                     eyebrow="Inside the build"
-                    title="Product screens"
-                    description="Real captures from the product. Click any screen to view it full size."
+                    title={product.internalSystem ? 'System architecture & views' : 'Product screens'}
+                    description={
+                        product.internalSystem
+                            ? 'Architectural dashboard previews illustrated for this internal system. Click any screen to view it full size.'
+                            : 'Real captures from the product. Click any screen to view it full size.'
+                    }
                 />
                 <div className="mt-10">
                     <ScreenshotGallery shots={product.shots} frame={product.frame} />

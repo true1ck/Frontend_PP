@@ -11,7 +11,7 @@ export default function FeaturedProducts() {
             <SectionHeading
                 eyebrow="Our products"
                 title="What we've built"
-                description="Software we made ourselves, shown at its real stage with real screens."
+                description="Apps, AI products, internal engineering tools, and pipelines built end to end."
             />
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {featuredProducts.map((product) => (

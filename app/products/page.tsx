@@ -10,7 +10,7 @@ import { products, type Product } from '@/lib/products';
 
 export const metadata: Metadata = {
     title: 'Our Products',
-    description: 'Apps, tools and a game built by PandaPath, each with real screenshots and its current stage.',
+    description: 'Apps, AI tools, internal engineering systems, and a game built by PandaPath.',
     alternates: { canonical: '/products' },
     openGraph: { ...OG_DEFAULTS, title: 'PandaPath Products', url: `${SITE.url}/products`, images: [OG_IMAGE] },
     twitter: { images: [OG_IMAGE.url] },
@@ -35,7 +35,7 @@ export default function ProductsPage() {
                     as="h1"
                     eyebrow="Products"
                     title="Built in our own workshop"
-                    description="Apps, tools and a game. Each one shows its current stage and its real screens."
+                    description="Apps, AI products, internal engineering systems, and a game built end to end."
                 />
             </Section>
             <Section size="sm"><Grid items={own} /></Section>
