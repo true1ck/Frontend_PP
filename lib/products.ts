@@ -6,6 +6,7 @@ export interface Shot {
     src: string;
     srcLight?: string;
     alt: string;
+    caption?: string;
     width: number;
     height: number;
 }

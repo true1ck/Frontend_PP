@@ -883,6 +883,7 @@
       "On-device Apple Silicon MLX Whisper transcription and Qwen2.5-VL visual scene analysis",
       "Automated FFmpeg filter_complex assembly with crossfades, word-level captions, and -14 LUFS audio normalization",
       "Batch FastAPI job queue with live WebSocket status tracking across parallel clips",
+      "Multi-platform publishing scheduler and live performance tracking dashboard for Reels & Shorts",
       "One-click vertical 1080\u00d71920 MP4, SRT captions, and PDF visual breakdown exports"
     ],
     "architecture": [
@@ -899,8 +900,8 @@
         "summary": "Combines synthesized video beats with narration tracks, automatic background music sidechain ducking, and burned-in kinetic captions."
       },
       {
-        "area": "Batch Queue & Reports",
-        "summary": "SQLite job persistence and WebSocket status updates power sequential batch analysis queues alongside formatted PDF report exports."
+        "area": "Schedule & Analytics Hub",
+        "summary": "Tracks scheduled releases across channels alongside automated reach, watch-time, and view-through telemetry in dark and light views."
       }
     ],
     "frame": "desktop",
@@ -958,6 +959,30 @@
         "height": 900
       },
       {
+        "src": "/images/products/ai-video-pipeline/pipeline-overview.webp",
+        "srcLight": "/images/products/ai-video-pipeline/pipeline-overview-light.webp",
+        "alt": "Pipeline overview dashboard tracking live reels, upcoming queue slots, reach, and automated DM handoffs",
+        "width": 1440,
+        "height": 900,
+        "caption": "Live pipeline operations overview tracking published reels, scheduled release slots, and cross-channel metrics."
+      },
+      {
+        "src": "/images/products/ai-video-pipeline/pipeline-schedule.webp",
+        "srcLight": "/images/products/ai-video-pipeline/pipeline-schedule-light.webp",
+        "alt": "Automated release schedule view queuing Part 1 and Part 2 short-form reels across Instagram, Facebook, and YouTube",
+        "width": 1440,
+        "height": 900,
+        "caption": "Release schedule queue showing upcoming IST publish slots across Instagram, Facebook, and YouTube."
+      },
+      {
+        "src": "/images/products/ai-video-pipeline/reel-performance.webp",
+        "srcLight": "/images/products/ai-video-pipeline/reel-performance-light.webp",
+        "alt": "Per-reel performance dashboard comparing Instagram views, retention, and episode reach across published releases",
+        "width": 1440,
+        "height": 900,
+        "caption": "Cross-release performance breakdown comparing views, reach, and watch retention per generated video."
+      },
+      {
         "src": "/images/products/ai-video-pipeline/architecture-diagram.webp",
         "srcLight": "/images/products/ai-video-pipeline/architecture-diagram-light.webp",
         "alt": "Hybrid AI video generation and local MLX analysis pipeline architecture spanning FastMCP orchestration, Kaggle T4 diffusion over Cloudflare Tunnel, Apple Silicon Vision/ASR audits, and FFmpeg mastering",
@@ -967,7 +992,7 @@
       }
     ],
     "links": [],
-    "note": "Showcases our internal FastMCP orchestration, FFmpeg assembly, and MLX frame-analysis workflow; screens are illustrative architecture views.",
+    "note": "Showcases our internal FastMCP orchestration, FFmpeg assembly, MLX frame-analysis workflow, and live publishing/performance dashboard.",
     "internalSystem": true,
     "published": true,
     "featured": false
