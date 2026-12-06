@@ -4,6 +4,7 @@ export type ProductStatus = 'Live' | 'Closed testing' | 'In development' | 'Prot
 
 export interface Shot {
     src: string;
+    srcLight?: string;
     alt: string;
     width: number;
     height: number;

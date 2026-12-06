@@ -23,9 +23,11 @@ for (const p of products) {
   if (!p.cover) fail('published without a cover');
   if (!p.shots.length) fail('published without screenshots');
   for (const s of [p.cover, p.coverLight, p.heroImage, p.heroImageLight, ...p.shots].filter(Boolean)) {
-    const file = at(`public${s.src}`);
-    if (!existsSync(file)) { fail(`missing ${s.src}`); continue; }
-    if (statSync(file).size > 300 * 1024) fail(`${s.src} is over 300 KB`);
+    for (const rel of [s.src, s.srcLight].filter(Boolean)) {
+      const file = at(`public${rel}`);
+      if (!existsSync(file)) { fail(`missing ${rel}`); continue; }
+      if (statSync(file).size > 300 * 1024) fail(`${rel} is over 300 KB`);
+    }
     if (!(s.width > 0 && s.height > 0)) fail(`${s.src} has no size`);
     if (!s.alt || s.alt.length < 15) fail(`${s.src} needs descriptive alt text`);
   }

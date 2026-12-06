@@ -6,8 +6,8 @@
     "tagline": "Know which card to use before you pay.",
     "summary": "An India-focused card advisor and spend tracker for Android and iOS that turns bank SMS into tidy transactions, compares card rewards, and recommends the right card at checkout.",
     "overview": [
-      "Most people in India carry three or four credit and debit cards with rotating caps, monthly spend milestones, and RuPay-only UPI rules—so guessing at the counter leaves rewards on the table or causes declined payments.",
-      "PandaPay solves this at the moment you pay. Scan any merchant UPI QR code or search a merchant and the app ranks your cards by expected reward value, remaining monthly cap, and eligibility—completely offline on your phone without ever storing card numbers.",
+      "Most people in India carry three or four credit and debit cards with rotating caps, monthly spend milestones, and RuPay-only UPI rules\u2014so guessing at the counter leaves rewards on the table or causes declined payments.",
+      "PandaPay solves this at the moment you pay. Scan any merchant UPI QR code or search a merchant and the app ranks your cards by expected reward value, remaining monthly cap, and eligibility\u2014completely offline on your phone without ever storing card numbers.",
       "Behind the scenes, an explicit-consent on-device SMS parser turns bank alerts into categorised transactions (filtering out OTPs locally), tracks credit utilisation and missed rewards, and powers friend bill-splitting and synced insights across devices."
     ],
     "status": "Closed testing",
@@ -128,9 +128,9 @@
     "kind": "product",
     "name": "Flockivo",
     "tagline": "A squad of nearby creators for a local business, at one price.",
-    "summary": "A full-stack web platform that pairs local businesses with hyper-local creator squads—complete with public business and creator portals, semantic matching, and an internal operations console.",
+    "summary": "A full-stack web platform that pairs local businesses with hyper-local creator squads\u2014complete with public business and creator portals, semantic matching, and an internal operations console.",
     "overview": [
-      "Local cafés, salons, and retail stores want neighbourhood reach without negotiating with dozens of individual influencers, while micro-creators want reliable briefs and guaranteed escrow payouts.",
+      "Local caf\u00e9s, salons, and retail stores want neighbourhood reach without negotiating with dozens of individual influencers, while micro-creators want reliable briefs and guaranteed escrow payouts.",
       "Flockivo packages hyper-local creator marketing into one fixed-price squad. Businesses pick a goal and neighbourhood, creators receive structured briefs and media-kit analytics, and funds stay in escrow until deliverables go live.",
       "Under the hood, the platform connects separate React/Vite web apps for businesses, creators, and internal ops to an async Python backend that scores creator-niche similarity with pgvector embeddings and manages the full campaign lifecycle."
     ],
@@ -240,11 +240,11 @@
     "kind": "product",
     "name": "Chain Room",
     "tagline": "A little physics puzzle: build the bounce.",
-    "summary": "A cross-platform physics puzzle game built for Web, Android, and iOS from one shared TypeScript codebase—place ramps, springs, bouncers, and fans to hold the ball in the box for three seconds.",
+    "summary": "A cross-platform physics puzzle game built for Web, Android, and iOS from one shared TypeScript codebase\u2014place ramps, springs, bouncers, and fans to hold the ball in the box for three seconds.",
     "overview": [
       "Chain Room is an arcade gadget puzzle designed for instant play across phones and browsers without requiring a signup wall. Every level gives you a finite kit of ramps, springs, bouncers, and fans to route a bouncing ball into the target box and keep it inside for three continuous seconds.",
-      "To keep gameplay deterministic across browsers, Android, and iOS—and verifiable on the server for friend challenges—we built the core physics and level rules as a framework-free TypeScript package rendered onto an HTML5 Canvas.",
-      "Players can play completely offline with local IndexedDB persistence, replay attempts, toggle 2× simulation speed, and share level challenge links that compare stars, gadgets used, and completion times against friends."
+      "To keep gameplay deterministic across browsers, Android, and iOS\u2014and verifiable on the server for friend challenges\u2014we built the core physics and level rules as a framework-free TypeScript package rendered onto an HTML5 Canvas.",
+      "Players can play completely offline with local IndexedDB persistence, replay attempts, toggle 2\u00d7 simulation speed, and share level challenge links that compare stars, gadgets used, and completion times against friends."
     ],
     "status": "In development",
     "platforms": [
@@ -262,8 +262,8 @@
       "Firebase Auth"
     ],
     "features": [
-      "Four interactive physics gadgets—ramps, springs, bouncers, and directional fans—with flip and undo controls",
-      "Illustrated Sunny Workshop journey map with par targets, three-star ratings, and 2× playback speed",
+      "Four interactive physics gadgets\u2014ramps, springs, bouncers, and directional fans\u2014with flip and undo controls",
+      "Illustrated Sunny Workshop journey map with par targets, three-star ratings, and 2\u00d7 playback speed",
       "Three-second continuous capture timer inside the goal box to validate each solution",
       "Shareable friend challenge links comparing stars, gadget count, and run time without altering campaign saves",
       "Play-first guest experience with local persistence and optional Google/Apple account linking",
@@ -354,11 +354,11 @@
     "kind": "product",
     "name": "PandaPal",
     "tagline": "Plan your day with an on-device AI calendar and meeting assistant.",
-    "summary": "A privacy-first AI calendar, voice planner, and meeting assistant for Android, iOS, and macOS—running Whisper speech-to-text, Gemma LLM, and local RAG directly on your device.",
+    "summary": "A privacy-first AI calendar, voice planner, and meeting assistant for Android, iOS, and macOS\u2014running Whisper speech-to-text, Gemma LLM, and local RAG directly on your device.",
     "overview": [
       "Most AI meeting and calendar assistants stream private conversations to third-party servers or drop visible bots into calls. PandaPal takes the opposite approach: speech transcription, semantic retrieval, and schedule extraction can run 100% locally on your phone or Mac, even with zero internet connectivity.",
       "You can record in-person or online meetings, generate structured summaries and action items, speak natural requests like scheduling or rescheduling tasks, and review an audio-narrated Daily Brief across your work and personal Life CRM areas.",
-      "To stop LLMs from hallucinating calendar events, PandaPal pairs a deterministic Dart intent orchestrator with on-device Gemma, Whisper (ggml), and ONNX MiniLM models—plus optional user-selected cloud routing (Gemini) and encrypted Supabase sync across Android, iOS, and macOS."
+      "To stop LLMs from hallucinating calendar events, PandaPal pairs a deterministic Dart intent orchestrator with on-device Gemma, Whisper (ggml), and ONNX MiniLM models\u2014plus optional user-selected cloud routing (Gemini) and encrypted Supabase sync across Android, iOS, and macOS."
     ],
     "status": "In development",
     "platforms": [
@@ -619,7 +619,7 @@
     "overview": [
       "Shipping fast breaks down quickly when teams rely on manual SSH deploys, unverified migrations, or discover production 5xx spikes from user complaints instead of automated telemetry.",
       "We engineered a standardized internal CI/CD and observability blueprint that connects commit triggers to isolated Docker build stages, parallel Pytest and Playwright end-to-end test gates, security audits, and health-gated canary rollouts.",
-      "Every deployed service exports structured Prometheus metrics directly into pre-provisioned Grafana dashboards tracking p50/p95/p99 request latency, error budgets, queue depth, and database pool saturation—with automatic rollback triggers when thresholds breach."
+      "Every deployed service exports structured Prometheus metrics directly into pre-provisioned Grafana dashboards tracking p50/p95/p99 request latency, error budgets, queue depth, and database pool saturation\u2014with automatic rollback triggers when thresholds breach."
     ],
     "status": "In development",
     "platforms": [
@@ -690,31 +690,43 @@
     "shots": [
       {
         "src": "/images/products/devops-observability-pipeline/jenkins-pipeline.webp",
+        "srcLight": "/images/products/devops-observability-pipeline/jenkins-pipeline-light.webp",
         "alt": "Multi-stage Jenkins build pipeline showing unit, Playwright, and Docker canary gates",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/devops-observability-pipeline/grafana-telemetry.webp",
+        "srcLight": "/images/products/devops-observability-pipeline/grafana-telemetry-light.webp",
         "alt": "Grafana and Prometheus live telemetry dashboard tracking p95 latency and active alerts",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/devops-observability-pipeline/autotest-matrix.webp",
+        "srcLight": "/images/products/devops-observability-pipeline/autotest-matrix-light.webp",
         "alt": "Automated regression verification matrix covering API contract and Playwright UI tests",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/devops-observability-pipeline/rollout-audit.webp",
+        "srcLight": "/images/products/devops-observability-pipeline/rollout-audit-light.webp",
         "alt": "Digest-pinned Docker Compose rollout console and rollback topology view",
         "width": 1440,
         "height": 900
+      },
+      {
+        "src": "/images/products/devops-observability-pipeline/architecture-diagram.webp",
+        "srcLight": "/images/products/devops-observability-pipeline/architecture-diagram-light.webp",
+        "alt": "Multi-zone CI/CD, observability, and automated test verification system architecture linking Jenkins runners, Prometheus exporters, Grafana dashboards, and canary rollback gates",
+        "width": 1440,
+        "height": 900,
+        "caption": "End-to-end DevOps architecture: Git webhook triggers, containerized Jenkins stages, Prometheus/Grafana telemetry, and automated canary promotion gates."
       }
     ],
     "links": [],
-    "note": "Internal engineering reference system — dashboard screenshots are illustrative architecture views because internal pipelines remain private.",
+    "note": "Internal engineering reference system \u2014 dashboard screenshots are illustrative architecture views because internal pipelines remain private.",
     "internalSystem": true,
     "published": true,
     "featured": false
@@ -726,9 +738,9 @@
     "tagline": "Private company search and cited Q&A over SOPs, PDFs, and docs.",
     "summary": "An internal enterprise knowledge base that ingests PDFs, SOP runbooks, OpenAPI specs, and internal policies into Qdrant and pgvector hybrid search with verified source citations and role-based access control.",
     "overview": [
-      "Engineering and operations teams lose hours digging through scattered PDFs, Slack threads, onboarding docs, and Notion wikis—while generic AI chatbots invent answers without citing where a rule actually came from.",
+      "Engineering and operations teams lose hours digging through scattered PDFs, Slack threads, onboarding docs, and Notion wikis\u2014while generic AI chatbots invent answers without citing where a rule actually came from.",
       "Our internal Knowledge Base RAG platform indexes technical runbooks, compliance PDFs, API specs, and postmortems using header-aware chunking, SHA-256 delta deduplication, and hybrid dense vector plus BM25 keyword retrieval.",
-      "Every generated answer binds inline numbered citations directly to exact source excerpts and page references—and enforces strict similarity thresholds plus department-scoped RBAC namespaces so teams never trust unverified responses or expose sensitive docs."
+      "Every generated answer binds inline numbered citations directly to exact source excerpts and page references\u2014and enforces strict similarity thresholds plus department-scoped RBAC namespaces so teams never trust unverified responses or expose sensitive docs."
     ],
     "status": "In development",
     "platforms": [
@@ -798,31 +810,43 @@
     "shots": [
       {
         "src": "/images/products/enterprise-knowledge-rag/cited-qa.webp",
+        "srcLight": "/images/products/enterprise-knowledge-rag/cited-qa-light.webp",
         "alt": "Knowledge Base RAG question interface with numbered inline citations and source excerpts",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/enterprise-knowledge-rag/doc-ingestion.webp",
+        "srcLight": "/images/products/enterprise-knowledge-rag/doc-ingestion-light.webp",
         "alt": "Document ingestion status console tracking SOP Markdown, PDFs, and API specs",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/enterprise-knowledge-rag/vector-explorer.webp",
+        "srcLight": "/images/products/enterprise-knowledge-rag/vector-explorer-light.webp",
         "alt": "Hybrid Qdrant retrieval inspector displaying RRF, cosine, and BM25 scores per chunk",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/enterprise-knowledge-rag/access-scopes.webp",
+        "srcLight": "/images/products/enterprise-knowledge-rag/access-scopes-light.webp",
         "alt": "Role-scoped knowledge namespaces for Engineering, Finance Ops, and Support teams",
         "width": 1440,
         "height": 900
+      },
+      {
+        "src": "/images/products/enterprise-knowledge-rag/architecture-diagram.webp",
+        "srcLight": "/images/products/enterprise-knowledge-rag/architecture-diagram-light.webp",
+        "alt": "Enterprise hybrid RAG system architecture connecting RBAC document ingestion, semantic vector indexing, BM25 fusion reranking, and sentence-level cited Q&A",
+        "width": 1440,
+        "height": 900,
+        "caption": "System architecture: permission-scoped document connectors, hybrid BM25 + dense vector retrieval, cross-encoder reranking, and grounded citation synthesis."
       }
     ],
     "links": [],
-    "note": "Internal retrieval architecture — preview screens illustrate the live indexing and Q&A pipeline designed for private company docs.",
+    "note": "Internal retrieval architecture \u2014 preview screens illustrate the live indexing and Q&A pipeline designed for private company docs.",
     "internalSystem": true,
     "published": true,
     "featured": false
@@ -836,7 +860,7 @@
     "overview": [
       "Producing crisp short-form product videos typically forces manual jumping across AI clip generators, timeline editors, caption tools, and frame analysis spreadsheets.",
       "We built an automated end-to-end orchestration pipeline combining local Apple Silicon AI analysis with remote cloud GPU video generation. A FastMCP stdio server (hyperflow-h3) manages tunnel health, GPU memory budgets, and asynchronous MiniMax-H3 clip synthesis queues.",
-      "Downstream, FFmpeg filter chains assemble multi-beat clips with sidechain audio ducking and word-highlighted MLX Whisper captions into 1080×1920 MP4 exports—paired with a local FastAPI + Qwen2.5-VL frame analyser for visual pacing breakdowns and PDF exports."
+      "Downstream, FFmpeg filter chains assemble multi-beat clips with sidechain audio ducking and word-highlighted MLX Whisper captions into 1080\u00d71920 MP4 exports\u2014paired with a local FastAPI + Qwen2.5-VL frame analyser for visual pacing breakdowns and PDF exports."
     ],
     "status": "In development",
     "platforms": [
@@ -859,7 +883,7 @@
       "On-device Apple Silicon MLX Whisper transcription and Qwen2.5-VL visual scene analysis",
       "Automated FFmpeg filter_complex assembly with crossfades, word-level captions, and -14 LUFS audio normalization",
       "Batch FastAPI job queue with live WebSocket status tracking across parallel clips",
-      "One-click vertical 1080×1920 MP4, SRT captions, and PDF visual breakdown exports"
+      "One-click vertical 1080\u00d71920 MP4, SRT captions, and PDF visual breakdown exports"
     ],
     "architecture": [
       {
@@ -907,27 +931,39 @@
     "shots": [
       {
         "src": "/images/products/ai-video-pipeline/beat-director.webp",
+        "srcLight": "/images/products/ai-video-pipeline/beat-director-light.webp",
         "alt": "Multi-beat script sequencer with vertical 1080x1920 preview canvas and timing bars",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/ai-video-pipeline/gpu-render-queue.webp",
+        "srcLight": "/images/products/ai-video-pipeline/gpu-render-queue-light.webp",
         "alt": "HyperFlow H3 MCP GPU render queue displaying VRAM telemetry and active synthesis jobs",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/ai-video-pipeline/mlx-analyser.webp",
+        "srcLight": "/images/products/ai-video-pipeline/mlx-analyser-light.webp",
         "alt": "Local MLX Whisper transcript and Qwen2.5-VL visual hook frame analyser view",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/ai-video-pipeline/ffmpeg-assembly.webp",
+        "srcLight": "/images/products/ai-video-pipeline/ffmpeg-assembly-light.webp",
         "alt": "FFmpeg multi-track video, subtitle burn-in, and loudness normalization console",
         "width": 1440,
         "height": 900
+      },
+      {
+        "src": "/images/products/ai-video-pipeline/architecture-diagram.webp",
+        "srcLight": "/images/products/ai-video-pipeline/architecture-diagram-light.webp",
+        "alt": "Hybrid AI video generation and local MLX analysis pipeline architecture spanning FastMCP orchestration, Kaggle T4 diffusion over Cloudflare Tunnel, Apple Silicon Vision/ASR audits, and FFmpeg mastering",
+        "width": 1440,
+        "height": 900,
+        "caption": "Hybrid video architecture: hyperflow-h3 MCP server orchestrating Kaggle T4 generation, local mlx-whisper & Qwen2.5-VL audits, and deterministic FFmpeg assembly."
       }
     ],
     "links": [],
@@ -943,7 +979,7 @@
     "tagline": "Multi-model extraction, blind JSON audit, and internal reporting.",
     "summary": "An internal structured-AI operations console uniting WebSocket batch pipelines, two-model blind cross-verification diffs, anomaly insights, and automated PDF/CSV/webhook reporting before committing records to production databases.",
     "overview": [
-      "When businesses automate complex data extraction—financial terms, policy exclusions, vendor catalogs, or compliance sheets—a single LLM pass quietly hallucinates edge-case numbers or schema fields.",
+      "When businesses automate complex data extraction\u2014financial terms, policy exclusions, vendor catalogs, or compliance sheets\u2014a single LLM pass quietly hallucinates edge-case numbers or schema fields.",
       "Built around our multi-stage verification patterns, the AI Analysis Workbench splits extraction into three deterministic steps: primary structured JSON generation, a blind cold-context audit by an independent model, and context-aware reconciliation that flags every numeric discrepancy for review.",
       "Teams track live batch queues over WebSockets, inspect field-level diffs before atomic PostgreSQL commits, review anomaly trend summaries, and dispatch scheduled PDF briefs or agent triggers."
     ],
@@ -963,7 +999,7 @@
       "LLMs"
     ],
     "features": [
-      "Three-stage Extract → Blind Audit → Reconcile pipeline catching subtle LLM hallucination drifts",
+      "Three-stage Extract \u2192 Blind Audit \u2192 Reconcile pipeline catching subtle LLM hallucination drifts",
       "Side-by-side JSON schema diff inspector highlighting numeric cap & condition discrepancies",
       "Real-time WebSocket batch runner with checkpoint recovery and automatic retry handling",
       "Operational trend dashboards surfacing field discrepancy rates and flagged exceptions",
@@ -1016,31 +1052,43 @@
     "shots": [
       {
         "src": "/images/products/ai-analysis-workbench/batch-runner.webp",
+        "srcLight": "/images/products/ai-analysis-workbench/batch-runner-light.webp",
         "alt": "WebSocket batch runner tracking three-stage Extract, Audit, and Reconcile records",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/ai-analysis-workbench/cross-verify.webp",
+        "srcLight": "/images/products/ai-analysis-workbench/cross-verify-light.webp",
         "alt": "Dual-model blind cross-verification JSON diff highlighting corrected threshold values",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/ai-analysis-workbench/executive-analytics.webp",
+        "srcLight": "/images/products/ai-analysis-workbench/executive-analytics-light.webp",
         "alt": "Operations anomaly insight chart tracking discrepancy drop across verification passes",
         "width": 1440,
         "height": 900
       },
       {
         "src": "/images/products/ai-analysis-workbench/report-export.webp",
+        "srcLight": "/images/products/ai-analysis-workbench/report-export-light.webp",
         "alt": "Validated Postgres upsert, executive PDF digest, and webhook export panel",
         "width": 1440,
         "height": 900
+      },
+      {
+        "src": "/images/products/ai-analysis-workbench/architecture-diagram.webp",
+        "srcLight": "/images/products/ai-analysis-workbench/architecture-diagram-light.webp",
+        "alt": "Three-stage AI cross-verification workbench architecture linking SQLite WAL checkpoint queues, isolated primary extractors, blind cold audits, and Pydantic release gates",
+        "width": 1440,
+        "height": 900,
+        "caption": "Verification architecture: resumable SQLite WAL queue isolating primary extraction from cold blind model audits prior to Pydantic gating and atomic upsert."
       }
     ],
     "links": [],
-    "note": "Internal engineering workbench — preview panels illustrate our multi-model extraction and verification workflows.",
+    "note": "Internal engineering workbench \u2014 preview panels illustrate our multi-model extraction and verification workflows.",
     "internalSystem": true,
     "published": true,
     "featured": false
