@@ -48,13 +48,13 @@ const SPHERE_EDGES = (() => {
         }
         near.sort((a, b) => a.d - b.d);
         for (const { j } of near.slice(0, 4)) {
-            const depth = 0.4 + 0.6 * Math.max(0, (SPHERE_NODES[i].z + SPHERE_NODES[j].z + 2) / 4);
+            const depth = 0.45 + 0.55 * Math.max(0, (SPHERE_NODES[i].z + SPHERE_NODES[j].z + 2) / 4);
             edges.push({
                 x1: SPHERE_NODES[i].sx,
                 y1: SPHERE_NODES[i].sy,
                 x2: SPHERE_NODES[j].sx,
                 y2: SPHERE_NODES[j].sy,
-                strokeOp: round2(depth * 0.24).toFixed(2),
+                strokeOp: round2(depth * 0.32).toFixed(2),
             });
         }
     }
@@ -73,9 +73,9 @@ export default function HeroBackdrop({ variant = 'default' }: { variant?: HeroBa
                 fill="none"
             >
                 <defs>
-                    <radialGradient id="constellation-fade" cx="50%" cy="46%" r="48%">
-                        <stop offset="0%" stopColor="white" stopOpacity="0.28" />
-                        <stop offset="48%" stopColor="white" stopOpacity="0.92" />
+                    <radialGradient id="constellation-fade" cx="50%" cy="46%" r="50%">
+                        <stop offset="0%" stopColor="white" stopOpacity="0.34" />
+                        <stop offset="52%" stopColor="white" stopOpacity="0.96" />
                         <stop offset="100%" stopColor="white" stopOpacity="0" />
                     </radialGradient>
                     <mask id="constellation-mask">
@@ -91,7 +91,7 @@ export default function HeroBackdrop({ variant = 'default' }: { variant?: HeroBa
                             x2={edge.x2}
                             y2={edge.y2}
                             stroke="var(--brand)"
-                            strokeWidth="1.25"
+                            strokeWidth="1.35"
                             strokeOpacity={edge.strokeOp}
                         />
                     ))}

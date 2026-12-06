@@ -239,12 +239,12 @@ body {
     inset: 0;
     z-index: 6;
     pointer-events: none;
-    background: radial-gradient(ellipse 60% 50% at 50% 48%, var(--bg) 0%, transparent 78%);
-    opacity: 0.72;
+    background: radial-gradient(ellipse 46% 38% at 50% 48%, var(--bg) 0%, transparent 78%);
+    opacity: 0.65;
   }
 
-  /* Lighter in light mode: let TechSphere + fluid layer show cleanly. */
-  html.light .hero-scrim { opacity: 0.30; }
+  /* Subtle in light mode so crisp geodesic lines & fluid simulation stay visible */
+  html.light .hero-scrim { opacity: 0.16; }
 
   /* Hairline divider that stays visible in BOTH themes */
   .hairline {

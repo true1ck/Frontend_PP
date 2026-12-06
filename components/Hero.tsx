@@ -44,7 +44,7 @@ const Hero = () => {
       {/* Interactive 3D Fibonacci TechSphere across both themes (fluid canvas stays first at canvas[0]) */}
       {mounted && (
         <div className="pointer-events-none absolute inset-0 flex h-full w-full items-center justify-center">
-          <div className="h-full w-full translate-y-6 transform sm:translate-y-10">
+          <div className="h-full w-full translate-y-2 transform sm:translate-y-4">
             <Suspense fallback={<div className="hero-wash absolute inset-0" />}>
               <TechSphere theme={theme} />
             </Suspense>
@@ -117,10 +117,10 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.38, duration: 0.6, ease }}
-          className="pointer-events-auto mx-auto mt-10 grid max-w-lg grid-cols-3 gap-px overflow-hidden rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--border))] backdrop-blur-md"
+          className="pointer-events-auto glass mx-auto mt-10 grid max-w-lg grid-cols-3 divide-x divide-[rgb(var(--border))] overflow-hidden rounded-2xl"
         >
           {proofPoints.map((point) => (
-            <div key={point.label} className="bg-[var(--bg)]/70 px-3 py-4 text-center backdrop-blur-md">
+            <div key={point.label} className="px-3 py-4 text-center">
               <dt className="sr-only">{point.label}</dt>
               <dd>
                 <span className="block font-mono text-xl font-medium text-brand tabular sm:text-2xl">
