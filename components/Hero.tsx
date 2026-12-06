@@ -7,7 +7,6 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import Button from './Button';
 import Price from './Price';
 import RegionCopy from './RegionCopy';
-import HeroBackdrop from './HeroBackdrop';
 import { heroPriceCompact } from '@/lib/content';
 import { useTheme } from '@/contexts/ThemeContext';
 
@@ -15,7 +14,7 @@ import { useTheme } from '@/contexts/ThemeContext';
 const TechSphere = dynamic(() => import('./TechSphereWrapper'), {
   ssr: false,
   loading: () => (
-    <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-purple-900/20 to-transparent" />
+    <div className="hero-wash absolute inset-0" />
   )
 });
 
@@ -42,18 +41,14 @@ const Hero = () => {
       {/* Background wash: deep nebula in dark mode, airy see-through tint in light mode */}
       <div className="hero-wash pointer-events-none absolute inset-0" />
 
-      {/* Dark-mode hero background. The light-mode fluid simulation now lives in
-          the root layout as a site-wide fixed layer (see FluidBackground), so
-          only the Three.js sphere is scoped to the hero; light mode adds
-          see-through PNG accents so the live fluid canvas shines right through. */}
+      {/* Interactive 3D Fibonacci TechSphere across both themes (fluid canvas stays first at canvas[0]) */}
       {mounted && (
-        <div className="pointer-events-none absolute inset-0 w-full h-full flex items-center justify-center">
-          <div className={`${theme === 'dark' ? 'block' : 'hidden'} w-full h-full transform translate-y-8 sm:translate-y-12`}>
+        <div className="pointer-events-none absolute inset-0 flex h-full w-full items-center justify-center">
+          <div className="h-full w-full translate-y-6 transform sm:translate-y-10">
             <Suspense fallback={<div className="hero-wash absolute inset-0" />}>
-              <TechSphere />
+              <TechSphere theme={theme} />
             </Suspense>
           </div>
-          {theme === 'light' && <HeroBackdrop variant="home-light" />}
         </div>
       )}
 

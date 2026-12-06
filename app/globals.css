@@ -202,17 +202,9 @@ body {
     background: linear-gradient(to bottom, rgb(14 165 233 / 0.045), rgb(139 92 246 / 0.025), transparent);
   }
 
-  /* See-through floating PNG accents */
-  @keyframes hero-float {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, -10px, 0); }
-  }
-  .hero-el { animation: hero-float 9s ease-in-out infinite; }
-  .hero-el-slow { animation: hero-float 13s ease-in-out infinite reverse; }
-  html.light .hero-el,
-  html.light .hero-el-slow,
-  html.light .hero-el-crown { filter: saturate(1.1); }
-  html.light .hero-el-light-soft { opacity: 0.6; }
+  /* Subtle centered constellation for inner hero pages */
+  .hero-constellation { opacity: 0.78; }
+  html.light .hero-constellation { opacity: 0.62; }
 
   /* Site-wide fluid-cursor layer.
      Fixed to the viewport and pinned at z-0, so it paints above the body
@@ -251,8 +243,8 @@ body {
     opacity: 0.72;
   }
 
-  /* Lighter in light mode: let the fluid layer and see-through glass planes shine cleanly. */
-  html.light .hero-scrim { opacity: 0.24; }
+  /* Lighter in light mode: let TechSphere + fluid layer show cleanly. */
+  html.light .hero-scrim { opacity: 0.30; }
 
   /* Hairline divider that stays visible in BOTH themes */
   .hairline {

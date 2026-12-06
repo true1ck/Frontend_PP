@@ -2,18 +2,13 @@
 
 import dynamic from 'next/dynamic';
 
-// Dynamically import TechSphere with SSR disabled
-// This ensures React Three Fiber only loads on the client side
 const TechSphere = dynamic(() => import('./TechSphere'), {
   ssr: false,
-  loading: () => (
-    <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-purple-900/20 to-transparent" />
-  ),
+  loading: () => <div className="hero-wash absolute inset-0" />,
 });
 
-const TechSphereWrapper = () => {
-  return <TechSphere />;
+const TechSphereWrapper = ({ theme = 'dark' }: { theme?: 'dark' | 'light' }) => {
+  return <TechSphere theme={theme} />;
 };
 
 export default TechSphereWrapper;
-

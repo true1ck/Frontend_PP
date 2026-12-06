@@ -5,7 +5,10 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 
-function NetworkSphere() {
+type ThemeMode = 'dark' | 'light';
+
+function NetworkSphere({ theme = 'dark' }: { theme?: ThemeMode }) {
+  const isLight = theme === 'light';
   const sphereRef = useRef<THREE.Group>(null);
   const linesRef = useRef<THREE.LineSegments>(null);
   const nodesRef = useRef<THREE.Points>(null);
@@ -13,10 +16,10 @@ function NetworkSphere() {
   // Create network nodes on sphere surface
   const { nodePositions, connections } = useMemo(() => {
     const nodes: THREE.Vector3[] = [];
-    const nodeCount = 50; // Optimized for better performance
+    const nodeCount = 50;
 
-    // Generate nodes on sphere surface using Fibonacci sphere algorithm
-    const phi = Math.PI * (3 - Math.sqrt(5)); // Golden angle
+    // Golden-angle Fibonacci distribution for uniform sphere nodes
+    const phi = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < nodeCount; i++) {
       const y = 1 - (i / (nodeCount - 1)) * 2;
@@ -29,26 +32,23 @@ function NetworkSphere() {
       nodes.push(new THREE.Vector3(x * 4, y * 4, z * 4));
     }
 
-    // Optimized connection algorithm: limit connections per node to reduce complexity
     const linePositions: number[] = [];
-    const maxDistance = 1.3; // Increased to match larger sphere
-    const maxConnectionsPerNode = 4; // Limit connections to prevent O(n²) explosion
+    const maxDistance = 1.3;
+    const maxConnectionsPerNode = 4;
 
     for (let i = 0; i < nodes.length; i++) {
       const nearbyNodes: { distance: number; index: number }[] = [];
-      
-      // Find all nearby nodes
+
       for (let j = i + 1; j < nodes.length; j++) {
         const distance = nodes[i].distanceTo(nodes[j]);
         if (distance < maxDistance) {
           nearbyNodes.push({ distance, index: j });
         }
       }
-      
-      // Sort by distance and take only the closest ones
+
       nearbyNodes.sort((a, b) => a.distance - b.distance);
       const connectionsToAdd = Math.min(maxConnectionsPerNode, nearbyNodes.length);
-      
+
       for (let k = 0; k < connectionsToAdd; k++) {
         const j = nearbyNodes[k].index;
         linePositions.push(
@@ -74,95 +74,82 @@ function NetworkSphere() {
       sphereRef.current.rotation.x = Math.sin(time * 0.1) * 0.1;
     }
 
-    // Pulse effect for nodes
     if (nodesRef.current) {
       const material = nodesRef.current.material as THREE.PointsMaterial;
-      material.opacity = 0.8 + Math.sin(time * 2) * 0.2;
+      material.opacity = (isLight ? 0.62 : 0.8) + Math.sin(time * 2) * (isLight ? 0.12 : 0.2);
     }
 
-    // Glow effect for lines
     if (linesRef.current) {
       const material = linesRef.current.material as THREE.LineBasicMaterial;
-      material.opacity = 0.3 + Math.sin(time * 1.5) * 0.1;
+      material.opacity = (isLight ? 0.24 : 0.3) + Math.sin(time * 1.5) * 0.08;
     }
   });
 
   return (
     <group ref={sphereRef}>
-      {/* Connection Lines */}
       <lineSegments ref={linesRef}>
         <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[connections, 3]}
-          />
+          <bufferAttribute attach="attributes-position" args={[connections, 3]} />
         </bufferGeometry>
         <lineBasicMaterial
-          color="#06b6d4"
+          color={isLight ? '#0891b2' : '#06b6d4'}
           transparent
-          opacity={0.4}
+          opacity={isLight ? 0.24 : 0.4}
           linewidth={1}
         />
       </lineSegments>
 
-      {/* Network Nodes */}
       <points ref={nodesRef}>
         <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[nodePositions, 3]}
-          />
+          <bufferAttribute attach="attributes-position" args={[nodePositions, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          size={0.12}
-          color="#22d3ee"
+          size={isLight ? 0.13 : 0.12}
+          color={isLight ? '#0284c7' : '#22d3ee'}
           transparent
-          opacity={0.9}
+          opacity={isLight ? 0.65 : 0.9}
           sizeAttenuation
         />
       </points>
 
-      {/* Glowing Core Sphere - Reduced resolution for better performance */}
       <mesh>
         <sphereGeometry args={[3.8, 32, 32]} />
         <meshStandardMaterial
-          color="#1e40af"
+          color={isLight ? '#bae6fd' : '#1e40af'}
           transparent
-          opacity={0.15}
-          emissive="#3b82f6"
-          emissiveIntensity={0.3}
+          opacity={isLight ? 0.04 : 0.15}
+          emissive={isLight ? '#38bdf8' : '#3b82f6'}
+          emissiveIntensity={isLight ? 0.1 : 0.3}
           wireframe={false}
         />
       </mesh>
 
-      {/* Wireframe Overlay - Reduced resolution for better performance */}
       <mesh>
         <sphereGeometry args={[3.85, 24, 24]} />
         <meshBasicMaterial
-          color="#3b82f6"
+          color={isLight ? '#0284c7' : '#3b82f6'}
           transparent
-          opacity={0.1}
+          opacity={isLight ? 0.05 : 0.1}
           wireframe
         />
       </mesh>
 
-      {/* Lights */}
       <pointLight position={[5, 5, 5]} intensity={1.5} color="#06b6d4" />
       <pointLight position={[-5, -5, -5]} intensity={1} color="#3b82f6" />
-      <ambientLight intensity={0.3} />
+      <ambientLight intensity={isLight ? 0.6 : 0.3} />
     </group>
   );
 }
 
-const TechSphere = () => {
+const TechSphere = ({ theme = 'dark' }: { theme?: ThemeMode }) => {
   return (
     <Canvas
       camera={{ position: [0, 0, 8], fov: 60 }}
-      style={{ background: 'transparent', width: '100%', height: '90%' }}
+      style={{ background: 'transparent', width: '100%', height: '94%' }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       dpr={[1, 2]}
     >
-      <NetworkSphere />
+      <NetworkSphere theme={theme} />
       <OrbitControls
         enableZoom={false}
         enablePan={false}

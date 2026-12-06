@@ -1,73 +1,110 @@
-export type HeroBackdropVariant = 'default' | 'co-founder' | 'home-light' | 'none';
+export type HeroBackdropVariant = 'default' | 'co-founder' | 'none';
 
-/** See-through B+C transparent PNG elements (`pointer-events-none`, `z-0`):
- *  isometric frosted AI/App planes + peripheral telemetry traces confined strictly
- *  to outer flanking margins so central copy always sits on an open, clean stage. */
+/** Precomputed 2D Fibonacci sphere constellation matching TechSphere's golden-angle web.
+ *  Centered so it scales effortlessly across mobile, desktop, and 4K displays while
+ *  keeping `FluidBackground` completely visible underneath in light mode. */
+const SPHERE_NODES = (() => {
+    const pts: { x: number; y: number; z: number; sx: number; sy: number }[] = [];
+    const n = 52;
+    const phi = Math.PI * (3 - Math.sqrt(5));
+    const cx = 960;
+    const cy = 440;
+    const radius = 500;
+
+    for (let i = 0; i < n; i++) {
+        const y = 1 - (i / (n - 1)) * 2;
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = phi * i + 0.45;
+        const x3 = Math.cos(theta) * r;
+        const z3 = Math.sin(theta) * r;
+        const y3 = y * Math.cos(0.24) - z3 * Math.sin(0.24);
+        const zRot = y * Math.sin(0.24) + z3 * Math.cos(0.24);
+        pts.push({
+            x: x3,
+            y: y3,
+            z: zRot,
+            sx: Math.round((cx + x3 * radius) * 10) / 10,
+            sy: Math.round((cy + y3 * radius) * 10) / 10,
+        });
+    }
+    return pts;
+})();
+
+const SPHERE_EDGES = (() => {
+    const edges: { x1: number; y1: number; x2: number; y2: number; depth: number }[] = [];
+    for (let i = 0; i < SPHERE_NODES.length; i++) {
+        const near: { d: number; j: number }[] = [];
+        for (let j = i + 1; j < SPHERE_NODES.length; j++) {
+            const dx = SPHERE_NODES[i].x - SPHERE_NODES[j].x;
+            const dy = SPHERE_NODES[i].y - SPHERE_NODES[j].y;
+            const dz = SPHERE_NODES[i].z - SPHERE_NODES[j].z;
+            const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (d < 0.7) near.push({ d, j });
+        }
+        near.sort((a, b) => a.d - b.d);
+        for (const { j } of near.slice(0, 4)) {
+            const depth = 0.4 + 0.6 * Math.max(0, (SPHERE_NODES[i].z + SPHERE_NODES[j].z + 2) / 4);
+            edges.push({
+                x1: SPHERE_NODES[i].sx,
+                y1: SPHERE_NODES[i].sy,
+                x2: SPHERE_NODES[j].sx,
+                y2: SPHERE_NODES[j].sy,
+                depth: Math.round(depth * 100) / 100,
+            });
+        }
+    }
+    return edges;
+})();
+
 export default function HeroBackdrop({ variant = 'default' }: { variant?: HeroBackdropVariant }) {
     if (variant === 'none') return null;
 
-    if (variant === 'home-light') {
-        return (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] overflow-hidden select-none">
-                <img
-                    src="/images/hero-elements/tech-left-light.png"
-                    alt=""
-                    width={420}
-                    height={760}
-                    loading="eager"
-                    className="hero-el-slow hidden lg:block absolute left-0 top-16 h-auto w-[280px] xl:w-[350px] 2xl:w-[400px] opacity-90"
-                />
-                <img
-                    src="/images/hero-elements/tech-right-light.png"
-                    alt=""
-                    width={420}
-                    height={760}
-                    loading="eager"
-                    className="hero-el hidden lg:block absolute right-0 top-16 h-auto w-[280px] xl:w-[350px] 2xl:w-[400px] opacity-90"
-                />
-            </div>
-        );
-    }
-
-    const prefix = variant === 'co-founder' ? 'cofounder' : 'tech';
-
     return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden select-none md:block">
-            {/* Dark-mode flanking elements */}
-            <img
-                src={`/images/hero-elements/${prefix}-left-dark.png`}
-                alt=""
-                width={420}
-                height={760}
-                loading="eager"
-                className="theme-dark-only hero-el-slow absolute left-0 top-10 h-auto w-[210px] lg:w-[290px] xl:w-[355px] opacity-85"
-            />
-            <img
-                src={`/images/hero-elements/${prefix}-right-dark.png`}
-                alt=""
-                width={420}
-                height={760}
-                loading="eager"
-                className="theme-dark-only hero-el absolute right-0 top-10 h-auto w-[210px] lg:w-[290px] xl:w-[355px] opacity-85"
-            />
-
-            {/* Light-mode flanking elements */}
-            <img
-                src={`/images/hero-elements/${prefix}-left-light.png`}
-                alt=""
-                width={420}
-                height={760}
-                loading="eager"
-                className="theme-light-only hero-el-slow absolute left-0 top-10 h-auto w-[210px] lg:w-[290px] xl:w-[355px] opacity-85"
-            />
-            <img
-                src={`/images/hero-elements/${prefix}-right-light.png`}
-                alt=""
-                width={420}
-                height={760}
-                loading="eager"
-                className="theme-light-only hero-el absolute right-0 top-10 h-auto w-[210px] lg:w-[290px] xl:w-[355px] opacity-85"
-            />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
+            <svg
+                viewBox="0 0 1920 880"
+                preserveAspectRatio="xMidYMid slice"
+                className="hero-constellation h-full w-full"
+                fill="none"
+            >
+                <defs>
+                    <radialGradient id="constellation-fade" cx="50%" cy="46%" r="48%">
+                        <stop offset="0%" stopColor="white" stopOpacity="0.28" />
+                        <stop offset="48%" stopColor="white" stopOpacity="0.92" />
+                        <stop offset="100%" stopColor="white" stopOpacity="0" />
+                    </radialGradient>
+                    <mask id="constellation-mask">
+                        <rect width="1920" height="880" fill="url(#constellation-fade)" />
+                    </mask>
+                </defs>
+                <g mask="url(#constellation-mask)">
+                    {SPHERE_EDGES.map((edge, idx) => (
+                        <line
+                            key={idx}
+                            x1={edge.x1}
+                            y1={edge.y1}
+                            x2={edge.x2}
+                            y2={edge.y2}
+                            stroke="var(--brand)"
+                            strokeWidth="1.25"
+                            strokeOpacity={edge.depth * 0.24}
+                        />
+                    ))}
+                    {SPHERE_NODES.map((pt, idx) => {
+                        const depth = 0.35 + 0.65 * Math.max(0, (pt.z + 1) / 2);
+                        return (
+                            <circle
+                                key={idx}
+                                cx={pt.sx}
+                                cy={pt.sy}
+                                r={2.2 + 2 * depth}
+                                fill="var(--brand)"
+                                fillOpacity={depth * 0.55}
+                            />
+                        );
+                    })}
+                </g>
+            </svg>
         </div>
     );
 }

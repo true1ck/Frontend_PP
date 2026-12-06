@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Handshake, Users2, Rocket, Target, MessageCircle, FileSignature, Check, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Handshake, Users2, Rocket, Target, MessageCircle, FileSignature, Check, X } from 'lucide-react';
 import Section from '@/components/Section';
 import SectionHeading from '@/components/SectionHeading';
 import ScrollReveal from '@/components/ScrollReveal';
+import Button from '@/components/Button';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema, OG_IMAGE, OG_DEFAULTS } from '@/lib/seo';
 import { SITE } from '@/lib/content';
@@ -84,8 +85,8 @@ export default function CoFounderPage() {
         <>
             <JsonLd data={breadcrumbSchema([{ name: 'Technical Co-Founder', path: '/co-founder' }])} />
 
-            <Section size="hero" aura backdrop="co-founder">
-                <div className="mx-auto max-w-3xl text-center">
+            <Section size="hero" aura backdrop="co-founder" width="wide">
+                <div className="mx-auto max-w-4xl text-center">
                     <ScrollReveal variant="fadeIn">
                         <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-brand">
                             Technical co-founder
@@ -95,19 +96,76 @@ export default function CoFounderPage() {
                             <span className="text-gradient sm:whitespace-nowrap">technical co-founder</span>
                         </h1>
                     </ScrollReveal>
-                    <ScrollReveal delay={0.15}>
+                    <ScrollReveal delay={0.12}>
                         <p className="mx-auto mt-6 max-w-2xl text-lead text-muted text-pretty">
                             We build your AI product, mobile and web apps, and cloud architecture
                             full-time from day one — owning engineering and early delivery for
-                            equity, so you can focus on customers, growth, and the business. No
-                            project fee here: equity is a partnership conversation, not a quote.
+                            equity, so you focus on customers and growth.
                         </p>
                     </ScrollReveal>
+                    <ScrollReveal delay={0.2}>
+                        <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+                            <Button
+                                href={mailto}
+                                variant="primary"
+                                size="lg"
+                                trailingIcon={<ArrowRight className="h-4 w-4" />}
+                            >
+                                Start an equity conversation
+                            </Button>
+                            <Button
+                                href="#how-this-is-different"
+                                variant="outline"
+                                size="lg"
+                                trailingIcon={<ArrowDown className="h-4 w-4" />}
+                            >
+                                See how it differs
+                            </Button>
+                        </div>
+                    </ScrollReveal>
                 </div>
+
+                <ScrollReveal delay={0.28}>
+                    <div className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-3">
+                        <div className="glass rounded-card p-6">
+                            <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-brand">
+                                01 · End-to-end build
+                            </p>
+                            <h2 className="mt-2 text-lg font-bold font-display text-body">
+                                AI, Mobile, Web &amp; Cloud
+                            </h2>
+                            <p className="mt-2 text-sm leading-relaxed text-muted">
+                                Architecture, models, apps, database, and deployments owned under one roof.
+                            </p>
+                        </div>
+                        <div className="glass rounded-card p-6">
+                            <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-brand">
+                                02 · Early delivery
+                            </p>
+                            <h2 className="mt-2 text-lg font-bold font-display text-body">
+                                Shipped in Weeks, Not Quarters
+                            </h2>
+                            <p className="mt-2 text-sm leading-relaxed text-muted">
+                                Work alongside founders every week from day one instead of agency handoffs.
+                            </p>
+                        </div>
+                        <div className="glass rounded-card p-6">
+                            <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-brand">
+                                03 · Aligned risk
+                            </p>
+                            <h2 className="mt-2 text-lg font-bold font-display text-body">
+                                Pure Equity Partnership
+                            </h2>
+                            <p className="mt-2 text-sm leading-relaxed text-muted">
+                                No retainer invoice — formal equity negotiated once we build together first.
+                            </p>
+                        </div>
+                    </div>
+                </ScrollReveal>
             </Section>
 
             {/* Comparison against the fixed-price service model */}
-            <Section size="sm">
+            <Section id="how-this-is-different" size="sm">
                 <SectionHeading
                     eyebrow="How this is different"
                     title="Not the same thing as hiring us"
