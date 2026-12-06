@@ -3,8 +3,10 @@ export type HeroBackdropVariant = 'default' | 'co-founder' | 'none';
 /** Precomputed 2D Fibonacci sphere constellation matching TechSphere's golden-angle web.
  *  Centered so it scales effortlessly across mobile, desktop, and 4K displays while
  *  keeping `FluidBackground` completely visible underneath in light mode. */
+const round2 = (v: number) => Math.round(v * 100) / 100;
+
 const SPHERE_NODES = (() => {
-    const pts: { x: number; y: number; z: number; sx: number; sy: number }[] = [];
+    const pts: { x: number; y: number; z: number; sx: string; sy: string; r: string; nodeOp: string }[] = [];
     const n = 52;
     const phi = Math.PI * (3 - Math.sqrt(5));
     const cx = 960;
@@ -19,19 +21,22 @@ const SPHERE_NODES = (() => {
         const z3 = Math.sin(theta) * r;
         const y3 = y * Math.cos(0.24) - z3 * Math.sin(0.24);
         const zRot = y * Math.sin(0.24) + z3 * Math.cos(0.24);
+        const depth = 0.35 + 0.65 * Math.max(0, (zRot + 1) / 2);
         pts.push({
             x: x3,
             y: y3,
             z: zRot,
-            sx: Math.round((cx + x3 * radius) * 10) / 10,
-            sy: Math.round((cy + y3 * radius) * 10) / 10,
+            sx: round2(cx + x3 * radius).toFixed(2),
+            sy: round2(cy + y3 * radius).toFixed(2),
+            r: round2(2.2 + 2 * depth).toFixed(2),
+            nodeOp: round2(depth * 0.55).toFixed(2),
         });
     }
     return pts;
 })();
 
 const SPHERE_EDGES = (() => {
-    const edges: { x1: number; y1: number; x2: number; y2: number; depth: number }[] = [];
+    const edges: { x1: string; y1: string; x2: string; y2: string; strokeOp: string }[] = [];
     for (let i = 0; i < SPHERE_NODES.length; i++) {
         const near: { d: number; j: number }[] = [];
         for (let j = i + 1; j < SPHERE_NODES.length; j++) {
@@ -49,7 +54,7 @@ const SPHERE_EDGES = (() => {
                 y1: SPHERE_NODES[i].sy,
                 x2: SPHERE_NODES[j].sx,
                 y2: SPHERE_NODES[j].sy,
-                depth: Math.round(depth * 100) / 100,
+                strokeOp: round2(depth * 0.24).toFixed(2),
             });
         }
     }
@@ -87,22 +92,19 @@ export default function HeroBackdrop({ variant = 'default' }: { variant?: HeroBa
                             y2={edge.y2}
                             stroke="var(--brand)"
                             strokeWidth="1.25"
-                            strokeOpacity={edge.depth * 0.24}
+                            strokeOpacity={edge.strokeOp}
                         />
                     ))}
-                    {SPHERE_NODES.map((pt, idx) => {
-                        const depth = 0.35 + 0.65 * Math.max(0, (pt.z + 1) / 2);
-                        return (
-                            <circle
-                                key={idx}
-                                cx={pt.sx}
-                                cy={pt.sy}
-                                r={2.2 + 2 * depth}
-                                fill="var(--brand)"
-                                fillOpacity={depth * 0.55}
-                            />
-                        );
-                    })}
+                    {SPHERE_NODES.map((pt, idx) => (
+                        <circle
+                            key={idx}
+                            cx={pt.sx}
+                            cy={pt.sy}
+                            r={pt.r}
+                            fill="var(--brand)"
+                            fillOpacity={pt.nodeOp}
+                        />
+                    ))}
                 </g>
             </svg>
         </div>

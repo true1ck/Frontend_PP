@@ -66,6 +66,23 @@ function NetworkSphere({ theme = 'dark' }: { theme?: ThemeMode }) {
     };
   }, []);
 
+  const dotTexture = useMemo(() => {
+    const size = 64;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.55, 'rgba(255,255,255,0.85)');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+    }
+    return new THREE.CanvasTexture(canvas);
+  }, []);
+
   useFrame((state) => {
     const time = state.clock.getElapsedTime();
 
@@ -104,11 +121,14 @@ function NetworkSphere({ theme = 'dark' }: { theme?: ThemeMode }) {
           <bufferAttribute attach="attributes-position" args={[nodePositions, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          size={isLight ? 0.13 : 0.12}
+          size={isLight ? 0.2 : 0.19}
+          map={dotTexture}
+          alphaTest={0.02}
           color={isLight ? '#0284c7' : '#22d3ee'}
           transparent
-          opacity={isLight ? 0.65 : 0.9}
+          opacity={isLight ? 0.72 : 0.92}
           sizeAttenuation
+          depthWrite={false}
         />
       </points>
 
