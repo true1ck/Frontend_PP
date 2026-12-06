@@ -50,11 +50,16 @@ export default function ScreenshotGallery({ shots, frame }: Pick<Product, 'shots
     }, [activeIndex, close, goPrev, goNext]);
 
     const activeShot = activeIndex !== null ? shots[activeIndex] : null;
+    const isLight = theme === 'light';
     const modalSrc = activeShot
-        ? theme === 'light' && activeShot.srcLight
+        ? isLight && activeShot.srcLight
             ? activeShot.srcLight
             : activeShot.src
         : '';
+
+    const controlStyle = isLight
+        ? { backgroundColor: '#ffffff', color: '#0f172a', borderColor: 'rgba(15, 23, 42, 0.16)' }
+        : { backgroundColor: 'rgba(15, 23, 42, 0.88)', color: '#f8fafc', borderColor: 'rgba(255, 255, 255, 0.22)' };
 
     return (
         <>
@@ -103,6 +108,10 @@ export default function ScreenshotGallery({ shots, frame }: Pick<Product, 'shots
                     role="dialog"
                     aria-modal="true"
                     aria-label="Screenshot gallery viewer"
+                    style={{
+                        backgroundColor: isLight ? 'rgba(241, 245, 249, 0.94)' : 'rgba(4, 8, 18, 0.92)',
+                        color: isLight ? '#0f172a' : '#f8fafc',
+                    }}
                     onClick={(e) => {
                         if (e.target === e.currentTarget) close();
                     }}
@@ -116,23 +125,30 @@ export default function ScreenshotGallery({ shots, frame }: Pick<Product, 'shots
                         else if (delta < -45) goNext();
                         touchStartX.current = null;
                     }}
-                    className="fixed inset-0 z-50 flex flex-col justify-between bg-slate-950/92 p-3 backdrop-blur-md sm:p-6"
+                    className="fixed inset-0 z-50 flex flex-col justify-between p-3 backdrop-blur-md sm:p-6"
                 >
                     {/* Top Bar */}
-                    <div className="flex items-center justify-between gap-4 text-white">
-                        <div className="flex items-center gap-3 min-w-0">
-                            <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-white">
+                    <div className="flex items-center justify-between gap-4">
+                        <div className="flex min-w-0 items-center gap-3">
+                            <span
+                                style={controlStyle}
+                                className="shrink-0 rounded-full border px-3 py-1 font-mono text-xs font-semibold shadow-sm"
+                            >
                                 {activeIndex + 1} / {shots.length}
                             </span>
-                            <p className="hidden truncate text-sm text-slate-300 sm:block">
+                            <p
+                                style={{ color: isLight ? '#334155' : '#cbd5e1' }}
+                                className="hidden truncate text-sm sm:block"
+                            >
                                 {activeShot.caption || activeShot.alt}
                             </p>
                         </div>
                         <button
                             type="button"
                             onClick={close}
+                            style={controlStyle}
                             aria-label="Close screenshot viewer"
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border shadow-sm transition hover:scale-105"
                         >
                             <X className="h-5 w-5" aria-hidden="true" />
                         </button>
@@ -149,14 +165,21 @@ export default function ScreenshotGallery({ shots, frame }: Pick<Product, 'shots
                             <button
                                 type="button"
                                 onClick={goPrev}
+                                style={controlStyle}
                                 aria-label="Previous screenshot"
-                                className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-slate-900/80 text-white shadow-lg transition hover:border-cyan-400/60 hover:bg-slate-800 sm:flex"
+                                className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border shadow-lg transition hover:scale-105 sm:flex"
                             >
                                 <ChevronLeft className="h-6 w-6" aria-hidden="true" />
                             </button>
                         )}
 
-                        <div className="flex max-h-[74vh] max-w-6xl items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-black/40 shadow-2xl">
+                        <div
+                            style={{
+                                borderColor: isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.14)',
+                                backgroundColor: isLight ? '#ffffff' : 'rgba(9, 13, 22, 0.65)',
+                            }}
+                            className="flex max-h-[74vh] max-w-6xl items-center justify-center overflow-hidden rounded-xl border shadow-2xl"
+                        >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src={modalSrc}
@@ -169,8 +192,9 @@ export default function ScreenshotGallery({ shots, frame }: Pick<Product, 'shots
                             <button
                                 type="button"
                                 onClick={goNext}
+                                style={controlStyle}
                                 aria-label="Next screenshot"
-                                className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-slate-900/80 text-white shadow-lg transition hover:border-cyan-400/60 hover:bg-slate-800 sm:flex"
+                                className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border shadow-lg transition hover:scale-105 sm:flex"
                             >
                                 <ChevronRight className="h-6 w-6" aria-hidden="true" />
                             </button>
@@ -179,7 +203,10 @@ export default function ScreenshotGallery({ shots, frame }: Pick<Product, 'shots
 
                     {/* Bottom Caption + Mobile Prev/Next + Dots */}
                     <div className="flex flex-col items-center gap-3 text-center">
-                        <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+                        <p
+                            style={{ color: isLight ? '#334155' : '#cbd5e1' }}
+                            className="max-w-3xl text-xs leading-relaxed sm:text-sm"
+                        >
                             {activeShot.caption || activeShot.alt}
                         </p>
                         {shots.length > 1 && (
@@ -187,8 +214,9 @@ export default function ScreenshotGallery({ shots, frame }: Pick<Product, 'shots
                                 <button
                                     type="button"
                                     onClick={goPrev}
+                                    style={controlStyle}
                                     aria-label="Previous screenshot"
-                                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white sm:hidden"
+                                    className="flex h-9 w-9 items-center justify-center rounded-full border shadow-sm sm:hidden"
                                 >
                                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                                 </button>
@@ -199,19 +227,21 @@ export default function ScreenshotGallery({ shots, frame }: Pick<Product, 'shots
                                             type="button"
                                             onClick={() => setActiveIndex(idx)}
                                             aria-label={`View screenshot ${idx + 1}`}
-                                            className={`h-2 rounded-full transition-all ${
-                                                idx === activeIndex
-                                                    ? 'w-6 bg-cyan-400'
-                                                    : 'w-2 bg-white/30 hover:bg-white/60'
-                                            }`}
+                                            style={{
+                                                backgroundColor: idx === activeIndex
+                                                    ? (isLight ? '#0284c7' : '#22d3ee')
+                                                    : (isLight ? 'rgba(15, 23, 42, 0.22)' : 'rgba(255, 255, 255, 0.30)'),
+                                            }}
+                                            className={`h-2 rounded-full transition-all ${idx === activeIndex ? 'w-6' : 'w-2'}`}
                                         />
                                     ))}
                                 </div>
                                 <button
                                     type="button"
                                     onClick={goNext}
+                                    style={controlStyle}
                                     aria-label="Next screenshot"
-                                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white sm:hidden"
+                                    className="flex h-9 w-9 items-center justify-center rounded-full border shadow-sm sm:hidden"
                                 >
                                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                                 </button>
