@@ -38,10 +38,17 @@ jobs:
         run: |
           echo "Validating required environment variables..."
           
-          # Check if NEXT_PUBLIC_BACKEND_URL is set (required)
+          # Check Supabase configuration (defaults to PandaPath production Supabase project)
+          if [ -z "${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" ]; then
+            echo "ℹ️  NEXT_PUBLIC_SUPABASE_URL not set in secrets, using production Supabase project"
+          else
+            echo "✓ NEXT_PUBLIC_SUPABASE_URL is set"
+          fi
+
+          # Check if NEXT_PUBLIC_BACKEND_URL is set (optional legacy backend)
           BACKEND_URL="${{ secrets.NEXT_PUBLIC_BACKEND_URL }}"
           if [ -z "$BACKEND_URL" ]; then
-            echo "⚠️  NEXT_PUBLIC_BACKEND_URL not set in secrets, will use default: https://api.pandapath.in"
+            echo "ℹ️  NEXT_PUBLIC_BACKEND_URL not set in secrets, will use default: https://api.pandapath.in"
           else
             echo "✓ NEXT_PUBLIC_BACKEND_URL is set: $BACKEND_URL"
           fi
@@ -63,18 +70,28 @@ jobs:
       # - Static export outputs to 'out' directory, which we'll copy to 'dist'
       # 
       # IMPORTANT: With static export (output: 'export'), NEXT_PUBLIC_* variables
-      # are baked into the JavaScript at build time. Changing backend URL requires rebuild.
-      # 
-      # Note: Build will fail if NEXT_PUBLIC_BACKEND_URL is missing (validated in lib/config.ts)
+      # are baked into the JavaScript at build time.
       - name: Build application
         run: |
           # Set environment variables with fallback handling (GitHub Actions doesn't support || in YAML)
           export NODE_ENV=production
+
+          # Supabase configuration (public URL & publishable key)
+          if [ -n "${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" ]; then
+            export NEXT_PUBLIC_SUPABASE_URL="${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}"
+          else
+            export NEXT_PUBLIC_SUPABASE_URL="https://dorznjnsnxgkklgaxgql.supabase.co"
+          fi
+
+          if [ -n "${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" ]; then
+            export NEXT_PUBLIC_SUPABASE_ANON_KEY="${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}"
+          else
+            export NEXT_PUBLIC_SUPABASE_ANON_KEY="sb_publishable_ykhC7os3i3BRIOfEi6zA9Q_XM3MdZRW"
+          fi
           
-          # Backend API URL - required, fallback to production URL if not set
+          # Backend API URL - optional fallback
           if [ -z "${{ secrets.NEXT_PUBLIC_BACKEND_URL }}" ]; then
             export NEXT_PUBLIC_BACKEND_URL="https://api.pandapath.in"
-            echo "⚠️  Using default NEXT_PUBLIC_BACKEND_URL: https://api.pandapath.in"
           else
             export NEXT_PUBLIC_BACKEND_URL="${{ secrets.NEXT_PUBLIC_BACKEND_URL }}"
             echo "✓ Using NEXT_PUBLIC_BACKEND_URL from secrets"
@@ -96,6 +113,7 @@ jobs:
           
           echo "Building with environment:"
           echo "  NODE_ENV=$NODE_ENV"
+          echo "  NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL"
           echo "  NEXT_PUBLIC_BACKEND_URL=$NEXT_PUBLIC_BACKEND_URL"
           echo "  NEXT_PUBLIC_SANITY_PROJECT_ID=${NEXT_PUBLIC_SANITY_PROJECT_ID:-not set}"
           echo "  NEXT_PUBLIC_SANITY_DATASET=$NEXT_PUBLIC_SANITY_DATASET"

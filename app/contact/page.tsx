@@ -9,7 +9,7 @@ import Select from '@/components/ui/Select';
 import { motion } from 'framer-motion';
 import { Mail, MapPin, Clock, Check, ArrowRight, AlertCircle } from 'lucide-react';
 import { WhatsAppIcon, LinkedInIcon } from '@/components/icons/BrandIcons';
-import { BACKEND_URL } from '@/lib/config';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '@/lib/config';
 import { SITE } from '@/lib/content';
 import { getSavedBucket, GEO_EVENT_NAME, type Bucket } from '@/components/GeoPricing';
 
@@ -25,6 +25,20 @@ const BUDGET_BY_BUCKET: Record<Bucket, string[]> = {
     JP: ['Under ¥360,000', '¥360,000 - ¥780,000', '¥780,000 - ¥1,725,000', '¥1,725,000 - ¥3,500,000', 'Over ¥3,500,000'],
     CH: ['Under CHF 2,150', 'CHF 2,150 - CHF 4,600', 'CHF 4,600 - CHF 10,200', 'CHF 10,200 - CHF 22,000', 'Over CHF 22,000'],
     default: ['Under $2,400', '$2,400 - $5,200', '$5,200 - $11,500', '$11,500 - $25,000', 'Over $25,000'],
+};
+
+const CURRENCY_BY_BUCKET: Record<Bucket, string> = {
+    IN: 'INR',
+    US: 'USD',
+    GB: 'GBP',
+    EU: 'EUR',
+    CA: 'CAD',
+    AU: 'AUD',
+    SG: 'SGD',
+    AE: 'AED',
+    JP: 'JPY',
+    CH: 'CHF',
+    default: 'USD',
 };
 
 const WHATSAPP_URL = SITE.whatsapp;
@@ -325,7 +339,7 @@ export default function ContactPage() {
         // Project description validation
         if (!formData.projectDescription.trim()) {
             newErrors.projectDescription = 'Project description is required';
-        } else if (formData.projectDescription.length < 20) {
+        } else if (formData.projectDescription.trim().length < 20) {
             newErrors.projectDescription = 'Please provide more details (minimum 20 characters)';
         }
 
@@ -380,106 +394,144 @@ export default function ContactPage() {
             const deviceInfo = getDeviceInfo();
             const marketingData = getMarketingData();
 
-            // Combine country code and phone number
-            const fullPhoneNumber = formData.countryCode.trim()
-                ? `+${formData.countryCode.trim()}${formData.phone.trim()}`
-                : formData.phone.trim();
-
-            // Prepare data for API
-            // Send country code and phone number separately
-            const payload = {
-                // Required fields
+            const leadRecord = {
                 name: formData.name.trim(),
                 email: formData.email.trim(),
-                countryCode: formData.countryCode.trim(),
-                phone: formData.phone.trim(), // Phone number without country code
-                projectDescription: formData.projectDescription.trim(),
+                country_code: formData.countryCode.trim(),
+                phone: formData.phone.trim(),
+                project_description: formData.projectDescription.trim(),
+                company: formData.company.trim() || null,
+                budget: formData.budget || null,
+                timeline: formData.timeline || null,
+                custom_budget_amount:
+                    formData.budget === 'custom' && customBudget.trim()
+                        ? customBudget.trim().slice(0, 100)
+                        : null,
+                source: 'website_contact',
 
-                // Optional form fields
-                company: formData.company.trim() || undefined,
-                budget: formData.budget || undefined,
-                timeline: formData.timeline || undefined,
-                customBudget: formData.budget === 'custom' ? customBudget : undefined,
+                // User behavior
+                time_on_page: timeOnPage,
+                form_fill_duration: formFillDuration,
+                page_views: pageViews,
+                scroll_depth: maxScrollDepth.current,
+                form_abandonment_attempts: abandonmentAttempts,
+                session_id: sessionId.current || null,
+                visit_number: visitNumber,
+                previous_visits: previousVisits,
 
-                // User Behavior
-                timeOnPage,
-                formFillDuration,
-                pageViews,
-                scrollDepth: maxScrollDepth.current,
-                formAbandonmentAttempts: abandonmentAttempts,
-                sessionId: sessionId.current,
-                visitNumber,
-                previousVisits,
+                // Device & browser
+                device_type: deviceInfo.deviceType || null,
+                screen_resolution: deviceInfo.screenResolution || null,
+                browser_name: deviceInfo.browserName || null,
+                browser_version: deviceInfo.browserVersion || null,
+                operating_system: deviceInfo.operatingSystem || null,
+                language: deviceInfo.language ? deviceInfo.language.slice(0, 10) : null,
+                is_mobile: Boolean(deviceInfo.isMobile),
+                is_tablet: Boolean(deviceInfo.isTablet),
+                user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
+                referrer_url:
+                    typeof document !== 'undefined' && document.referrer
+                        ? document.referrer
+                        : null,
 
-                // Device & Browser
-                ...deviceInfo,
+                // Geo & currency context
+                currency: CURRENCY_BY_BUCKET[geoBucket] || 'USD',
+                timezone:
+                    typeof Intl !== 'undefined'
+                        ? Intl.DateTimeFormat().resolvedOptions().timeZone?.slice(0, 50) || null
+                        : null,
 
-                // Marketing & Attribution
-                ...marketingData,
+                // Marketing & attribution
+                landing_page: marketingData.landingPage || null,
+                entry_point: marketingData.entryPoint || null,
+                utm_source: marketingData.utmSource || null,
+                utm_medium: marketingData.utmMedium || null,
+                utm_campaign: marketingData.utmCampaign || null,
+                campaign_id: marketingData.campaignId || null,
+                ad_group: marketingData.adGroup || null,
+                keyword: marketingData.keyword || null,
+                gclid: marketingData.gclid || null,
+                fbclid: marketingData.fbclid || null,
+                session_start_time: marketingData.sessionStartTime || null,
 
-                // Lead Quality Indicators
-                projectType: formData.projectType || undefined,
-                industry: formData.industry || undefined,
-                companySize: formData.companySize || undefined,
-                decisionMaker: formData.decisionMaker || undefined,
+                // Lead quality indicators
+                project_type: formData.projectType || null,
+                industry: formData.industry || null,
+                company_size: formData.companySize || null,
+                decision_maker: formData.decisionMaker || null,
                 urgency: calculateUrgency(),
 
-                // Project Context
-                projectCategory: formData.projectCategory || undefined,
-                techStack: formData.techStack.length > 0 ? formData.techStack : undefined,
-                teamSize: formData.teamSize ? parseInt(formData.teamSize, 10) : undefined,
-                hasExistingSystem: formData.hasExistingSystem || undefined,
-                integrationRequirements: formData.integrationRequirements.length > 0 ? formData.integrationRequirements : undefined,
-                complianceNeeds: formData.complianceNeeds.length > 0 ? formData.complianceNeeds : undefined,
+                // Project context
+                project_category: formData.projectCategory || null,
+                tech_stack: formData.techStack.length > 0 ? formData.techStack : null,
+                team_size: formData.teamSize ? parseInt(formData.teamSize, 10) : null,
+                has_existing_system: formData.hasExistingSystem || null,
+                integration_requirements:
+                    formData.integrationRequirements.length > 0
+                        ? formData.integrationRequirements
+                        : null,
+                compliance_needs:
+                    formData.complianceNeeds.length > 0 ? formData.complianceNeeds : null,
 
-                // Communication Preferences
-                preferredContactMethod: formData.preferredContactMethod || undefined,
-                preferredContactTime: formData.preferredContactTime || undefined,
-                communicationLanguage: formData.communicationLanguage || undefined,
-                newsletterOptIn: formData.newsletterOptIn || undefined,
-                projectUpdatesOptIn: formData.projectUpdatesOptIn || undefined,
+                // Communication preferences
+                preferred_contact_method: formData.preferredContactMethod || null,
+                preferred_contact_time: formData.preferredContactTime || null,
+                communication_language: formData.communicationLanguage
+                    ? formData.communicationLanguage.slice(0, 10)
+                    : null,
+                newsletter_opt_in: Boolean(formData.newsletterOptIn),
+                project_updates_opt_in: Boolean(formData.projectUpdatesOptIn),
 
-                // Business Context
-                businessStage: formData.businessStage || undefined,
-                fundingStage: formData.fundingStage || undefined,
-                annualRevenue: formData.annualRevenue || undefined,
-                competitors: formData.competitors.length > 0 ? formData.competitors : undefined,
-                painPoints: formData.painPoints.length > 0 ? formData.painPoints : undefined,
+                // Business context
+                business_stage: formData.businessStage || null,
+                funding_stage: formData.fundingStage || null,
+                annual_revenue: formData.annualRevenue || null,
+                competitors: formData.competitors.length > 0 ? formData.competitors : null,
+                pain_points: formData.painPoints.length > 0 ? formData.painPoints : null,
             };
 
-            // Call backend API directly (static export doesn't support API routes)
-            const response = await fetch(`${BACKEND_URL}/api/contact`, {
+            const supabaseHeaders: Record<string, string> = {
+                'Content-Type': 'application/json',
+                apikey: SUPABASE_PUBLISHABLE_KEY,
+                Prefer: 'return=minimal',
+            };
+            if (!SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')) {
+                supabaseHeaders.Authorization = `Bearer ${SUPABASE_PUBLISHABLE_KEY}`;
+            }
+
+            // Submit directly to Supabase PostgREST (static export does not use Next.js API routes)
+            const response = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(payload),
+                headers: supabaseHeaders,
+                body: JSON.stringify(leadRecord),
             });
 
-            const data = await response.json();
-
             if (!response.ok) {
-                // Handle validation errors
-                if (data.errors && Array.isArray(data.errors)) {
-                    const newErrors: Record<string, string> = {};
-                    data.errors.forEach((error: { field: string; message: string }) => {
-                        newErrors[error.field] = error.message;
-                    });
-                    setErrors(newErrors);
+                const errData = await response.json().catch(() => ({} as Record<string, string>));
+                const errMsg = errData?.message || '';
+                if (errMsg.includes('valid_email')) {
+                    setErrors({ email: 'Please enter a valid email address.' });
                     setIsSubmitting(false);
                     return;
                 }
-                
-                // Handle backend connection errors with helpful message
-                if (data.error === 'BACKEND_CONNECTION_ERROR') {
-                    const troubleshooting = data.troubleshooting || [];
-                    const fullMessage = data.message + (troubleshooting.length > 0 
-                        ? '\n\n' + troubleshooting.join('\n')
-                        : '');
-                    throw new Error(fullMessage);
+                if (errMsg.includes('valid_phone')) {
+                    setErrors({ phone: 'Phone number must be 7-15 digits.' });
+                    setIsSubmitting(false);
+                    return;
                 }
-                
-                throw new Error(data.message || 'Failed to submit form');
+                if (errMsg.includes('valid_country_code')) {
+                    setErrors({ countryCode: 'Country code must be 1-4 digits.' });
+                    setIsSubmitting(false);
+                    return;
+                }
+                if (errMsg.includes('min_project_description')) {
+                    setErrors({
+                        projectDescription: 'Please provide more details (minimum 20 characters).',
+                    });
+                    setIsSubmitting(false);
+                    return;
+                }
+                throw new Error(errMsg || `Submission failed (HTTP ${response.status})`);
             }
 
             // Success
