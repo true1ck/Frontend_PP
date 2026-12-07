@@ -119,7 +119,7 @@ const Footer = () => {
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-                                <span>Mon–Fri, 9:00–19:00 IST</span>
+                                <span>Available anytime (24/7)</span>
                             </li>
                         </ul>
 

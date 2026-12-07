@@ -48,7 +48,7 @@ const contactChannels = [
     { icon: WhatsAppIcon, label: 'WhatsApp', value: 'Message us directly', href: WHATSAPP_URL, external: true },
     { icon: LinkedInIcon, label: 'LinkedIn', value: 'linkedin.com/in/pandapaths', href: 'https://www.linkedin.com/in/pandapaths/', external: true },
     { icon: MapPin, label: 'Location', value: 'Bangalore, Karnataka, India', href: null, external: false },
-    { icon: Clock, label: 'Hours', value: 'Mon–Fri, 9:00–19:00 IST', href: null, external: false },
+    { icon: Clock, label: 'Hours', value: 'Available anytime (24/7)', href: null, external: false },
 ] as const;
 
 const nextSteps = [
