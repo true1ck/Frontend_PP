@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import FluidBackground from "@/components/FluidBackground";
 import GeoPricing from "@/components/GeoPricing";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 import RegionPreviewSwitcher from "@/components/RegionPreviewSwitcher";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { OG_IMAGE } from "@/lib/seo";
@@ -134,6 +135,7 @@ export default function RootLayout({
           <Footer />
           <WhatsAppButton />
           <GeoPricing />
+          <AnalyticsTracker />
           <RegionPreviewSwitcher />
         </ThemeProvider>
       </body>

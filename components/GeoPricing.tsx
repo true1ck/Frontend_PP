@@ -44,6 +44,7 @@ export const GEO_REGIONS: GeoRegionInfo[] = [
 ];
 
 export const GEO_CACHE_KEY = 'pp_geo_bucket';
+export const GEO_DETAILS_KEY = 'pp_geo_details';
 export const GEO_EVENT_NAME = 'pp-geo-change';
 
 export function bucketFor(country: string): Bucket {
@@ -121,11 +122,20 @@ export default function GeoPricing() {
 
         fetch('https://ipapi.co/json/')
             .then((res) => res.json())
-            .then((data: { country_code?: string }) => {
+            .then((data: { country_code?: string; country_name?: string; region?: string; city?: string }) => {
                 if (cancelled || !data.country_code) return;
                 const bucket = bucketFor(data.country_code);
                 try {
                     sessionStorage.setItem(GEO_CACHE_KEY, bucket);
+                    sessionStorage.setItem(
+                        GEO_DETAILS_KEY,
+                        JSON.stringify({
+                            country_code: data.country_code,
+                            country: data.country_name || null,
+                            region: data.region || null,
+                            city: data.city || null,
+                        })
+                    );
                 } catch {
                     // ignore
                 }
