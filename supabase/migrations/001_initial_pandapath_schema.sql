@@ -395,7 +395,8 @@ CREATE POLICY "Authenticated manage activities" ON lead_activities FOR ALL TO au
 DROP POLICY IF EXISTS "Authenticated manage subscribers" ON career_subscribers;
 CREATE POLICY "Authenticated manage subscribers" ON career_subscribers FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
-GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT INSERT ON TABLE leads TO anon;
 GRANT INSERT ON TABLE career_subscribers TO anon;
-GRANT ALL ON TABLE contacts, leads, lead_activities, career_subscribers TO authenticated;
+GRANT ALL ON TABLE contacts, leads, lead_activities, career_subscribers TO authenticated, service_role;
+GRANT SELECT ON active_leads_summary, lead_statistics, lead_source_statistics TO authenticated, service_role;
