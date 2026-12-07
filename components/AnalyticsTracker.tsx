@@ -281,17 +281,7 @@ export default function AnalyticsTracker() {
             });
         };
 
-        const onClick = (e: MouseEvent) => {
-            const targetEl = e.target as HTMLElement | null;
-            if (!targetEl) return;
-            const interactive = targetEl.closest('a, button, [role="button"]') as HTMLElement | null;
-            if (!interactive) return;
-            const { eventType, label, target } = classifyClick(interactive);
-            emitEvent(eventType, label, target);
-        };
-
-        const onFocusIn = (e: FocusEvent) => {
-            const el = e.target as HTMLElement | null;
+        const trackFormField = (el: HTMLElement | null) => {
             if (!el) return;
             const form = el.closest('form');
             if (!form) return;
@@ -305,6 +295,28 @@ export default function AnalyticsTracker() {
                 touchedFieldsRef.current.add(fieldName);
                 emitEvent('form_field', `Focused ${fieldName}`, fieldName);
             }
+        };
+
+        const onClick = (e: MouseEvent) => {
+            const targetEl = e.target as HTMLElement | null;
+            if (!targetEl) return;
+            const formField = targetEl.closest('form input, form textarea, form select') as HTMLElement | null;
+            if (formField) {
+                trackFormField(formField);
+                return;
+            }
+            const interactive = targetEl.closest('a, button, [role="button"]') as HTMLElement | null;
+            if (!interactive) return;
+            const { eventType, label, target } = classifyClick(interactive);
+            emitEvent(eventType, label, target);
+        };
+
+        const onFocusIn = (e: FocusEvent) => {
+            trackFormField(e.target as HTMLElement | null);
+        };
+
+        const onInput = (e: Event) => {
+            trackFormField(e.target as HTMLElement | null);
         };
 
         const onSubmit = () => {
@@ -342,6 +354,7 @@ export default function AnalyticsTracker() {
 
         document.addEventListener('click', onClick, true);
         document.addEventListener('focusin', onFocusIn, true);
+        document.addEventListener('input', onInput, true);
         document.addEventListener('submit', onSubmit, true);
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('pagehide', onPageHide);
@@ -349,6 +362,7 @@ export default function AnalyticsTracker() {
         return () => {
             document.removeEventListener('click', onClick, true);
             document.removeEventListener('focusin', onFocusIn, true);
+            document.removeEventListener('input', onInput, true);
             document.removeEventListener('submit', onSubmit, true);
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('pagehide', onPageHide);
