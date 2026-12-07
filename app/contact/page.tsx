@@ -46,7 +46,7 @@ const WHATSAPP_URL = SITE.whatsapp;
 const contactChannels = [
     { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}`, external: false },
     { icon: WhatsAppIcon, label: 'WhatsApp', value: 'Message us directly', href: WHATSAPP_URL, external: true },
-    { icon: LinkedInIcon, label: 'LinkedIn', value: 'linkedin.com/in/pandapaths', href: 'https://www.linkedin.com/in/pandapaths/', external: true },
+    { icon: LinkedInIcon, label: 'LinkedIn', value: 'linkedin.com/company/112803281', href: 'https://www.linkedin.com/company/112803281/', external: true },
     { icon: MapPin, label: 'Location', value: 'Bangalore, Karnataka, India', href: null, external: false },
     { icon: Clock, label: 'Hours', value: 'Available anytime (24/7)', href: null, external: false },
 ] as const;

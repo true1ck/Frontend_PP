@@ -84,7 +84,7 @@ export const organizationSchema = {
         'AI product development',
         'Full-stack web and mobile development',
     ],
-    sameAs: ['https://www.linkedin.com/in/pandapaths/'],
+    sameAs: ['https://www.linkedin.com/company/112803281/'],
     contactPoint: [
         {
             '@type': 'ContactPoint',

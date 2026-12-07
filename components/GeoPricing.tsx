@@ -108,42 +108,79 @@ export default function GeoPricing() {
     useEffect(() => {
         let cancelled = false;
 
+        let hasDetails = false;
+        try {
+            const raw = sessionStorage.getItem(GEO_DETAILS_KEY);
+            hasDetails = Boolean(raw && JSON.parse(raw)?.ip);
+        } catch {
+            // ignore
+        }
+
         const cached = getSavedBucket();
         if (cached) {
             applySwap(cached);
             window.dispatchEvent(new CustomEvent<Bucket>(GEO_EVENT_NAME, { detail: cached }));
-            return;
+            if (hasDetails) return;
         }
 
-        if (FOREIGN_DOMAIN.test(window.location.hostname)) {
+        if (!cached && FOREIGN_DOMAIN.test(window.location.hostname)) {
             applySwap('default');
             window.dispatchEvent(new CustomEvent<Bucket>(GEO_EVENT_NAME, { detail: 'default' }));
         }
 
-        fetch('https://ipapi.co/json/')
-            .then((res) => res.json())
-            .then((data: { country_code?: string; country_name?: string; region?: string; city?: string }) => {
-                if (cancelled || !data.country_code) return;
-                const bucket = bucketFor(data.country_code);
-                try {
-                    sessionStorage.setItem(GEO_CACHE_KEY, bucket);
-                    sessionStorage.setItem(
-                        GEO_DETAILS_KEY,
-                        JSON.stringify({
-                            country_code: data.country_code,
-                            country: data.country_name || null,
-                            region: data.region || null,
-                            city: data.city || null,
-                        })
-                    );
-                } catch {
-                    // ignore
-                }
+        const saveGeo = (payload: { ip?: string; country_code?: string; country?: string | null; region?: string | null; city?: string | null }) => {
+            if (cancelled || !payload.country_code) return;
+            const bucket = cached || bucketFor(payload.country_code);
+            try {
+                if (!cached) sessionStorage.setItem(GEO_CACHE_KEY, bucket);
+                sessionStorage.setItem(
+                    GEO_DETAILS_KEY,
+                    JSON.stringify({
+                        ip: payload.ip || null,
+                        country_code: payload.country_code,
+                        country: payload.country || null,
+                        region: payload.region || null,
+                        city: payload.city || null,
+                    })
+                );
+            } catch {
+                // ignore
+            }
+            if (!cached) {
                 applySwap(bucket);
-                window.dispatchEvent(new CustomEvent<Bucket>(GEO_EVENT_NAME, { detail: bucket }));
+            }
+            window.dispatchEvent(new CustomEvent<Bucket>(GEO_EVENT_NAME, { detail: bucket }));
+        };
+
+        fetch('https://ipapi.co/json/')
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error('ipapi'))))
+            .then((data: { ip?: string; country_code?: string; country_name?: string; region?: string; city?: string }) => {
+                if (!data.country_code) throw new Error('empty');
+                saveGeo({
+                    ip: data.ip,
+                    country_code: data.country_code,
+                    country: data.country_name || null,
+                    region: data.region || null,
+                    city: data.city || null,
+                });
             })
             .catch(() => {
-                // geo lookup unavailable — India fallback stays active
+                // Fallback geo + IP lookup if ipapi.co is rate-limited
+                fetch('https://ipwho.is/')
+                    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('ipwho'))))
+                    .then((d: { success?: boolean; ip?: string; country_code?: string; country?: string; region?: string; city?: string }) => {
+                        if (d.success === false || !d.country_code) return;
+                        saveGeo({
+                            ip: d.ip,
+                            country_code: d.country_code,
+                            country: d.country || null,
+                            region: d.region || null,
+                            city: d.city || null,
+                        });
+                    })
+                    .catch(() => {
+                        // geo lookup unavailable — India fallback stays active
+                    });
             });
 
         return () => {

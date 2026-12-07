@@ -57,7 +57,7 @@ const Footer = () => {
 
                         <div className="mt-5 flex items-center gap-2">
                             <a
-                                href="https://www.linkedin.com/in/pandapaths/"
+                                href="https://www.linkedin.com/company/112803281/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgb(var(--border))] text-muted transition-colors hover:border-[var(--brand)] hover:text-brand"
