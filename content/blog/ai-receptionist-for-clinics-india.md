@@ -31,6 +31,12 @@ sources:
   - title: "WhatsApp Business Platform pricing"
     url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
     publisher: "Meta for Developers"
+  - title: "INR list rates: Cost per message in INR on the WhatsApp Business Platform, effective October 1, 2026 (rate card file under Rate cards and volume tiers)"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers"
+    publisher: "Meta for Developers"
+  - title: "Template categorization"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization"
+    publisher: "Meta for Developers"
 ---
 
 An AI receptionist for a clinic should do front-desk work on WhatsApp: answer questions about hours, fees and directions, book and reschedule appointments, and send reminders. It should never diagnose, suggest medicines, interpret reports or handle an emergency, and it should hand those to a person quickly. This post is a design walk-through, not the story of a clinic client, and nothing in it is medical or legal advice.
@@ -138,7 +144,7 @@ Practical rules we would build in:
 
 ## What does it cost to run?
 
-Meta charges per delivered business message, and the rates for India are on [Meta's pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing). Our [cost breakdown](/blog/whatsapp-chatbot-cost-india) explains the categories.
+Meta charges per delivered business message, and the rates for India are in Meta's INR rate card, linked from its [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers). Our [cost breakdown](/blog/whatsapp-chatbot-cost-india) explains the categories.
 
 > [!EXAMPLE]
 > A clinic handles 600 booked appointments a month. Each booking chat has about five bot replies, which makes 3,000 service messages: (3,000 − 1,000 free) × ₹0.115 = ₹230. Each appointment also gets one confirmation and one reminder, which is 1,200 template messages. If Meta classifies them as utility, that is 1,200 × ₹0.115 = ₹138. Total Meta fees: ₹368 a month. Meta decides each template's category when it reviews it, so submit the real templates before you trust this line. AI model usage, hosting and any provider fee are extra.

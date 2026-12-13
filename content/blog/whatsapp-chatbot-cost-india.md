@@ -27,6 +27,12 @@ sources:
   - title: "WhatsApp Business Platform pricing"
     url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
     publisher: "Meta for Developers"
+  - title: "INR list rates: Cost per message in INR on the WhatsApp Business Platform, effective October 1, 2026 (rate card file under Rate cards and volume tiers)"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers"
+    publisher: "Meta for Developers"
+  - title: "Template categorization"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization"
+    publisher: "Meta for Developers"
   - title: "Messaging limits"
     url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits"
     publisher: "Meta for Developers"
@@ -58,14 +64,14 @@ Since 1 July 2025 Meta charges per delivered message rather than per 24-hour con
 | Authentication | Template that delivers a one-time code | ₹0.115 |
 | Marketing | Template for offers, promotions or re-engagement | ₹0.8631 |
 
-These are the rates on [Meta's pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) as it stood on 13 December 2026 (page dated 11 December 2026). Three details change the arithmetic:
+These rupee amounts come from Meta's own INR rate card, the "INR list rates" file titled "Cost per message in INR on the WhatsApp Business Platform, effective October 1, 2026", which is linked under "Rate cards and volume tiers" on [Meta's pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers). The page itself explains the categories, the free tier and the change calendar, but the rupee figures are only in that file. We read both on 13 December 2026 (the page is dated 11 December 2026). Three details change the arithmetic:
 
 - **The 24-hour window.** A customer's message opens a window in which you may reply with free-form text. Outside it, only approved templates can be sent.
 - **The free tier.** The first 1,000 service messages per month on each business phone number are free. It resets every month and does not roll over. Meta says that without a payment method on file, it delivers service messages only within that free tier.
 - **Click-to-WhatsApp ads.** If a customer messages you from a Click-to-WhatsApp ad and you reply inside the customer service window, Meta opens a free entry point window that can stay open for up to seven days. Marketing, utility, authentication and service messages inside it are not charged. Meta Business Agent messages still are.
 
 > [!CHECKED]
-> Rates verified against Meta's own pricing page on 13 December 2026. Meta may change prices only on 1 January, 1 April, 1 July and 1 October. Re-open the page before you quote a client or sign a contract.
+> Rates verified against Meta's INR rate card file and its pricing page on 13 December 2026. Meta may change prices only on 1 January, 1 April, 1 July and 1 October. Re-open the page before you quote a client or sign a contract.
 
 ## What will 2,000 conversations a month cost in Meta fees?
 
@@ -82,7 +88,8 @@ You can drop your own volumes into a few lines of code. Keep the rates in one ob
 
 ```ts
 // Meta WhatsApp Business Platform fees for India, INR per delivered message.
-// Source: Meta pricing page, checked 13 Dec 2026. Re-check every quarter.
+// Source: Meta's INR rate card ("INR list rates", effective 1 Oct 2026), linked from
+// Meta's pricing page. Checked 13 Dec 2026. Re-check every quarter.
 const RATE_INR = {
   service: 0.115,
   utility: 0.115,
@@ -118,9 +125,9 @@ metaMonthlyFeeInr({ service: 8000, utility: 1000, authentication: 0, marketing: 
 The AI model is billed separately from Meta, by whichever company supplies the model, and its price depends on the model and how long each reply is. Two routes exist.
 
 1. **Your own assistant on a model API.** Cost per reply is the tokens you send in (instructions, conversation history, retrieved catalogue text) times the input price, plus the tokens you get back times the output price. Use the provider's current pricing page for both numbers, and measure a few hundred real conversations before you estimate a month.
-2. **Meta Business Agent.** Since 1 July 2026 Meta offers its own AI agent that answers from knowledge sources you provide. Meta prices it at US$2.00 per million tokens and estimates 20,000 to 25,000 tokens per message, which works out to roughly 4 to 5 US cents per message. At any recent exchange rate that is a few rupees per message, so it is far more than a ₹0.115 service message. The free tier does not apply to it.
+2. **Meta Business Agent.** Since 1 July 2026 Meta offers its own AI agent that answers from knowledge sources you provide. Meta prices it at US$2.00 per million tokens and estimates 20,000 to 25,000 tokens per message, which works out to roughly 4 to 5 US cents per message. Convert that at the day's exchange rate before you budget; it is many times the ₹0.115 of a service message. The free tier does not apply to it.
 
-Meta's comparison table puts a high-complexity third-party model at around 9 US cents per message. Treat that as Meta's estimate for its own product, not as a benchmark. The honest way to know your number is to log token counts on a pilot.
+In a comparison example on its pricing page, Meta puts a high-complexity third-party model at around 9 US cents per message. Treat that as Meta's estimate for its own product, not as a benchmark. The honest way to know your number is to log token counts on a pilot.
 
 ## What does the build cost?
 

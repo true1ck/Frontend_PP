@@ -28,6 +28,15 @@ sources:
   - title: "WhatsApp Business Platform pricing"
     url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
     publisher: "Meta for Developers"
+  - title: "INR list rates: Cost per message in INR on the WhatsApp Business Platform, effective October 1, 2026 (rate card file under Rate cards and volume tiers)"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rate-cards-and-volume-tiers"
+    publisher: "Meta for Developers"
+  - title: "Template categorization"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization"
+    publisher: "Meta for Developers"
+  - title: "Webhook payload reference: messages"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages"
+    publisher: "Meta for Developers"
   - title: "Create a webhook endpoint"
     url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint"
     publisher: "Meta for Developers"
@@ -120,7 +129,7 @@ A hand-over works only if the person does not have to ask the customer everythin
 
 ## What will the Meta fees be?
 
-Meta's per-message categories and India rates are on its [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing), and we explain them in the [full cost breakdown](/blog/whatsapp-chatbot-cost-india). A support-heavy brand sends mostly service messages, which are replies inside the 24-hour window, plus shipping updates as templates.
+Meta's per-message categories are on its [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing), the India rates are in the INR rate card linked from that page, and we explain them in the [full cost breakdown](/blog/whatsapp-chatbot-cost-india). A support-heavy brand sends mostly service messages, which are replies inside the 24-hour window, plus shipping updates as templates.
 
 > [!EXAMPLE]
 > A brand handles 3,000 support chats a month, with about three bot replies each, so 9,000 service messages: (9,000 − 1,000 free) × ₹0.115 = ₹920. It also sends 2,500 shipping updates as templates, which cost ₹0.115 each if Meta classes them as utility: ₹287.50. Total Meta fees: ₹1,207.50 a month. If those same 2,500 messages were promotional, they would be marketing templates at ₹0.8631 each, or ₹2,157.75.

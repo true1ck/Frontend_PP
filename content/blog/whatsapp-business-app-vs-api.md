@@ -19,7 +19,7 @@ faq:
   - q: "Do I need a provider to use the WhatsApp Business API?"
     a: "Not necessarily. Meta describes two routes: a direct integration with the Cloud API, or a partner integration where a Meta-approved provider handles onboarding and often hosting. A direct integration needs developers on your side or a studio like PandaPath."
   - q: "How many people can answer chats in the WhatsApp Business app?"
-    a: "WhatsApp's Help Center says the Business app supports up to four linked devices and one phone at a time, and linked devices log out if the phone is unused for more than 14 days. Meta ties some limits to plans, so check the current page before you rely on it."
+    a: "WhatsApp's Help Center says the Business app supports up to four linked devices and one phone at a time, and linked devices log out if the phone is unused for more than 14 days. These limits can change, so check the current page before you rely on them."
   - q: "Can I send a promotion to all my customers from the Business app?"
     a: "Only in small batches. A broadcast list holds up to 256 contacts, and recipients receive it only if they have saved your number. Larger or scheduled promotions are what template messages on the API are for, and they are charged per message."
   - q: "Is a chatbot allowed on the WhatsApp Business Platform?"
