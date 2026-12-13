@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/content';
 import { products } from '@/lib/products';
+import { servicePages } from '@/lib/service-pages';
 
 /**
  * Generated at build time (works with `output: 'export'`), which replaces
@@ -12,6 +13,7 @@ export const dynamic = 'force-static';
 const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
     { path: '/', priority: 1.0, changeFrequency: 'weekly' },
     { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
+    ...servicePages.map((p) => ({ path: `/services/${p.slug}`, priority: 0.8, changeFrequency: 'monthly' as const })),
     { path: '/products', priority: 0.9, changeFrequency: 'monthly' },
     ...products.map((p) => ({ path: `/products/${p.slug}`, priority: 0.7, changeFrequency: 'monthly' as const })),
     { path: '/co-founder', priority: 0.8, changeFrequency: 'monthly' },
