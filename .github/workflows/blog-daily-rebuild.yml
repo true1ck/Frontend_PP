@@ -1,0 +1,59 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# APPROVED BY THE OWNER ON 14 DEC 2026 and switched on here.
+#
+# The reference copy with the same text stays in docs/blog/. To pause publishing,
+# turn this workflow off in the GitHub Actions tab (no code change needed).
+#
+# What it does
+#   The site is a static export. A blog post dated for a future day is left out
+#   of the build until that day (date-only dates mean 00:00 IST). So the site
+#   only shows the next post after a new build. This workflow triggers the
+#   existing "Deploy to EC2" workflow (deploy.yml) once a day, shortly after
+#   midnight IST, so the day's post goes live by itself.
+#
+# Why it triggers deploy.yml instead of copying it
+#   deploy.yml already holds the build steps and the EC2 secrets. Calling it
+#   with workflow_dispatch keeps one place to maintain. This file needs no
+#   secrets of its own and cannot reach the server by itself.
+#   (Events created with the repository GITHUB_TOKEN do not start other
+#   workflows, but workflow_dispatch is the documented exception.)
+#
+# Things to know before approving
+#   * Cron is in UTC. 30 0 * * * is 06:00 IST. GitHub may start scheduled runs
+#     several minutes late, and sometimes later at busy times.
+#   * Scheduled workflows run only from the default branch (main).
+#   * On a public repository GitHub disables scheduled workflows after 60 days
+#     without repository activity. A daily blog commit keeps it alive; if the
+#     blog pauses for two months, re-enable it from the Actions tab.
+#   * Each run is a full build and deploy, the same as a push to main. The site
+#     is briefly re-uploaded each time, so a "no post today" day still deploys.
+#   * To pause publishing, set `draft: true` in a post or turn the workflow off
+#     in the Actions tab. Posts are never published by a person pressing a
+#     button on the day; the date in the front matter decides.
+#   * workflow_dispatch (the manual button) is included so the owner can run a
+#     rebuild by hand, for example right after fixing a typo.
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: Blog daily rebuild
+
+on:
+  schedule:
+    - cron: '30 0 * * *' # 06:00 IST every day
+  workflow_dispatch:
+
+permissions:
+  actions: write # needed to start another workflow
+  contents: read
+
+jobs:
+  trigger-deploy:
+    name: Start the Deploy to EC2 workflow
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch deploy.yml on main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main
+          echo "Requested a deploy of main at $(date -u +'%Y-%m-%d %H:%M UTC')"
