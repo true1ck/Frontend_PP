@@ -11,16 +11,25 @@ import { faqs } from '@/lib/content';
  * comes for free, the answers are in the DOM for crawlers even when closed,
  * and it still works if JS fails to load.
  */
-const FAQ = () => (
+interface FAQProps {
+    /** Defaults to the site-wide FAQ. Pass a page's own list to reuse the same markup. */
+    items?: { question: string; answer: string }[];
+    eyebrow?: string;
+    title?: string;
+    description?: string;
+}
+
+const FAQ = ({
+    items = faqs,
+    eyebrow = 'Questions',
+    title = 'Straight answers',
+    description = "The things founders ask us before signing. If yours isn't here, message us on WhatsApp — you'll get a real answer, not a brochure.",
+}: FAQProps) => (
     <Section id="faq" width="narrow">
-        <SectionHeading
-            eyebrow="Questions"
-            title="Straight answers"
-            description="The things founders ask us before signing. If yours isn't here, message us on WhatsApp — you'll get a real answer, not a brochure."
-        />
+        <SectionHeading eyebrow={eyebrow} title={title} description={description} />
 
         <div className="mt-12 divide-y divide-[rgb(var(--border))] border-y border-[rgb(var(--border))]">
-            {faqs.map((faq, index) => (
+            {items.map((faq, index) => (
                 <motion.details
                     key={faq.question}
                     initial={{ opacity: 0, y: 16 }}

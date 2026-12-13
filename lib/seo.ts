@@ -1,5 +1,6 @@
 import { SITE, services, faqs, caseStudies } from './content';
 import { products } from './products';
+import { SERVICE_PAGES_REVIEWED, type ServicePage } from './service-pages';
 
 /**
  * Structured-data builders.
@@ -135,10 +136,18 @@ export const websiteSchema = {
     inLanguage: 'en-IN',
 };
 
-export const faqSchema = {
+/**
+ * FAQPage markup for a visible FAQ block. The questions and answers passed in
+ * must be the exact strings rendered on the page (the FAQ component and this
+ * builder both read the same array), because markup that does not match the
+ * page is worse than no markup. Google stopped showing FAQ rich results, so
+ * this is for other consumers (AI assistants, other engines), not a SERP
+ * feature.
+ */
+export const faqPageSchema = (items: { question: string; answer: string }[]) => ({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
+    mainEntity: items.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
         acceptedAnswer: {
@@ -146,6 +155,68 @@ export const faqSchema = {
             text: faq.answer,
         },
     })),
+});
+
+export const faqSchema = faqPageSchema(faqs);
+
+/**
+ * WebPage + Service for one of the detail pages under /services. The starting
+ * price is expressed as a minimum (`minPrice`) rather than as `price`, since
+ * the real price is fixed per project after a scoping call.
+ */
+export const serviceDetailSchema = (page: ServicePage) => {
+    const url = `${SITE.url}/services/${page.slug}`;
+    const priced = services.find((s) => s.slug === (page.schemaPriceSlug ?? page.serviceSlug));
+    const minPrice = priced ? priced.priceFrom.IN.replace(/[₹,]/g, '') : undefined;
+
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'WebPage',
+                '@id': `${url}#webpage`,
+                url,
+                name: page.h1,
+                description: page.answer,
+                inLanguage: 'en-IN',
+                isPartOf: { '@id': SITE_ID },
+                about: { '@id': `${url}#service` },
+                dateModified: SERVICE_PAGES_REVIEWED,
+            },
+            {
+                '@type': 'Service',
+                '@id': `${url}#service`,
+                name: page.serviceType,
+                serviceType: page.serviceType,
+                description: page.answer,
+                url,
+                mainEntityOfPage: { '@id': `${url}#webpage` },
+                provider: {
+                    '@type': ['Organization', 'ProfessionalService'],
+                    '@id': ORG_ID,
+                    name: SITE.name,
+                    url: SITE.url,
+                },
+                areaServed: { '@type': 'Country', name: 'India' },
+                ...(minPrice
+                    ? {
+                          offers: {
+                              '@type': 'Offer',
+                              url,
+                              priceCurrency: 'INR',
+                              description:
+                                  'Starting price. The fixed price is agreed after a free 20-minute scoping call.',
+                              priceSpecification: {
+                                  '@type': 'PriceSpecification',
+                                  priceCurrency: 'INR',
+                                  minPrice,
+                              },
+                          },
+                      }
+                    : {}),
+            },
+        ],
+    };
 };
 
 export const servicesSchema = {
