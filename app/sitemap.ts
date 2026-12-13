@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/content';
 import { products } from '@/lib/products';
 import { servicePages } from '@/lib/service-pages';
+import { getBlogSitemapEntries } from '@/lib/blog';
 
 /**
  * Generated at build time (works with `output: 'export'`), which replaces
@@ -27,10 +28,20 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
 export default function sitemap(): MetadataRoute.Sitemap {
     const lastModified = new Date();
 
-    return routes.map((route) => ({
+    const pages = routes.map((route) => ({
         url: `${SITE.url}${route.path === '/' ? '' : route.path}`,
         lastModified,
         changeFrequency: route.changeFrequency,
         priority: route.priority,
     }));
+
+    // Blog: published posts only (drafts and future-dated posts are filtered out in lib/blog.ts).
+    const blog = getBlogSitemapEntries().map((entry) => ({
+        url: `${SITE.url}${entry.path}`,
+        lastModified: entry.lastModified,
+        changeFrequency: entry.changeFrequency,
+        priority: entry.priority,
+    }));
+
+    return [...pages, ...blog];
 }

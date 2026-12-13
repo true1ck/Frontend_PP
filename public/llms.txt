@@ -64,6 +64,11 @@ For a small number of startups, PandaPath takes on equity partnerships instead o
 - [Careers](https://pandapath.in/careers): Hiring is rare and direct — no recruiter layer.
 - [Contact](https://pandapath.in/contact): Book a free 20-minute scoping call.
 
+## Blog
+
+- [Blog](https://pandapath.in/blog): Practical posts on WhatsApp automation, RAG over company documents, system design and small-business marketing. Every price, rate and policy links to its source and shows the date it was last checked.
+- [RSS feed](https://pandapath.in/blog/rss.xml): Latest posts, newest first.
+
 ## Contact
 
 - Email: contactpanda@pandapath.in

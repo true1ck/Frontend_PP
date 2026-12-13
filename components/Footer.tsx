@@ -24,6 +24,7 @@ const linkGroups = [
             { label: 'Our Products', href: '/products' },
             { label: 'Sample Builds', href: '/case-studies' },
             { label: 'Process & Tech', href: '/process-tech' },
+            { label: 'Blog', href: '/blog' },
             { label: 'Careers', href: '/careers' },
             { label: 'Technical Co-Founder', href: '/co-founder' },
         ],

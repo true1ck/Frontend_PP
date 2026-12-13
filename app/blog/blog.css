@@ -1,0 +1,267 @@
+/* ============================================================
+   BLOG
+   Loaded only on /blog routes (imported by app/blog/layout.tsx).
+   Colours come from the global tokens in app/globals.css, so both
+   themes work without html.light conditionals except where a
+   syntax palette needs its own contrast tuning.
+   ============================================================ */
+
+.blog-prose {
+  --code-bg: #0a0f1d;
+  --code-text: #e6ebf5;
+  --code-edge: rgb(255 255 255 / 0.1);
+  --c-keyword: #c4a1ff;
+  --c-string: #86efac;
+  --c-number: #fcd34d;
+  --c-comment: #8a96ab;
+  --c-title: #7db3ff;
+  --c-attr: #5eead4;
+  --c-builtin: #f9a8d4;
+
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+html.light .blog-prose {
+  --code-bg: #f3f6fb;
+  --code-text: #0f172a;
+  --code-edge: rgb(15 23 42 / 0.12);
+  --c-keyword: #7e22ce;
+  --c-string: #15803d;
+  --c-number: #a24a05;
+  --c-comment: #526071;
+  --c-title: #1d4ed8;
+  --c-attr: #0e7490;
+  --c-builtin: #be185d;
+}
+
+/* Rhythm: every block gets space above it, the first one doesn't. */
+.blog-prose > * + * { margin-top: 1.3rem; }
+.blog-prose > :first-child { margin-top: 0; }
+
+.blog-prose p { color: var(--text); }
+
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4 {
+  position: relative;
+  color: var(--text);
+  font-weight: 700;
+  scroll-margin-top: 6.5rem;
+}
+.blog-prose h2 {
+  margin-top: 3rem;
+  font-size: clamp(1.45rem, 1.15rem + 1.1vw, 1.95rem);
+  line-height: 1.2;
+  padding-bottom: 0.4rem;
+}
+.blog-prose h3 {
+  margin-top: 2.1rem;
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  line-height: 1.3;
+}
+.blog-prose h2 + *,
+.blog-prose h3 + * { margin-top: 0.85rem; }
+
+.heading-anchor {
+  margin-left: 0.5rem;
+  color: var(--text-subtle);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.blog-prose h2:hover .heading-anchor,
+.blog-prose h3:hover .heading-anchor,
+.heading-anchor:focus-visible { opacity: 1; }
+
+.blog-prose a:not(.heading-anchor) {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness 120ms ease;
+}
+.blog-prose a:not(.heading-anchor):hover { text-decoration-thickness: 2px; }
+
+.blog-prose strong { color: var(--text); font-weight: 650; }
+.blog-prose em { font-style: italic; }
+
+.blog-prose ul,
+.blog-prose ol { padding-left: 1.4rem; }
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose li { padding-left: 0.2rem; }
+.blog-prose li + li { margin-top: 0.45rem; }
+.blog-prose li::marker { color: var(--brand); }
+.blog-prose li > ul,
+.blog-prose li > ol { margin-top: 0.45rem; }
+
+.blog-prose hr {
+  border: 0;
+  height: 1px;
+  margin-block: 2.5rem;
+  background: linear-gradient(90deg, transparent, rgb(var(--border-strong)), transparent);
+}
+
+.blog-prose blockquote {
+  border-left: 3px solid var(--brand);
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Inline code */
+.blog-prose :not(pre) > code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+  padding: 0.12em 0.4em;
+  border-radius: 0.4rem;
+  background: rgb(var(--surface-hover));
+  border: 1px solid rgb(var(--border));
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks */
+.code-block {
+  position: relative;
+  border-radius: 1rem;
+  background: var(--code-bg);
+  border: 1px solid var(--code-edge);
+  box-shadow: var(--shadow-sm);
+}
+.code-block[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.55rem;
+  right: 0.85rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-comment);
+  pointer-events: none;
+}
+.code-block pre {
+  margin: 0;
+  padding: 1.05rem 1.2rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--code-text);
+  tab-size: 2;
+}
+.code-block pre code { font-family: inherit; background: none; border: 0; padding: 0; }
+
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag, .hljs-section { color: var(--c-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-variable { color: var(--c-string); }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: var(--c-number); }
+.hljs-comment, .hljs-quote, .hljs-deletion { color: var(--c-comment); font-style: italic; }
+.hljs-title, .hljs-title.function_, .hljs-function .hljs-title { color: var(--c-title); }
+.hljs-attr, .hljs-attribute, .hljs-property, .hljs-variable, .hljs-name { color: var(--c-attr); }
+.hljs-built_in, .hljs-type, .hljs-class .hljs-title, .hljs-title.class_ { color: var(--c-builtin); }
+.hljs-meta, .hljs-meta .hljs-keyword { color: var(--c-comment); }
+
+/* Tables: scroll sideways instead of squeezing on a phone */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 1rem;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--surface));
+}
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
+.table-wrap th,
+.table-wrap td { padding: 0.7rem 0.95rem; text-align: left; vertical-align: top; }
+.table-wrap thead th {
+  font-weight: 650;
+  white-space: nowrap;
+  background: rgb(var(--surface-hover));
+  border-bottom: 1px solid rgb(var(--border-strong));
+}
+.table-wrap tbody tr + tr td { border-top: 1px solid rgb(var(--border)); }
+.table-wrap td:first-child { font-weight: 600; }
+
+/* Figures and diagrams */
+.blog-prose figure { margin-inline: 0; }
+.blog-prose figure img,
+.blog-prose img { max-width: 100%; height: auto; border-radius: 0.9rem; }
+.blog-prose figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-subtle);
+  text-align: center;
+}
+.diagram {
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--surface));
+}
+.diagram svg { display: block; width: 100%; height: auto; }
+.dg-box { fill: var(--surface-solid); stroke: rgb(var(--border-strong)); stroke-width: 1.2; }
+.dg-box-accent { fill: var(--surface-solid); stroke: var(--brand); stroke-width: 1.6; }
+.dg-line { stroke: var(--text-subtle); stroke-width: 1.4; fill: none; }
+.dg-arrow { fill: var(--text-subtle); }
+.dg-text { fill: var(--text); font-family: var(--font-inter), sans-serif; font-size: 13px; }
+.dg-strong { fill: var(--text); font-family: var(--font-space), sans-serif; font-size: 14px; font-weight: 700; }
+.dg-muted { fill: var(--text-muted); font-family: var(--font-inter), sans-serif; font-size: 11.5px; }
+
+/* Callouts (`> [!NOTE]` in markdown) */
+.callout {
+  border-radius: 1rem;
+  padding: 1rem 1.15rem 1.05rem;
+  border: 1px solid rgb(var(--border));
+  border-left-width: 4px;
+  background: rgb(var(--surface));
+  font-style: normal;
+  color: var(--text);
+}
+.callout > * + * { margin-top: 0.6rem; }
+.callout-title {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+.callout-note { border-left-color: var(--accent); }
+.callout-tip { border-left-color: var(--brand); }
+.callout-warning { border-left-color: #d97706; }
+.callout-example { border-left-color: var(--accent-2); }
+.callout-checked { border-left-color: #16a34a; }
+
+/* Table of contents */
+.toc a {
+  display: block;
+  padding: 0.28rem 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.toc a:hover { color: var(--brand); }
+.toc .toc-l3 a { padding-left: 0.9rem; font-size: 0.85rem; }
+
+/* Post cards: title link stretches over the whole card. */
+.post-card-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.post-card-link:focus-visible { outline: none; }
+.post-card-link:focus-visible::after { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+@media print {
+  .blog-prose { font-size: 11pt; }
+  .code-block pre { white-space: pre-wrap; }
+}
+
+/* globals.css sets overflow-x: hidden on <body>, which turns the body into a scroll box that never
+   scrolls, so position: sticky inside it never sticks. On pages with a sticky table of contents,
+   clip the overflow instead: same horizontal guard, no scroll box. */
+body:has(.blog-toc-sticky) {
+  overflow-x: clip;
+  overflow-y: visible;
+}
