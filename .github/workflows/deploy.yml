@@ -117,8 +117,28 @@ jobs:
           echo "  NEXT_PUBLIC_BACKEND_URL=$NEXT_PUBLIC_BACKEND_URL"
           echo "  NEXT_PUBLIC_SANITY_PROJECT_ID=${NEXT_PUBLIC_SANITY_PROJECT_ID:-not set}"
           echo "  NEXT_PUBLIC_SANITY_DATASET=$NEXT_PUBLIC_SANITY_DATASET"
-          
-          npm run build
+
+          # Retry the build up to 3 times. next/font downloads Google Fonts at
+          # build time and that download fails now and then ("next/font/google
+          # queries have exactly one entry"). A failed build never touches the
+          # server, so retrying here only costs a minute.
+          built=0
+          for attempt in 1 2 3; do
+            echo "Build attempt $attempt of 3"
+            rm -rf .next out
+            if npm run build; then
+              built=1
+              break
+            fi
+            echo "Build attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then
+              sleep 20
+            fi
+          done
+          if [ "$built" -ne 1 ]; then
+            echo "✗ ERROR: build failed after 3 attempts"
+            exit 1
+          fi
       
       # Step 6: Prepare deployment artifacts in dist directory
       # Handles both static export (out/) and standard Next.js build (.next/)
