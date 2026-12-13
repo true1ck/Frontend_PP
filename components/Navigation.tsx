@@ -13,6 +13,7 @@ const navItems = [
     { name: 'Services', href: '/services' },
     { name: 'Products', href: '/products' },
     { name: 'Process & Tech', href: '/process-tech' },
+    { name: 'Blog', href: '/blog' },
     { name: 'Co-Founder', href: '/co-founder' },
     { name: 'Contact', href: '/contact' },
 ];
@@ -99,7 +100,7 @@ const Navigation = () => {
                                     key={item.name}
                                     href={item.href}
                                     aria-current={active ? 'page' : undefined}
-                                    className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
+                                    className={`relative whitespace-nowrap px-2 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
                                         active ? 'text-brand' : 'text-muted hover:text-body'
                                     }`}
                                 >
@@ -121,7 +122,7 @@ const Navigation = () => {
                         <ThemeToggle />
                         <Link
                             href="/contact"
-                            className="group inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(100deg,#2563eb,#0891b2_55%,#7c3aed)] bg-[length:200%_100%] bg-left px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-10px_rgb(37_99_235/0.7)] transition-[background-position,box-shadow] duration-300 ease-out-expo hover:bg-right hover:shadow-[0_12px_32px_-10px_rgb(37_99_235/0.8)] active:scale-[0.97]"
+                            className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[linear-gradient(100deg,#2563eb,#0891b2_55%,#7c3aed)] bg-[length:200%_100%] bg-left px-4 xl:px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-10px_rgb(37_99_235/0.7)] transition-[background-position,box-shadow] duration-300 ease-out-expo hover:bg-right hover:shadow-[0_12px_32px_-10px_rgb(37_99_235/0.8)] active:scale-[0.97]"
                         >
                             Book a call
                             <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5" aria-hidden="true" />

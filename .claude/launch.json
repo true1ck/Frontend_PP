@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "blog-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "blog:preview"],
+      "port": 3100
     }
   ]
 }
