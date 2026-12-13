@@ -11,7 +11,7 @@ import { SITE } from '@/lib/content';
 export const metadata: Metadata = {
     title: 'Technical Co-Founder — Equity Partnership',
     description:
-        'Looking for a technical co-founder, not a vendor? We take on a small number of equity partnerships, working full-stack and AI product ownership for founders who need a technical partner, not another contractor.',
+        'Need a technical co-founder, not a vendor? PandaPath takes on a small number of equity partnerships, owning full-stack and AI product work for founders.',
     alternates: { canonical: '/co-founder' },
     openGraph: {
         ...OG_DEFAULTS,

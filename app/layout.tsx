@@ -40,11 +40,11 @@ const SITE_URL = 'https://pandapath.in';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "AI Development Agency for Startups | PandaPath",
+    default: "AI Chatbot & WhatsApp Bot Development, Bangalore | PandaPath",
     template: "%s · PandaPath",
   },
   description:
-    "We design and ship AI chatbots, automation, and full-stack AI products for startups. Fixed pricing from ₹25,000, live in 2–4 weeks, straight to the developer who builds it.",
+    "PandaPath is a Bangalore AI studio building WhatsApp chatbots, RAG assistants and AI products for startups. Fixed price from ₹25,000, live in 2–4 weeks.",
   keywords: [
     "AI development agency",
     "AI automation agency",

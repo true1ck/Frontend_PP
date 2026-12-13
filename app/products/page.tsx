@@ -10,7 +10,8 @@ import { products, type Product } from '@/lib/products';
 
 export const metadata: Metadata = {
     title: 'Our Products',
-    description: 'Apps, AI tools, internal engineering systems, and a game built by PandaPath.',
+    description:
+        'Products built by PandaPath in Bangalore: PandaPay, Flockivo, Chain Room, PandaPal, QuantBoard and internal AI engineering systems, each at its real stage.',
     alternates: { canonical: '/products' },
     openGraph: { ...OG_DEFAULTS, title: 'PandaPath Products', url: `${SITE.url}/products`, images: [OG_IMAGE] },
     twitter: { images: [OG_IMAGE.url] },

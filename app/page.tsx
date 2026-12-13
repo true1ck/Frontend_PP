@@ -9,15 +9,16 @@ import { organizationSchema, websiteSchema, faqSchema, servicesSchema, OG_IMAGE,
 import { SITE } from '@/lib/content';
 
 export const metadata: Metadata = {
-  // Leads with buyer-intent language ("AI development agency for startups")
-  // rather than feature/tech names (WhatsApp, RAG) — those are what the
-  // product is built with, not what a founder types into Google. Stays
-  // under the ~60-char point where Google truncates. The homepage uses the
-  // `default` title rather than the " · PandaPath" template, so the brand
-  // sits here.
-  title: 'AI Development Agency for Startups | PandaPath',
+  // Search Console (11 Sep to 9 Dec 2026) showed every impression was for the
+  // brand name and none for a service, so the title now carries the two things
+  // a buyer types: the service (AI chatbot / WhatsApp bot) and the city. The
+  // earlier generic "AI development agency" wording ranked for nothing. Stays
+  // at 60 characters, the point where Google starts to truncate. The homepage
+  // uses the `default` title rather than the " · PandaPath" template, so the
+  // brand sits here.
+  title: 'AI Chatbot & WhatsApp Bot Development, Bangalore | PandaPath',
   description:
-    'PandaPath builds AI chatbots, automation, and full-stack AI products for startups. Fixed pricing from ₹25,000, live in 2–4 weeks, straight from the engineer who builds it.',
+    'PandaPath is a Bangalore AI studio building WhatsApp chatbots, RAG assistants and AI products for startups. Fixed price from ₹25,000, live in 2–4 weeks.',
   alternates: { canonical: '/' },
   openGraph: {
     ...OG_DEFAULTS,

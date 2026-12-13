@@ -12,13 +12,13 @@ import { effortCadence, services, SITE } from '@/lib/content';
 import { servicesSchema, breadcrumbSchema, OG_IMAGE, OG_DEFAULTS } from '@/lib/seo';
 
 export const metadata: Metadata = {
-    title: 'Web, Full-Stack, AI & Pipeline Services',
+    title: 'WhatsApp Bot, RAG & AI App Development Services',
     description:
-        'Fixed-price websites, web design, frontend-to-backend engineering, full-stack AI applications, and CI/CD or data pipelines. Priced automatically in your local currency with clear effort breakdowns.',
+        'Fixed-price WhatsApp AI chatbots, RAG assistants, AI automation, websites and full-stack AI apps from a Bangalore studio. Priced in your currency.',
     alternates: { canonical: '/services' },
     openGraph: {
         ...OG_DEFAULTS,
-        title: 'Web, Full-Stack, AI & Pipeline Services | PandaPath',
+        title: 'WhatsApp Bot, RAG & AI App Development Services | PandaPath',
         description:
             'Websites, frontend-to-backend apps, AI agents, RAG systems, and CI/CD or media pipelines. Global currencies, fixed quotes, weekly effort updates.',
         url: `${SITE.url}/services`,
