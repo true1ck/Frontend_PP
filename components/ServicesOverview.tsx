@@ -18,6 +18,7 @@ import Price from './Price';
 import RegionCopy from './RegionCopy';
 import TechIcon from './icons/TechIcon';
 import { services } from '@/lib/content';
+import { SERVICE_DETAIL_PATH } from '@/lib/service-links';
 
 const icons = {
     layout: Layout,
@@ -114,7 +115,7 @@ const ServicesOverview = () => (
                             </ul>
 
                             <Link
-                                href={`/services#${service.slug}`}
+                                href={SERVICE_DETAIL_PATH[service.slug] ?? `/services#${service.slug}`}
                                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-body transition-colors hover:text-brand"
                             >
                                 Details

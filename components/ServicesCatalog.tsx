@@ -19,6 +19,7 @@ import RegionCopy from './RegionCopy';
 import CurrencySwitcher from './CurrencySwitcher';
 import TechIcon from './icons/TechIcon';
 import { services, type ServiceCategory } from '@/lib/content';
+import { SERVICE_DETAIL_PATH } from '@/lib/service-links';
 
 const icons = {
     layout: Layout,
@@ -128,6 +129,16 @@ export default function ServicesCatalog() {
                                             service.description
                                         )}
                                     </p>
+
+                                    {SERVICE_DETAIL_PATH[service.slug] && (
+                                        <Link
+                                            href={SERVICE_DETAIL_PATH[service.slug]}
+                                            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-body transition-colors hover:text-brand"
+                                        >
+                                            Read the full guide, FAQs and pricing
+                                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                        </Link>
+                                    )}
 
                                     <div className="mt-6">
                                         <h3 className="text-xs font-semibold uppercase tracking-wider text-subtle">

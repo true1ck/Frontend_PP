@@ -7,9 +7,11 @@ import Button from '@/components/Button';
 import JsonLd from '@/components/JsonLd';
 import Price from '@/components/Price';
 import ServicesCatalog from '@/components/ServicesCatalog';
+import FAQ from '@/components/FAQ';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { effortCadence, services, SITE } from '@/lib/content';
-import { servicesSchema, breadcrumbSchema, OG_IMAGE, OG_DEFAULTS } from '@/lib/seo';
+import { servicesSchema, breadcrumbSchema, faqPageSchema, OG_IMAGE, OG_DEFAULTS } from '@/lib/seo';
+import { servicesIndexFaqs } from '@/lib/service-pages';
 
 export const metadata: Metadata = {
     title: 'WhatsApp Bot, RAG & AI App Development Services',
@@ -36,6 +38,7 @@ export default function ServicesPage() {
         <>
             <JsonLd data={servicesSchema} />
             <JsonLd data={breadcrumbSchema([{ name: 'Services', path: '/services' }])} />
+            <JsonLd data={faqPageSchema(servicesIndexFaqs)} />
 
             <Section size="hero" aura>
                 <div className="mx-auto max-w-4xl text-center">
@@ -90,6 +93,13 @@ export default function ServicesPage() {
                     })}
                 </div>
             </Section>
+
+            <FAQ
+                items={servicesIndexFaqs}
+                eyebrow="Choosing a service"
+                title="Questions before you pick"
+                description="Where to start, what is fixed, and what you receive at the end."
+            />
 
             {/* Not-sure CTA — dynamic Price instead of hardcoded currency */}
             <Section>

@@ -1,4 +1,5 @@
 import { services, caseStudies, processSteps, effortCadence, type Service } from './content';
+import { SERVICE_DETAIL_PATH } from './service-links';
 
 /**
  * Detail pages for the services people actually search for.
@@ -836,3 +837,34 @@ export const getServicePage = (slug: string) => servicePages.find((p) => p.slug 
 /** The detail page for a services-catalogue entry, if one exists (used for internal links). */
 export const servicePageFor = (serviceSlug: string) =>
     servicePages.find((p) => p.serviceSlug === serviceSlug);
+
+// Build-time guard: the link map used by client components must match the pages.
+for (const page of servicePages) {
+    if (SERVICE_DETAIL_PATH[page.serviceSlug] !== `/services/${page.slug}`) {
+        throw new Error(`service-links.ts disagrees with service-pages.ts for "${page.serviceSlug}"`);
+    }
+}
+if (Object.keys(SERVICE_DETAIL_PATH).length !== servicePages.length) {
+    throw new Error('service-links.ts and service-pages.ts list a different number of pages');
+}
+
+/* ── FAQ for the /services index page ───────────────────────────── */
+
+export const servicesIndexFaqs: ServicePageFaq[] = [
+    {
+        question: 'Which PandaPath service should I start with?',
+        answer: `If customers message you all day, start with a WhatsApp AI assistant (from ${priceText(wa.slug)}, about two weeks). If your team hunts through documents for answers, a RAG knowledge system (from ${priceText(rag.slug)}, about three weeks). If you are not sure which one pays off, the AI & Architecture Audit (${priceText(audit.slug)}) ranks the options in a written report, and its fee is credited against your first build.`,
+    },
+    {
+        question: 'Is the price really fixed?',
+        answer: 'Yes. Every quote is a fixed price agreed before work starts. Only an explicit new piece of scope added mid-build gets its own transparent estimate, and bugs or surprises do not change the quote.',
+    },
+    {
+        question: 'What do I get at the end of a project?',
+        answer: 'A live deployment in your own cloud accounts, the full source code, and 30 days of fixes and tuning. During the build you get a working staging link and an engineering update every Friday.',
+    },
+    {
+        question: 'Do you only build chatbots?',
+        answer: 'No. Alongside WhatsApp assistants and RAG knowledge systems, PandaPath builds websites, frontend-to-backend platforms, full-stack AI and mobile apps, and CI/CD and AI pipelines. Each service on this page has its own starting price, and the AI services have a dedicated guide.',
+    },
+];
