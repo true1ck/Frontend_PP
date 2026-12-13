@@ -1,6 +1,7 @@
 import { SITE, services, faqs, caseStudies } from './content';
 import { products } from './products';
-import { SERVICE_PAGES_REVIEWED, type ServicePage } from './service-pages';
+import { SERVICE_PAGES_REVIEWED, servicePageFor, type ServicePage } from './service-pages';
+import { SAME_AS, ORG_FACTS } from './entity';
 
 /**
  * Structured-data builders.
@@ -12,6 +13,19 @@ import { SERVICE_PAGES_REVIEWED, type ServicePage } from './service-pages';
 
 const ORG_ID = `${SITE.url}/#organization`;
 const SITE_ID = `${SITE.url}/#website`;
+
+/** Where a catalogue entry lives: its own page if it has one, else the anchor on /services. */
+const serviceUrl = (slug: string) => {
+    const page = servicePageFor(slug);
+    return page ? `${SITE.url}/services/${page.slug}` : `${SITE.url}/services#${slug}`;
+};
+
+/** Starting prices are minimums: the fixed price is agreed after scoping. */
+const startingPrice = (price: string) => ({
+    '@type': 'PriceSpecification',
+    priceCurrency: 'INR',
+    minPrice: price.replace(/[₹,]/g, ''),
+});
 
 /**
  * Social share image, referenced explicitly on every page.
@@ -80,12 +94,29 @@ export const organizationSchema = {
     ],
     knowsAbout: [
         'WhatsApp Business API chatbot development',
+        'WhatsApp AI chatbots for customer support and lead capture',
         'Retrieval-augmented generation (RAG)',
+        'AI automation for small businesses and startups',
         'Large language model integration',
         'AI product development',
         'Full-stack web and mobile development',
     ],
-    sameAs: ['https://www.linkedin.com/company/112803281/'],
+    // Only profiles marked live in lib/entity.ts. Placeholders for the rest live there.
+    sameAs: SAME_AS,
+    ...(ORG_FACTS.foundingDate ? { foundingDate: ORG_FACTS.foundingDate } : {}),
+    ...(ORG_FACTS.numberOfEmployees
+        ? { numberOfEmployees: { '@type': 'QuantitativeValue', ...ORG_FACTS.numberOfEmployees } }
+        : {}),
+    ...(ORG_FACTS.founder
+        ? {
+              founder: {
+                  '@type': 'Person',
+                  name: ORG_FACTS.founder.name,
+                  jobTitle: ORG_FACTS.founder.jobTitle,
+                  ...(ORG_FACTS.founder.sameAs ? { sameAs: ORG_FACTS.founder.sameAs } : {}),
+              },
+          }
+        : {}),
     contactPoint: [
         {
             '@type': 'ContactPoint',
@@ -120,8 +151,8 @@ export const organizationSchema = {
             name: service.title,
             description: service.description,
             priceCurrency: 'INR',
-            price: service.priceFrom.IN.replace(/[₹,]/g, ''),
-            url: `${SITE.url}/services#${service.slug}`,
+            priceSpecification: startingPrice(service.priceFrom.IN),
+            url: serviceUrl(service.slug),
         })),
     },
 };
@@ -233,16 +264,11 @@ export const servicesSchema = {
             serviceType: service.summary,
             provider: { '@id': ORG_ID },
             areaServed: { '@type': 'Country', name: 'India' },
-            url: `${SITE.url}/services#${service.slug}`,
+            url: serviceUrl(service.slug),
             offers: {
                 '@type': 'Offer',
                 priceCurrency: 'INR',
-                price: service.priceFrom.IN.replace(/[₹,]/g, ''),
-                priceSpecification: {
-                    '@type': 'PriceSpecification',
-                    priceCurrency: 'INR',
-                    minPrice: service.priceFrom.IN.replace(/[₹,]/g, ''),
-                },
+                priceSpecification: startingPrice(service.priceFrom.IN),
             },
         },
     })),
